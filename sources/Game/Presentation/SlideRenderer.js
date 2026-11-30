@@ -481,86 +481,142 @@ function renderChallenges(slide)
     `
 }
 
+function deltaTone(delta)
+{
+    if(typeof delta !== 'string')
+        return ''
+    if(delta.startsWith('+'))
+        return 'is-up'
+    if(delta.startsWith('−') || delta.startsWith('-'))
+        return 'is-down'
+    if(delta === '0,00' || delta === '0')
+        return 'is-flat'
+    return ''
+}
+
+function hoursCells(item)
+{
+    const tone = deltaTone(item.delta)
+    return `
+        <td class="hours__pkg">${item.label}</td>
+        <td class="hours__val">${item.plan}</td>
+        <td class="hours__val">${item.actual}</td>
+        <td class="hours__val hours__delta ${tone}">${item.delta}</td>
+    `
+}
+
 function renderHours(slide)
 {
-    const rows = slide.items.map((item) => `
-        <tr>
-            <td class="hours__code">${item.code}</td>
-            <td class="hours__pkg">${item.label}</td>
-            <td class="hours__val">${item.plan}</td>
-            <td class="hours__val">${item.actual}</td>
-            <td class="hours__val">${item.delta}</td>
-        </tr>
-    `).join('')
+    const rows = slide.items.map((item) => `<tr>${hoursCells(item)}</tr>`).join('')
 
-    const totalRow = slide.total ? `
-        <tfoot>
-            <tr class="hours__total">
-                <td class="hours__code">${slide.total.code}</td>
-                <td class="hours__pkg">${slide.total.label}</td>
-                <td class="hours__val">${slide.total.plan}</td>
-                <td class="hours__val">${slide.total.actual}</td>
-                <td class="hours__val">${slide.total.delta}</td>
-            </tr>
-        </tfoot>
-    ` : ''
+    const summaryRows = (slide.summary ?? (slide.total ? [ { ...slide.total, tone: 'total' } ] : []))
+        .map((item) => `<tr class="is-${item.tone ?? 'total'}">${hoursCells(item)}</tr>`)
+        .join('')
 
-    const risks = slide.risks.map((r) => `
-        <li class="hours__risk">
-            <span class="hours__risk-idx">${r.index}</span>
+    const risks = (slide.risks ?? []).map((r) => `
+        <li class="hours__risk ${r.emphasis ? 'is-lead' : ''}">
+            ${r.index ? `<span class="hours__risk-idx">${r.index}</span>` : ''}
             <div>
-                <h3>${r.title}</h3>
+                <h3>${r.title}${r.delta ? `<strong class="hours__risk-delta">${r.delta}</strong>` : ''}</h3>
                 <p>${r.text}</p>
             </div>
         </li>
     `).join('')
+
+    const plainCauses = (slide.risks ?? []).every((r) => !r.index)
+
+    const band = slide.highlights ? `
+        <div class="anchor-band anchor-band--stats">
+            ${slide.highlights.map((h) => `
+                <div class="hours-stat">
+                    <strong>${h.value}</strong>
+                    <span>${h.label}</span>
+                </div>
+            `).join('')}
+            ${slide.bandNote ? `<p class="hours-stat__note">${slide.bandNote}</p>` : ''}
+        </div>
+    ` : (slide.footerBar ? darkAnchorBand(slide.footerBar) : '')
 
     return `
         <div class="slide-frame slide-frame--with-band">
             <div class="slide-body">
                 ${slideHeader(slide)}
                 <div class="hours">
-                    <table class="hours__table">
-                        <thead>
-                            <tr>
-                                <th>AP</th>
-                                <th>Arbeitspaket</th>
-                                <th>Plan</th>
-                                <th>Ist</th>
-                                <th>Delta</th>
-                            </tr>
-                        </thead>
-                        <tbody>${rows}</tbody>
-                        ${totalRow}
-                    </table>
+                    <div class="hours__main">
+                        <table class="hours__table">
+                            <thead>
+                                <tr>
+                                    <th>Arbeitspaket</th>
+                                    <th>Plan (PT)</th>
+                                    <th>Ist (PT)</th>
+                                    <th>Δ (PT)</th>
+                                </tr>
+                            </thead>
+                            <tbody>${rows}</tbody>
+                            ${summaryRows ? `<tfoot>${summaryRows}</tfoot>` : ''}
+                        </table>
+                        ${slide.note ? `<p class="hours__note">${slide.note}</p>` : ''}
+                    </div>
                     <aside class="hours__risks">
-                        <h2 class="hours__risks-title">Schätzrisiken</h2>
-                        <ol class="hours__risk-list">${risks}</ol>
+                        <h2 class="hours__risks-title">${slide.asideTitle ?? 'Schätzrisiken'}</h2>
+                        <ol class="hours__risk-list ${plainCauses ? 'is-plain' : ''}">${risks}</ol>
                     </aside>
                 </div>
             </div>
-            ${darkAnchorBand(slide.footerBar)}
+            ${band}
         </div>
     `
 }
 
 function renderLearnings(slide)
 {
-    const cols = slide.items.map((item, idx) => `
-        ${idx > 0 ? '<div class="slant-divider" aria-hidden="true"></div>' : ''}
-        <div class="learnings__col">
-            <span class="learnings__tag">${item.tag}</span>
-            <h2>${item.title}</h2>
-            ${segmentedRule()}
-            <p>${item.text}</p>
+    const cols = slide.items.map((item, idx) => {
+        const body = item.points
+            ? `<ul class="learnings__points">${item.points.map((point) => `<li>${point}</li>`).join('')}</ul>`
+            : `<p>${item.text}</p>`
+
+        return `
+            ${idx > 0 ? '<div class="slant-divider" aria-hidden="true"></div>' : ''}
+            <div class="learnings__col">
+                <span class="learnings__tag">${item.tag}</span>
+                <h2>${item.title}</h2>
+                ${segmentedRule()}
+                ${body}
+            </div>
+        `
+    }).join('')
+
+    const distribution = slide.distribution
+    const insight = distribution ? `
+        <div class="learnings__insight">
+            <figure class="donut" role="img" aria-label="${distribution.slices.map((slice) => `${slice.pct} ${slice.label}`).join(', ')}">
+                <svg class="donut__svg" viewBox="0 0 42 42" aria-hidden="true">
+                    <circle class="donut__track" cx="21" cy="21" r="15.9155" fill="none" stroke-width="4.4"/>
+                    <circle class="donut__value" cx="21" cy="21" r="15.9155" fill="none" stroke-width="4.4" stroke-dasharray="${distribution.share} ${100 - distribution.share}" transform="rotate(-90 21 21)"/>
+                </svg>
+            </figure>
+            <ul class="learnings__legend">
+                ${distribution.slices.map((slice) => `
+                    <li class="is-${slice.tone}">
+                        <strong>${slice.pct}</strong>
+                        <span>${slice.label}</span>
+                        <em>${slice.value}</em>
+                    </li>
+                `).join('')}
+                ${distribution.aside ? `<li class="is-aside">${distribution.aside}</li>` : ''}
+            </ul>
+            <blockquote class="learnings__quote">${distribution.quote}</blockquote>
         </div>
-    `).join('')
+    ` : ''
 
     return `
         <div class="slide-frame">
             <div class="slide-body">
                 ${slideHeader(slide)}
-                <div class="learnings__cols">${cols}</div>
+                <div class="learnings">
+                    <div class="learnings__cols">${cols}</div>
+                    ${insight}
+                </div>
             </div>
         </div>
     `
@@ -568,14 +624,15 @@ function renderLearnings(slide)
 
 function renderQuality(slide)
 {
-    const { passed, partial, total, mandatoryPassed, mandatoryTotal, progression, note } = slide.audit
-    const { total: testTotal, files, bars, ciSteps, caveat } = slide.testing
+    const { total: testTotal, bars, practice } = slide.automated
+    const manual = slide.manual
+    const progress = manual.progress
 
     const barRows = bars.map((b) => `
         <li class="qbar__row">
             <div class="qbar__meta">
                 <strong>${b.label}</strong>
-                <span>${b.detail}</span>
+                ${b.detail ? `<span>${b.detail}</span>` : ''}
             </div>
             <div class="qbar__track">
                 <span class="qbar__fill" style="--w:${b.pct}%"></span>
@@ -584,7 +641,17 @@ function renderQuality(slide)
         </li>
     `).join('')
 
-    const ciMarkup = ciSteps.map((step) => `<li>${step}</li>`).join('')
+    const progressMarkup = progress ? `
+        <div class="quality__progress">
+            <span class="quality__progress-kicker">${progress.kicker}</span>
+            <div class="quality__progress-figs">
+                <strong><span class="num" data-to="${progress.from}">${progress.from}</span><span>/${progress.total}</span></strong>
+                <span class="quality__progress-arrow" aria-hidden="true">→</span>
+                <strong><span class="num" data-to="${progress.to}">${progress.to}</span><span>/${progress.total}</span></strong>
+            </div>
+            <p>${progress.note}</p>
+        </div>
+    ` : ''
 
     return `
         <div class="slide-frame">
@@ -592,39 +659,27 @@ function renderQuality(slide)
                 ${slideHeader(slide)}
                 <div class="quality">
                     <section class="quality__col">
-                        <h2 class="quality__heading">Anforderungen</h2>
-                        <div class="quality__kpis">
-                            <div class="quality__kpi">
-                                <strong><span class="num" data-to="${passed}">${passed}</span><span>/${total}</span></strong>
-                                <em>direkt umgesetzt</em>
-                            </div>
-                            <div class="quality__kpi">
-                                <strong><span class="num" data-to="${mandatoryPassed}">${mandatoryPassed}</span><span>/${mandatoryTotal}</span></strong>
-                                <em>Pflicht (muss)</em>
-                            </div>
+                        <div class="quality__test-head">
+                            <h2 class="quality__heading">Automatisierte Tests</h2>
+                            <span class="quality__test-total"><strong class="num" data-to="${testTotal}">${testTotal}</strong> Testfälle</span>
                         </div>
-                        <div class="audit__bar" role="img" aria-label="${passed} umgesetzt, ${partial} Live-Check von ${total}">
-                            <span class="audit__seg is-pass" style="--w:${(passed / total) * 100}%"></span>
-                            <span class="audit__seg is-partial" style="--w:${(partial / total) * 100}%"></span>
-                        </div>
-                        <p class="quality__prog">${progression}</p>
-                        <p class="quality__note">${note}</p>
+                        <ul class="qbar__list">${barRows}</ul>
+                        <p class="quality__practice">${practice}</p>
                     </section>
 
                     <div class="quality__divider" aria-hidden="true"></div>
 
                     <section class="quality__col">
-                        <div class="quality__test-head">
-                            <h2 class="quality__heading">Tests &amp; CI/CD</h2>
-                            <span class="quality__test-total"><strong class="num" data-to="${testTotal}">${testTotal}</strong> Testfälle · ${files} Dateien</span>
-                        </div>
-                        <ul class="qbar__list">${barRows}</ul>
-                        <div class="quality__ci">
-                            <span class="quality__ci-label">GitHub Actions · Backend-First</span>
-                            <ol class="quality__ci-steps">${ciMarkup}</ol>
-                        </div>
-                        <p class="quality__caveat">${caveat}</p>
+                        <h2 class="quality__heading">Manuelle Qualitätssicherung</h2>
+                        ${progressMarkup}
+                        <ul class="quality__points">${manual.points.map((point) => {
+                            const label = typeof point === 'string' ? point : point.text
+                            const example = typeof point === 'object' && point.example ? `<span class="quality__example">${point.example}</span>` : ''
+                            return `<li>${label}${example}</li>`
+                        }).join('')}</ul>
                     </section>
+
+                    ${slide.closing ? `<p class="quality__close">${slide.closing}</p>` : ''}
                 </div>
             </div>
         </div>
@@ -647,7 +702,7 @@ function renderStatement(slide)
                     <ul>${slide.achieved.map((a) => `<li>${a}</li>`).join('')}</ul>
                 </div>
                 <div class="statement__group is-open">
-                    <h2>Nächste Schritte</h2>
+                    <h2>Weiterentwicklungsmöglichkeiten</h2>
                     <ul>${slide.open.map((o) => `<li>${o}</li>`).join('')}</ul>
                 </div>
             </section>

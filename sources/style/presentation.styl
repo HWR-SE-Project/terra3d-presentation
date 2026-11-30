@@ -248,6 +248,55 @@ font-mono = "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace
             max-width 88ch
             margin 0
 
+    .anchor-band--stats
+        flex-wrap wrap
+        align-items center
+        justify-content flex-start
+        gap 10px 36px
+        text-align left
+        padding 16px 128px 16px 88px
+
+        @media only screen and (max-width 1200px)
+            padding 16px 72px 16px 52px
+            flex-wrap wrap
+
+        .hours-stat
+            display flex
+            flex-direction column
+            gap 3px
+            min-width 0
+            flex 1 1 240px
+
+            strong
+                font-family font-display
+                font-weight 800
+                font-size clamp(1.25rem, 1.7vw, 1.65rem)
+                line-height 1
+                color lime
+                letter-spacing -0.02em
+                font-variant-numeric tabular-nums
+
+            span
+                font-family font-display
+                font-weight 400
+                font-size 0.82rem
+                line-height 1.3
+                color light-body
+                max-width 34ch
+
+        .hours-stat__note
+            flex 1 0 100%
+            width 100%
+            align-self stretch
+            margin 6px 0 0
+            max-width none
+            font-size 0.98rem
+            line-height 1.35
+            color lime
+            padding 10px 48px 0 0
+            border-left none
+            border-top 1px solid rgba(186, 232, 98, 0.45)
+
     .slide-head
         margin-bottom clamp(1.5rem, 3.4vh, 2.5rem)
         flex-shrink 0
@@ -1304,11 +1353,14 @@ font-mono = "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace
     // =========================================================================
 
     &[data-layout="hours"]
+        .slide-head
+            margin-bottom clamp(0.7rem, 1.6vh, 1.15rem)
+
         .hours
             margin auto 0
             display grid
-            grid-template-columns minmax(0, 1.65fr) minmax(300px, 0.9fr)
-            gap 56px
+            grid-template-columns minmax(0, 1.42fr) minmax(300px, 0.86fr)
+            gap 40px
             align-items start
 
         .hours__table
@@ -1317,42 +1369,50 @@ font-mono = "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace
 
             th, td
                 text-align left
-                padding 15px 10px
+                padding 7px 8px
                 border-bottom 1px solid hair-light
 
             thead th
                 font-family font-display
                 font-weight 700
-                font-size 0.78rem
+                font-size 0.74rem
                 letter-spacing 0.1em
                 text-transform uppercase
                 color ink-muted
                 border-bottom 2px solid ink
-                padding-bottom 12px
+                padding-bottom 8px
 
-                &:nth-child(3),
-                &:nth-child(4),
-                &:nth-child(5)
+                &:nth-child(n + 2)
                     text-align right
-                    width 96px
+                    width 108px
+                    letter-spacing 0.06em
+                    white-space nowrap
 
             tbody td
-                font-size 0.96rem
+                font-size 0.86rem
                 color ink
+                line-height 1.25
 
-            tfoot tr.hours__total td
+            tfoot td
+                font-size 0.86rem
+                line-height 1.25
+
+            tfoot tr.is-subtotal td
+                border-top 2px solid ink
+                font-weight 650
+                padding-top 9px
+
+            tfoot tr.is-risk td
+                color ink-muted
+                font-weight 500
+                border-bottom none
+
+            tfoot tr.is-total td
                 border-top 2px solid ink
                 border-bottom none
-                padding-top 16px
+                padding-top 9px
                 font-weight 700
                 background mist
-
-        .hours__code
-            font-family font-mono
-            font-size 0.78rem
-            font-weight 600
-            color forest
-            width 78px
 
         .hours__pkg
             font-weight 500
@@ -1360,101 +1420,287 @@ font-mono = "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace
         .hours__val
             text-align right !important
             font-family font-mono
-            font-size 0.88rem !important
+            font-size 0.8rem !important
             color ink-muted !important
             font-variant-numeric tabular-nums
+            white-space nowrap
+
+        td.hours__delta.is-up
+            color amber-light !important
+            font-weight 650
+
+        td.hours__delta.is-down
+            color forest !important
+            font-weight 650
+
+        td.hours__delta.is-flat
+            color ink-subtle !important
+
+        .hours__note
+            margin 8px 0 0
+            font-family font-display
+            font-size 0.8rem
+            line-height 1.35
+            color ink-muted
 
         .hours__risks
             border-left 1px solid hair-light
-            padding-left 36px
+            padding-left 28px
 
         .hours__risks-title
             font-family font-display
             font-weight 700
-            font-size 0.84rem
-            letter-spacing 0.14em
+            font-size 0.74rem
+            letter-spacing 0.1em
             text-transform uppercase
             color ink
-            margin 0 0 22px
+            margin 0 0 18px
+            line-height 1.35
 
         .hours__risk-list
             display flex
             flex-direction column
-            gap 22px
+            gap 18px
 
         .hours__risk
             display grid
-            grid-template-columns 36px minmax(0, 1fr)
-            gap 12px
+            grid-template-columns 32px minmax(0, 1fr)
+            gap 8px
             align-items baseline
 
             h3
                 font-family font-display
                 font-weight 700
-                font-size 1.02rem
+                font-size 1rem
                 color ink
-                margin 0 0 3px
+                margin 0 0 4px
+                line-height 1.25
 
             p
-                font-size 0.88rem
+                font-size 0.86rem
                 color ink-muted
                 line-height 1.4
                 margin 0
 
+        .hours__risk-list.is-plain .hours__risk
+            grid-template-columns minmax(0, 1fr)
+
+        .hours__risk-delta
+            font-family font-mono
+            font-weight 650
+            font-size 0.84rem
+            color amber-light
+            margin-left 8px
+            white-space nowrap
+            font-variant-numeric tabular-nums
+
+        .hours__risk.is-lead
+            .hours__risk-delta
+                font-size 1.2rem
+                font-weight 700
+
         .hours__risk-idx
             font-family font-mono
             font-weight 600
-            font-size 0.84rem
+            font-size 0.76rem
             color amber-light
+
+        .hours__outlier
+            margin-top 16px
+            padding-top 12px
+            border-top 2px solid amber-light
+
+        .hours__outlier-kicker
+            display block
+            font-family font-display
+            font-weight 700
+            font-size 0.72rem
+            letter-spacing 0.12em
+            text-transform uppercase
+            color amber-light
+            margin-bottom 4px
+
+        .hours__outlier h3
+            font-family font-display
+            font-weight 700
+            font-size 0.98rem
+            color ink
+            margin 0 0 6px
+            line-height 1.2
+
+        .hours__outlier-figs
+            display flex
+            flex-wrap wrap
+            gap 6px 14px
+            margin 0 0 6px
+            font-family font-mono
+            font-size 0.78rem
+            color ink-muted
+            font-variant-numeric tabular-nums
+
+            strong
+                color amber-light
+                font-weight 650
+
+        .hours__outlier p:last-child
+            margin 0
+            font-size 0.78rem
+            line-height 1.32
+            color ink-body
 
     // =========================================================================
     // 16 — Learnings & Reflection (Dark Open Canvas + Slanted Lime Dividers, Ref Page 28)
     // =========================================================================
 
     &[data-layout="learnings"]
+        .slide-head
+            margin-bottom clamp(0.8rem, 2vh, 1.4rem)
+
+        .learnings
+            flex 1
+            min-height 0
+            display flex
+            flex-direction column
+            justify-content center
+            gap clamp(22px, 3.2vh, 40px)
+
         .learnings__cols
-            margin auto 0
             display grid
             grid-template-columns minmax(0, 1fr) 36px minmax(0, 1fr) 36px minmax(0, 1fr)
-            gap 24px
-            align-items center
+            gap 20px
+            align-items start
 
         .learnings__col
-            padding 16px 8px
+            padding 4px 8px 0
 
             h2
                 font-family font-display
                 font-weight 700
-                font-size 1.45rem
-                line-height 1.2
+                font-size clamp(1.15rem, 1.45vw, 1.4rem)
+                line-height 1.18
                 color light-ink
-                margin 10px 0 0
+                margin 8px 0 0
                 letter-spacing -0.015em
 
             p
-                font-size 0.98rem
+                font-size 0.92rem
                 font-weight 400
                 color light-body
-                line-height 1.56
+                line-height 1.45
                 margin 0
 
         .learnings__tag
             font-family font-mono
-            font-size 0.78rem
+            font-size 0.76rem
             font-weight 500
             color lime
             letter-spacing 0.03em
+
+        .learnings__points
+            display flex
+            flex-direction column
+            gap 8px
+
+            li
+                font-size 0.88rem
+                line-height 1.35
+                color light-body
+                padding-left 14px
+                position relative
+
+                &::before
+                    content "—"
+                    position absolute
+                    left 0
+                    color lime
+
+        .learnings__insight
+            display grid
+            grid-template-columns 118px minmax(260px, 0.95fr) minmax(280px, 1.15fr)
+            gap 22px 28px
+            align-items center
+            padding-top 18px
+            border-top 1px solid hair-dark-strong
+
+        .donut
+            margin 0
+            width 112px
+            height 112px
+
+        .donut__svg
+            width 100%
+            height 100%
+            display block
+
+        .donut__track
+            stroke rgba(247, 248, 252, 0.16)
+
+        .donut__value
+            stroke lime
+
+        .learnings__legend
+            display flex
+            flex-direction column
+            gap 7px
+
+            li
+                display grid
+                grid-template-columns 64px minmax(0, 1fr) auto
+                gap 8px
+                align-items baseline
+                font-size 0.82rem
+                line-height 1.3
+                color light-body
+
+            strong
+                font-family font-display
+                font-weight 700
+                font-size 0.92rem
+                color light-ink
+                font-variant-numeric tabular-nums
+
+            em
+                font-style normal
+                font-family font-mono
+                font-size 0.74rem
+                color light-muted
+                white-space nowrap
+
+            .is-accent strong
+                color lime
+
+            .is-aside
+                display block
+                margin-top 4px
+                padding-top 8px
+                border-top 1px solid hair-dark
+                font-size 0.76rem
+                line-height 1.35
+                color light-muted
+
+        .learnings__quote
+            margin 0
+            padding-left 16px
+            border-left 2px solid lime
+            font-family font-display
+            font-weight 500
+            font-size clamp(0.95rem, 1.15vw, 1.12rem)
+            line-height 1.38
+            color light-ink
 
     // =========================================================================
     // 17 — Requirements, Tests & CI/CD (Crisp White Minimalist Charts, Ref Page 24)
     // =========================================================================
 
     &[data-layout="quality"]
+        .slide-head
+            margin-bottom clamp(0.8rem, 2vh, 1.35rem)
+
         .quality
             margin auto 0
             display grid
-            grid-template-columns minmax(0, 0.88fr) 1px minmax(0, 1.18fr)
-            gap 48px
+            grid-template-columns minmax(0, 1.05fr) 1px minmax(0, 0.95fr)
+            gap 40px
             align-items start
 
         .quality__divider
@@ -1470,11 +1716,11 @@ font-mono = "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace
         .quality__heading
             font-family font-display
             font-weight 700
-            font-size 0.82rem
-            letter-spacing 0.16em
+            font-size 0.78rem
+            letter-spacing 0.14em
             text-transform uppercase
             color ink-muted
-            margin 0 0 22px
+            margin 0 0 16px
 
         .quality__kpis
             display grid
@@ -1546,7 +1792,7 @@ font-mono = "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace
             align-items baseline
             justify-content space-between
             gap 16px
-            margin-bottom 22px
+            margin-bottom 16px
 
             .quality__heading
                 margin 0
@@ -1566,8 +1812,8 @@ font-mono = "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace
         .qbar__list
             display flex
             flex-direction column
-            gap 18px
-            margin-bottom 28px
+            gap 22px
+            margin-bottom 22px
 
         .qbar__row
             display flex
@@ -1644,10 +1890,172 @@ font-mono = "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace
                     left -13px
                     color ink-subtle
 
-        .quality__caveat
-            margin 18px 0 0
-            font-size 0.78rem
+        .quality__practice
+            margin 0
+            font-family font-display
+            font-weight 600
+            font-size 1rem
+            color ink
+
+        .quality__progress
+            margin 0 0 26px
+
+        .quality__progress-kicker
+            display block
+            font-family font-display
+            font-weight 700
+            font-size 0.74rem
+            letter-spacing 0.12em
+            text-transform uppercase
             color ink-muted
+            margin-bottom 10px
+
+        .quality__progress-figs
+            display flex
+            align-items baseline
+            gap 16px
+
+            strong
+                font-family font-display
+                font-weight 800
+                font-size clamp(2.4rem, 3.2vw, 3rem)
+                line-height 1
+                color forest
+                font-variant-numeric tabular-nums
+
+                span:last-child
+                    font-weight 400
+                    font-size 1.35rem
+                    color ink-subtle
+
+        .quality__progress-arrow
+            font-family font-display
+            font-weight 500
+            font-size 1.6rem
+            color ink-subtle
+
+        .quality__progress p
+            margin 12px 0 0
+            font-size 0.95rem
+            line-height 1.4
+            color ink-body
+
+        .quality__close
+            grid-column 1 / -1
+            margin 8px 0 0
+            padding-top 18px
+            border-top 2px solid forest
+            font-family font-display
+            font-weight 500
+            font-size clamp(1rem, 1.2vw, 1.15rem)
+            line-height 1.4
+            color ink
+
+        .quality__caveat,
+        .quality__pipeline
+            margin 6px 0 0
+            font-size 0.76rem
+            line-height 1.4
+            color ink-muted
+
+        .quality__pipeline
+            font-family font-mono
+            font-size 0.78rem
+
+        .quality__points
+            display flex
+            flex-direction column
+            gap 14px
+            margin 0
+
+            li
+                font-size 1.02rem
+                line-height 1.35
+                color ink-body
+                padding-left 18px
+                position relative
+
+                &::before
+                    content "—"
+                    position absolute
+                    left 0
+                    color forest
+
+            .quality__example
+                display block
+                margin 6px 0 0 14px
+                font-size 0.82rem
+                line-height 1.4
+                color ink-muted
+
+        .quality__audit
+            margin 0 0 16px
+            padding-left 12px
+            border-left 2px solid amber-light
+            font-size 0.8rem
+            line-height 1.4
+            color ink-muted
+
+        .quality__compare
+            display grid
+            grid-template-columns repeat(3, minmax(0, 1fr))
+            gap 16px
+            margin-bottom 14px
+
+            div
+                border-top 2px solid forest
+                padding-top 8px
+
+            em
+                display block
+                font-style normal
+                font-family font-display
+                font-weight 700
+                font-size 0.72rem
+                letter-spacing 0.12em
+                text-transform uppercase
+                color ink-muted
+
+            strong
+                display block
+                margin-top 3px
+                font-family font-display
+                font-weight 800
+                font-size clamp(1.25rem, 1.6vw, 1.55rem)
+                line-height 1.1
+                color forest
+                font-variant-numeric tabular-nums
+
+            .is-delta
+                border-top-color amber-light
+
+                strong
+                    color amber-light
+
+        .quality__reasons
+            display flex
+            flex-direction column
+            gap 6px
+
+            li
+                font-size 0.82rem
+                line-height 1.35
+                color ink-muted
+                padding-left 14px
+                position relative
+
+                &::before
+                    content "—"
+                    position absolute
+                    left 0
+                    color amber-light
+
+        .quality__review
+            margin 12px 0 0
+            font-family font-display
+            font-weight 650
+            font-size 0.9rem
+            color ink
 
     // =========================================================================
     // 18 — Conclusion Statement (Split 38% Dark / 62% Crisp White)

@@ -482,8 +482,8 @@ export class MotionDirector
             case 'hours':
                 return {
                     enter: [
-                        { t: 'reveal', q: '.hours__table tbody tr, .hours__table tfoot tr, .hours__risk', o: { y: 8, stagger: 0.05, delay: 0.12 } },
-                        { t: 'fade', q: '.anchor-band', o: { delay: 0.36 } },
+                        { t: 'reveal', q: '.hours__table tbody tr, .hours__table tfoot tr, .hours__risk, .hours__outlier', o: { y: 8, stagger: 0.04, delay: 0.1 } },
+                        { t: 'fade', q: '.hours__note, .anchor-band', o: { delay: 0.32 } },
                     ],
                     steps: [],
                 }
@@ -492,6 +492,8 @@ export class MotionDirector
                 return {
                     enter: [
                         { t: 'reveal', q: '.learnings__col', o: { y: 12, stagger: 0.1, delay: 0.12 } },
+                        { t: 'reveal', q: '.learnings__insight', o: { y: 12, delay: 0.28 } },
+                        { t: 'custom', run: (root) => this._donutEnter(root) },
                     ],
                     steps: [],
                 }
@@ -594,6 +596,16 @@ export class MotionDirector
         const facts = root.querySelectorAll('.sequence__fact')
         if(facts.length)
             this.track(gsap.fromTo(facts, { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.36, delay: 0.48, stagger: 0.08, ease: 'power2.out', clearProps: 'transform,opacity,visibility' }))
+    }
+
+    _donutEnter(root)
+    {
+        const ring = root.querySelector('.donut__value')
+        if(!ring)
+            return
+
+        const share = parseFloat(ring.getAttribute('stroke-dasharray')) || 0
+        this.track(gsap.fromTo(ring, { strokeDashoffset: share }, { strokeDashoffset: 0, duration: this._dur(0.7), delay: 0.34, ease: 'power2.out' }))
     }
 
     _qualityEnter(root)

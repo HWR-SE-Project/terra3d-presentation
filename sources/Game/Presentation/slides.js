@@ -17,9 +17,10 @@
  * speaker `notes` (never rendered in the audience DOM).
  *
  * Every technical claim, version, requirement status, and test count is verified
- * directly against TerraGuessr repository HEAD `b877221` (27.11.2026). Missing
- * team data (working hours, unconfirmed individual roles) is explicitly marked
- * rather than invented.
+ * directly against TerraGuessr repository HEAD `b877221` (27.11.2026).
+ * Plan/Ist on slides 15–16 comes from the final Aufwandsschätzung; Ist values
+ * were estimated retrospectively, not logged continuously. Unconfirmed
+ * individual roles stay explicitly marked rather than invented.
  */
 export const SLIDES = {
 
@@ -423,10 +424,10 @@ export const SLIDES = {
         sectionNumber: '04',
         kicker: 'Station 04 · Isabelle',
         title: 'Aufwand & Qualität',
-        subtitle: 'Plan / Ist · Erkenntnisse · Tests & Fazit',
+        subtitle: 'Aufwandsvergleich · Qualitätssicherung · Reflexion & Fazit',
         durationSec: 10,
         notes: [
-            'Kurzer Übergang (~5–10 Sek.) auf Station 04 — Isabelle übernimmt.',
+            'Kurzer Übergang (~10 Sek.). Isabelle übernimmt: Aufwandsvergleich, Qualitätssicherung, Reflexion und Fazit.',
         ],
     },
 
@@ -436,25 +437,40 @@ export const SLIDES = {
         theme: 'light',
         layout: 'hours',
         title: 'Aufwandsvergleich Plan / Ist',
-        subtitle: 'Personenstunden je Arbeitspaket · Expertenschätzung',
+        subtitle: 'Personentage je Arbeitspaket · finale Aufwandsschätzung',
         items: [
-            { code: 'AP 01', label: 'Anforderungsanalyse & Planung', plan: '—', actual: '—', delta: '—' },
-            { code: 'AP 02', label: 'UI / UX, 3D-Dioramen & Frontend', plan: '—', actual: '—', delta: '—' },
-            { code: 'AP 03', label: 'Backend, Domain-Logik & PostgreSQL', plan: '—', actual: '—', delta: '—' },
-            { code: 'AP 04', label: 'MET Norway, Leaflet & Multiplayer', plan: '—', actual: '—', delta: '—' },
-            { code: 'AP 05', label: 'Testing, CI/CD, Doku & Präsentation', plan: '—', actual: '—', delta: '—' },
+            { label: 'Konzeption & Anforderungen', plan: '3,50', actual: '4,00', delta: '+0,50' },
+            { label: 'Implementierung', plan: '5,00', actual: '7,50', delta: '+2,50' },
+            { label: 'Dokumentation & Präsentation', plan: '2,25', actual: '2,125', delta: '−0,125' },
+            { label: 'Test & Qualitätssicherung', plan: '1,00', actual: '1,50', delta: '+0,50' },
+            { label: 'Produktivsetzung & Deployment', plan: '0,50', actual: '0,50', delta: '0,00' },
+            { label: 'Besprechungen', plan: '0,50', actual: '0,75', delta: '+0,25' },
+            { label: 'Projektmanagement', plan: '0,25', actual: '0,50', delta: '+0,25' },
         ],
-        total: { code: 'Σ', label: 'Gesamt (PStd.)', plan: '—', actual: '—', delta: '—' },
+        summary: [
+            { label: 'Gesamt ohne Risikozuschlag', plan: '13,00', actual: '16,875', delta: '+3,875', tone: 'subtotal' },
+            { label: 'Risikozuschlag (20 %)', plan: '2,60', actual: '–', delta: '–', tone: 'risk' },
+            { label: 'Gesamt inkl. Risikozuschlag', plan: '15,60', actual: '16,875', delta: '+1,275', tone: 'total' },
+        ],
+        note: '1 PT = 8 Personenstunden · Ist-Werte rückblickend geschätzt',
+        asideTitle: 'Ursachen für Planabweichungen',
         risks: [
-            { index: 'R1', title: 'Architektur-Pivot (3D)', text: 'Wechsel von Street View auf R3F-Dioramen & Leaflet' },
-            { index: 'R2', title: 'Externe APIs & Betrieb', text: 'MET-Norway-Caching, Warm-Pool & Deploy' },
-            { index: 'R3', title: 'Detailregeln & QS', text: '20 Anforderungen & 3-stufige Test-Suite' },
+            { title: 'UI & Design', delta: '+1,75 PT', emphasis: true, text: 'Mehrfache Überarbeitung der Benutzeroberfläche und Wechsel zur 3D-Ansicht.' },
+            { title: 'Externe Schnittstellen', delta: '+0,25 PT', text: 'Wechsel des Wetteranbieters und Optimierung der Ladezeiten.' },
+            { title: 'Qualitätssicherung', delta: '+0,50 PT', text: 'Erneute Funktionstests und Überprüfung KI-generierten Codes.' },
+            { title: 'Konzeption & Anforderungen', delta: '+0,50 PT', text: 'Nachträgliche Konkretisierung einzelner Anforderungen.' },
         ],
-        footerBar: 'Transparenz: Plan- & Ist-Personenstunden fehlen im Repository (nicht erfunden) — echte Teamwerte vor Abgabe eintragen',
-        durationSec: 60,
+        highlights: [
+            { value: '+29,8 %', label: 'Aufwand gegenüber der ursprünglichen Schätzung' },
+            { value: '+8,2 %', label: 'Aufwand gegenüber der Schätzung inkl. Risikozuschlag' },
+        ],
+        bandNote: 'Der Risikozuschlag hat den Großteil des Mehraufwands aufgefangen.',
+        durationSec: 65,
         notes: [
-            'Zielzeit: ~1:00 Min. | OFFENER PFLICHTPUNKT VOR PRÜFUNG: In den Projektdateien sind keine Plan- oder Ist-Personenstunden dokumentiert. Keine Zahlen erfinden — echte Werte aus der schriftlichen Aufwandsschätzung bzw. Zeiterfassung vor dem Vortrag in slides.js eintragen.',
-            'Rechts die mindestens 3 Schätzrisiken gemäß Prüfungsanforderung knapp erläutern und 1:1 mit dem schriftlichen Portfolio abgleichen.',
+            'Zielzeit: ~65 Sek. Einheit ist Personentage. 1 PT = 8 Personenstunden. Ist-Werte rückblickend geschätzt, nicht fortlaufend erfasst.',
+            'Ohne Puffer +29,8 % (13,00 → 16,875 PT). Mit 20 % Risikozuschlag nur noch +8,2 % (15,60 → 16,875 PT, +1,275 PT). Der Zuschlag hat den Großteil aufgefangen.',
+            'Die vier Punkte rechts sind Ursachen, die sich im Projektverlauf gezeigt haben — nicht eine Liste von Risiken, die zu Beginn alle vorhergesehen waren.',
+            'Größte einzelne Ursache: UI & Design, +1,75 PT. Oberfläche mehrfach überarbeitet, Wechsel auf die 3D-Ansicht. Danach kurz: Wetteranbieter und Ladezeiten +0,25, erneute Tests und KI-Code +0,50, nachträgliche Anforderungen +0,50.',
         ],
     },
 
@@ -466,27 +482,49 @@ export const SLIDES = {
         title: 'Erkenntnisse & Reflexion',
         items: [
             {
-                tag: '#plan-ist',
-                title: 'Schätzbarkeit & Tracking',
-                text: 'Laufende Zeiterfassung je AP ist zentral — Abweichungen & Risiken direkt aus echten Ist-Stunden ableiten.',
+                tag: '#planung',
+                title: 'Konzeption & Planung',
+                points: [
+                    'Konkrete UI-Konzepte vor Entwicklungsbeginn',
+                    'Reduzierung vermeidbarer Überarbeitungen',
+                    'Kontinuierliche Zeiterfassung',
+                ],
+            },
+            {
+                tag: '#ki-einsatz',
+                title: 'Verlagerung des Aufwands',
+                points: [
+                    'Beschleunigung der Implementierung und technischen Dokumentation durch KI',
+                    'Prüf- und Korrekturaufwand berücksichtigen',
+                ],
             },
             {
                 tag: '#architektur',
-                title: 'Entkopplung zahlt sich aus',
-                text: 'Service-Grenze & reine Domain-Module (R20) erlaubten den 3D-Pivot ohne Umbau der Spiel- und Scoring-Logik.',
-            },
-            {
-                tag: '#qualität',
-                title: 'Früher Spec-Abgleich',
-                text: 'Zwischenaudit gegen alle 20 Anforderungen deckte reale Lücken (R4, R9, R15) frühzeitig und steuerbar auf.',
+                title: 'Entkopplung & Modularität',
+                points: [
+                    'Trennung von Spiellogik und visueller Darstellung',
+                    'Flexibilität bei Konzeptänderungen',
+                    'Begrenzung des Anpassungsaufwands beim Wechsel zur 3D-Ansicht',
+                ],
             },
         ],
+        distribution: {
+            share: 44.4,
+            slices: [
+                { label: 'Implementierung inkl. automatisierter Tests', value: '7,50 PT', pct: '44,4 %', tone: 'accent' },
+                { label: 'Sonstiger Projektaufwand', value: '9,375 PT', pct: '55,6 %', tone: 'rest' },
+            ],
+            aside: 'Ideenfindung & Anforderungsanalyse: 3,50 PT · rund 21 % des Gesamtaufwands · ohne KI-Unterstützung',
+            quote: 'KI beschleunigt die Codegenerierung, ersetzt aber weder die Anforderungsanalyse noch die Qualitätssicherung.',
+        },
         durationSec: 55,
         notes: [
-            'Zielzeit: ~55 Sek. | Pflichtbestandteil („Aufwandsgegenüberstellung Plan/Ist & Erkenntnisse“).',
-            'Punkt 01 (nach Stundeneintrag): Konkret beantworten: (a) Welche APs lagen nah am Plan, welche wichen ab und warum? (b) Welche Pakete waren besonders schwer zu schätzen?',
-            'Punkt 02: Saubere Trennung zwischen UI, Service-Schicht und Domain-Logik (R20) machte den späten Wechsel von Street View auf 3D-Dioramen beherrschbar.',
-            'Punkt 03: Unit-Tests allein hätten z. B. das Street-View-SDK-Leak oder abgeschnittene UI-Labels nicht verhindert — erst das Audit gegen alle 20 Anforderungen schloss diese Lücken.',
+            'Zielzeit: ~55 Sek. Drei Erkenntnisse, dann die Verteilung, dann den Satz.',
+            'Konzeption und Planung: UI-Konzepte früher hätten vermeidbare Überarbeitungen kleiner gehalten. Zeiterfassung lief nicht fortlaufend — die Ist-Werte sind eine Rückschau.',
+            'KI hat Implementierung und technische Dokumentation beschleunigt. Prüf- und Korrekturaufwand bleibt. Nicht behaupten, KI habe den Gesamtaufwand gesenkt — ein Vergleich ohne KI liegt nicht vor.',
+            'Donut: 7,50 PT Implementierung inkl. automatisierter Tests (44,4 %), 9,375 PT sonstiger Aufwand (55,6 %). Rund 21 % (3,50 PT) waren Ideenfindung und Anforderungsanalyse, ohne KI.',
+            'Architektur: Spiellogik und Darstellung waren getrennt. Das hielt Konzeptänderungen flexibel und begrenzte den Anpassungsaufwand beim Wechsel auf die 3D-Ansicht.',
+            'Schlussthese wörtlich: „KI beschleunigt die Codegenerierung, ersetzt aber weder die Anforderungsanalyse noch die Qualitätssicherung.“',
         ],
     },
 
@@ -495,35 +533,41 @@ export const SLIDES = {
         stationId: 'qualitaet',
         theme: 'light',
         layout: 'quality',
-        title: 'Anforderungen, Tests & CI/CD',
-        subtitle: 'Stand Commit b877221 · 27.11.2026',
-        audit: {
-            passed: 19,
-            partial: 1,
-            total: 20,
-            mandatoryPassed: 15,
-            mandatoryTotal: 16,
-            progression: 'Zwischenaudit 24.11.: 8 / 20 → Stand b877221: 19 / 20',
-            note: 'R17 (HTTPS-Deploy & Safari/Edge): Pipeline konfiguriert — Live-Check vor Abgabe',
-        },
-        testing: {
+        title: 'Tests & Qualitätssicherung',
+        subtitle: 'Automatisierte und manuelle Prüfverfahren',
+        automated: {
             total: 377,
-            files: 62,
+            // pct is only the bar width relative to the largest suite, not a pass rate or coverage.
             bars: [
-                { label: 'Backend Unit', count: 173, detail: '173/173 live grün (Vitest)', pct: 100 },
-                { label: 'Frontend Unit', count: 112, detail: '86 lokal grün · 26 Leaflet CI', pct: 65 },
-                { label: 'Integration (PG 16)', count: 86, detail: '5 DB-Specs (Vitest)', pct: 50 },
-                { label: 'E2E (Playwright)', count: 6, detail: '4 Specs × 3 Browser', pct: 12 },
+                { label: 'Unit-Tests · Backend', count: 173, pct: 100 },
+                { label: 'Unit-Tests · Frontend', count: 112, pct: 65 },
+                { label: 'Integrationstests', count: 86, pct: 50 },
+                { label: 'End-to-End-Tests', count: 6, pct: 12 },
             ],
-            ciSteps: [ 'Changes', 'Lint & Build', 'Tests & E2E', 'Migrate → Render → Vercel' ],
-            caveat: 'Keine Code-Coverage-Quote erhoben · Anhang A1 (Taste A): 20-Zeilen-Matrix',
+            practice: 'Entwicklungsbegleitend erstellt',
         },
-        durationSec: 60,
+        manual: {
+            progress: {
+                kicker: 'Entwicklung des Umsetzungsstands',
+                from: 8,
+                to: 19,
+                total: 20,
+                note: '19 von 20 Anforderungen sind im Code umgesetzt.',
+            },
+            points: [
+                'Kontinuierlicher Anforderungsabgleich',
+                'Manuelle Funktionstests',
+                { text: 'Prüfung von Sonderfällen', example: 'z. B. Zeitablauf ohne Standortauswahl, Beitritt mit ungültigem Lobby-Code' },
+                'Code-Reviews & Fehlerbehebung',
+            ],
+        },
+        closing: 'Automatisierte Tests ergänzen die manuelle Qualitätssicherung, ersetzen sie jedoch nicht.',
+        durationSec: 40,
         notes: [
-            'Zielzeit: ~1:00 Min. | Faktenbasierte Qualitätsbilanz für Commit b877221:',
-            'Links (Anforderungen): Von 8/20 im Zwischenaudit auf 19/20 direkt im Quellcode umgesetzt & getestet (15/16 Pflicht + R17 konfiguriert). R17: Vercel/Render/Neon-CI/CD ist angelegt; Live-Erreichbarkeit & native Safari/Edge-Prüfung vor Abgabe verifizieren.',
-            'Rechts (Tests & CI/CD): 377 automatisierte Testfälle in 62 Dateien über 4 Ebenen (173 Backend Unit live grün; 112 Frontend Unit; 86 Backend-Integration gegen PostgreSQL 16; 6 Full-Stack-Playwright-E2E über Chromium/Firefox/WebKit).',
-            'Backend-First-CI/CD verhindert Frontend/Backend-Versionskonflikte (Prisma Migrate → Render Health Check → Vercel).',
+            'Zielzeit: 30–45 Sek. Nicht alle Suites als bestanden bezeichnen und keine Coverage-Quote nennen.',
+            'Links: 377 automatisierte Testfälle, entwicklungsbegleitend. Aufteilung: 173 Backend-Unit, 112 Frontend-Unit, 86 Integration, 6 End-to-End. Die Balken zeigen nur die Anzahl.',
+            'Rechts: Umsetzungsstand von 8/20 auf 19/20. Das heißt im Code umgesetzt, nicht vollständig abgenommen.',
+            'Manuell blieb nötig: Anforderungsabgleich, Funktionstests, Sonderfälle, Reviews. Schlusssatz: automatisierte Tests ergänzen die manuelle Sicherung, ersetzen sie nicht.',
         ],
     },
 
@@ -535,20 +579,24 @@ export const SLIDES = {
         statementLines: [ 'Entdecken.', 'Raten.', 'Dazulernen.' ],
         eyebrow: 'Fazit',
         achieved: [
-            '3D-Biom-Dioramen (7 Biome · 140 Orte), MET Norway & Leaflet ohne Karten-Keys',
-            'Einzel- & Mehrspieler (2–16), 2-Runden-Tutorial, 3D-Avatar & /stats-Replays',
-            'Entkoppelte Architektur (R20), 377 Testfälle & Backend-First-CI/CD',
+            'Interaktives, wetterbasiertes Geografie-Spiel',
+            'Zentrale Spielmechaniken im Einzel- und Mehrspielermodus',
+            'Anbindung externer Wetter- und Kartendienste',
+            'Modulare Softwarearchitektur',
+            'Entwicklungsbegleitende Qualitätssicherung',
         ],
         open: [
-            'Live-Deployment (Vercel/Render/Neon) & native Browser final prüfen (R17)',
-            'Team-Rollenmatrix & echte Plan/Ist-Stunden ergänzen',
-            'Optional: Coverage-Reporting & weitere Standorte',
+            'Erweiterung des Standortpools',
+            'Weiterentwicklung und Balancing der Spielmechaniken',
+            'Erweiterung der Testabdeckung auf zusätzliche Sonderfälle',
         ],
-        durationSec: 55,
+        durationSec: 50,
         notes: [
-            'Zielzeit: ~55 Sek. | Roter Faden zurück zu Station 01: Aus der Idee „Geografie über Indizien“ ist eine spielbare Full-Stack-Webanwendung geworden.',
-            'Kurz bilanzieren, was läuft und welche Restpunkte sauber abgeschlossen werden.',
-            'Überleitung zur Live-Demo: „Statt weiter über TerraGuessr zu sprechen, spielen wir jetzt gemeinsam eine Runde live.“',
+            'Zielzeit: ~50 Sek. Ergebnis, nicht die Feature-Liste aus Engineering wiederholen.',
+            'Erreicht: ein spielbares Geografie-Spiel auf Wetterindizien, Solo und Mehrspieler, externe Wetter- und Kartendienste, eine modulare Architektur, Tests und Reviews während der Entwicklung.',
+            'Nicht behaupten, alle 20 Anforderungen seien vollständig umgesetzt oder live abgenommen. 19/20 sind im Code belegt, R17 war zum Stand b877221 nur konfiguriert.',
+            'Weiterentwicklungsmöglichkeiten: Standortpool erweitern, Spielmechaniken weiterentwickeln und balancen, Testabdeckung auf zusätzliche Sonderfälle ausweiten. Kein Live-Deploy und keine Team-Rollenmatrix — das sind keine Produktziele.',
+            'Überleitung zur Live-Demo: „Statt weiter über TerraGuessr zu sprechen, spielen wir jetzt gemeinsam eine Runde.“',
         ],
     },
 
