@@ -39,10 +39,7 @@ const BEVEL_SIZE = 3
 // Two-line title lettering in the starting (landing) area.
 // Positioned at the original "BRUNOSIMON" letter cluster centre, facing the
 // landing respawn so they read naturally on first arrival.
-const TITLE_LETTERING = [
-    { text: 'TERRA GUESSR', local: [ -5.2, -1.4, 3.1 ], capHeight: 1.3 },
-    { text: 'PRÄSENTIERT',  local: [ -5.2, -2.5, 3.1 ], capHeight: 0.78 },
-]
+const TITLE_LETTERING = []
 
 const STATION_SIGNAGE = {
     // Local offsets are relative to area.model.position (same space as every
