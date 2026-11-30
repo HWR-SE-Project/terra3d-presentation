@@ -92,8 +92,8 @@ export class ZoneIdentity
             context.fillText(number, 36, height / 2)
 
             context.fillStyle = PALETTE.cream
-            context.font = '600 44px Fredoka, ui-rounded, system-ui, sans-serif'
-            context.fillText(title, 176, height / 2)
+            context.font = '600 42px Fredoka, ui-rounded, system-ui, sans-serif'
+            context.fillText(title, 168, height / 2, width - 196)
 
             texture.needsUpdate = true
             for(const linked of texture.userData.linkedTextures ?? [])
@@ -191,7 +191,7 @@ export class ZoneIdentity
 
         this.spinners.push((delta) => { gemTop.rotation.y += delta * 0.6 })
 
-        const sign = this.placeSign(area, '01', 'KONZEPT', PALETTE.lime, [ 1.22, -1.7, 7.44 ])
+        const sign = this.placeSign(area, '01', 'IDEE & ZIELE', PALETTE.lime, [ 1.22, -1.7, 7.44 ])
 
         this.stands.konzept = { glow, sign, pulse: [ gemBottom, gemMiddle, gemTop ] }
     }
@@ -245,7 +245,7 @@ export class ZoneIdentity
             this.spinners.push((delta) => { merged.rotation.y += delta * (2 * Math.PI / 75) })
         }
 
-        const sign = this.placeSign(area, '02', 'GAMEPLAY', PALETTE.sky, [ -4.12, -1.3, -0.87 ])
+        const sign = this.placeSign(area, '02', 'PROJEKTTEAM', PALETTE.sky, [ -4.12, -1.3, -0.87 ])
 
         this.stands.gameplay = { glow, sign, pulse: pivot ? [ pivot ] : [] }
     }
@@ -277,7 +277,7 @@ export class ZoneIdentity
             core.scale.setScalar(1 + Math.sin(pulse * 2) * 0.12)
         })
 
-        const sign = this.placeSign(area, '03', 'ENGINEERING', PALETTE.amber, [ -4.14, -1.3, 0.04 ])
+        const sign = this.placeSign(area, '03', 'LÖSUNGEN', PALETTE.amber, [ -4.14, -1.3, 0.04 ])
 
         // core isn't a highlight target: it already runs its own continuous
         // scale-pulse every tick (above), which would otherwise fight a
@@ -325,7 +325,7 @@ export class ZoneIdentity
 
         this.spinners.push((delta) => { ring.rotation.y += delta * 0.3 })
 
-        const sign = this.placeSign(area, '04', 'QUALITÄT', PALETTE.lime, [ base.x + 0.7, base.y + 1.3, base.z ])
+        const sign = this.placeSign(area, '04', 'AUFWAND & FAZIT', PALETTE.lime, [ base.x + 0.7, base.y + 1.3, base.z ])
 
         this.stands.qualitaet = { glow, sign, pulse: [ ring, tickShort, tickLong ] }
     }

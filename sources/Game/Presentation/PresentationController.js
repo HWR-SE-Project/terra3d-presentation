@@ -17,10 +17,10 @@ import { clamp } from '../utilities/maths.js'
  *   its stand and pressing E.
  * - TOUR (optional): automated 3D walk + camera choreography across every
  *   station in sequence, toggled with T.
- * - LINEAR (fallback): instant 2D slide-to-slide mode across all 17 slides
+ * - LINEAR (fallback): instant 2D slide-to-slide mode across all 20 slides
  *   without 3D station walks, toggled with L (or booted directly via ?linear=1).
  *
- * Optional appendix slide (A1) sits strictly outside the main timed deck
+ * Optional appendix slides (A1, A2) sit strictly outside the main timed deck
  * and can be toggled on demand during Q&A via key A.
  */
 export class PresentationController
@@ -84,6 +84,8 @@ export class PresentationController
             { name: 'presentationStation2',   categories: [ 'tour', 'linear' ],                        keys: [ 'Keyboard.Digit2' ] },
             { name: 'presentationStation3',   categories: [ 'tour', 'linear' ],                        keys: [ 'Keyboard.Digit3' ] },
             { name: 'presentationStation4',   categories: [ 'tour', 'linear' ],                        keys: [ 'Keyboard.Digit4' ] },
+            { name: 'presentationPart5',      categories: [ 'tour', 'linear' ],                        keys: [ 'Keyboard.Digit5' ] },
+            { name: 'presentationPart6',      categories: [ 'tour', 'linear' ],                        keys: [ 'Keyboard.Digit6' ] },
         ])
 
         const on = (name, handler) =>
@@ -109,6 +111,8 @@ export class PresentationController
         on('presentationStation2', () => this.jumpToStation(STATION_ORDER[1]))
         on('presentationStation3', () => this.jumpToStation(STATION_ORDER[2]))
         on('presentationStation4', () => this.jumpToStation(STATION_ORDER[3]))
+        on('presentationPart5', () => this.goToSlide(17))
+        on('presentationPart6', () => this.goToSlide(19))
 
         document.addEventListener('fullscreenchange', () =>
         {

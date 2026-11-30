@@ -9,7 +9,7 @@ const params = new URLSearchParams(window.location.search)
 
 /**
  * Static 16:9 print / PDF export mode (?print=1).
- * Renders all 17 main slides + optional Q&A appendix slide in their fully revealed
+ * Renders all 20 main slides + optional Q&A appendix slides in their fully revealed
  * state with zero 3D/WebGL dependencies — ready for headless Chrome PDF export.
  */
 function bootPrintDeck()
@@ -60,7 +60,7 @@ function bootPrintDeck()
 
 /**
  * Pure 2D linear fallback presentation mode (?linear=1).
- * Guarantees instant, reliable delivery of all 17 slides + optional appendix
+ * Guarantees instant, reliable delivery of all 20 slides + optional appendix
  * even if WebGPU/WebGL or 3D navigation is unavailable on the presentation machine.
  */
 function bootLinearDeck()
@@ -186,6 +186,14 @@ function bootLinearDeck()
             const stationId = STATION_ORDER[Number(event.code.slice(-1)) - 1]
             if(stationId)
                 renderer.onStationSelect(stationId)
+        }
+        else if(event.code === 'Digit5' || event.code === 'Digit6')
+        {
+            appendixActive = false
+            const targetId = event.code === 'Digit5' ? 17 : 19
+            const backward = targetId < currentId
+            currentId = targetId
+            showSlide(getSlide(currentId), backward)
         }
     })
 

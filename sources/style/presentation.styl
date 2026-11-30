@@ -156,6 +156,7 @@ font-mono = "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace
             color lime
 
     &[data-layout="title"] &__brand,
+    &[data-layout="demo"] &__brand,
     &[data-layout="qa"] &__brand
         display none
 
@@ -175,13 +176,11 @@ font-mono = "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace
         font-variant-numeric tabular-nums
 
     &[data-theme="dark"] &__slide-num,
-    &[data-layout="agenda"] &__slide-num,
-    &[data-layout="goals"] &__slide-num,
-    &[data-layout="team"] &__slide-num,
-    &[data-layout="hours"] &__slide-num
+    &[data-layout="goals"] &__slide-num
         color light-muted
 
     &[data-layout="title"] &__footer-chrome,
+    &[data-layout="demo"] &__footer-chrome,
     &[data-layout="qa"] &__footer-chrome
         display none
 
@@ -272,6 +271,10 @@ font-mono = "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace
             margin 0.35em 0 0
             line-height 1.35
 
+            strong
+                font-weight 700
+                color forest
+
     &[data-theme="dark"]
         .slide-head__title
             color light-ink
@@ -344,6 +347,9 @@ font-mono = "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace
         &--38
             grid-template-columns 38% 62%
 
+        &--40
+            grid-template-columns 40% 60%
+
     .split-layout__dark
         background-color rgba(15, 16, 33, 0.86)
         color light-ink
@@ -394,7 +400,7 @@ font-mono = "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace
             font-weight 400
             font-size 0.98rem
             color light-body
-            padding-left 18px
+            padding-left 22px
             position relative
 
             &::before
@@ -411,82 +417,160 @@ font-mono = "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace
         color light-muted
         letter-spacing 0.01em
 
+    .split-rail__takeaway
+        margin 32px 0 0
+        padding-top 20px
+        border-top 1px solid hair-dark-strong
+        font-family font-display
+        font-weight 400
+        font-size 1.02rem
+        line-height 1.45
+        color light-ink
+
+        strong
+            font-weight 700
+            color lime
+
+    .split-light__label
+        font-family font-display
+        font-weight 600
+        font-size 0.78rem
+        letter-spacing 0.18em
+        text-transform uppercase
+        color forest
+        margin-bottom 10px
+
+    .split-light__lead
+        margin 14px 0 0
+        padding-left 16px
+        border-left 2.5px solid lime-mid
+        font-family font-display
+        font-weight 400
+        font-size clamp(1.02rem, 1.24vw, 1.16rem)
+        line-height 1.42
+        color ink-body
+        max-width 60ch
+
+        strong
+            font-weight 700
+            color ink
+
+    .split-rail__stats
+        display flex
+        flex-direction column
+        gap 16px
+        margin 6px 0 0
+
+        li
+            display flex
+            align-items baseline
+            gap 14px
+
+            strong
+                font-family font-display
+                font-weight 800
+                font-size 1.85rem
+                line-height 1
+                color lime
+                font-variant-numeric tabular-nums
+                min-width 76px
+
+            span
+                font-family font-display
+                font-size 0.92rem
+                color light-body
+
     // =========================================================================
-    // 01 — Title (Dark Editorial Hero + Live 3D Origami Globe)
+    // 01 — Title (Cinematic Centered Horizon Hero + Live 3D Origami Globe)
     // =========================================================================
 
     &[data-layout="title"]
         .hero--title
+            --hero-ref unquote('min(100vw, 177.78vh)')
+            --planet-stage calc(var(--hero-ref) * 0.67)
+            position relative
             width 100%
             height 100%
-            display flex
-            align-items center
-            justify-content center
-
-        .hero__inner
-            width 100%
-            max-width 1480px
-            padding 72px 96px
-            display grid
-            grid-template-columns minmax(0, 1.3fr) minmax(280px, 0.8fr)
-            align-items center
-            gap clamp(48px, 6vw, 108px)
+            overflow hidden
 
         .hero__header
+            position absolute
+            left 0
+            right 0
+            bottom calc(var(--planet-stage) * 0.41)
+            z-index 2
             display flex
             flex-direction column
-            align-items flex-start
+            align-items center
+            text-align center
+            padding 0 48px
+            pointer-events none
 
         .hero__academic
             font-family font-display
             font-weight 500
-            font-size 0.76rem
+            font-size calc(var(--hero-ref) * 0.0085)
             text-transform uppercase
-            letter-spacing 0.22em
+            letter-spacing 0.28em
             color light-muted
-            margin 0 0 22px
+            margin 0 0 calc(var(--hero-ref) * -0.006)
 
         .hero__name
+            width calc(var(--hero-ref) * 0.52)
+            margin 0
+            line-height 1
+
+        .hero__arc-svg
+            display block
+            width 100%
+            height auto
+            overflow visible
+
+        .hero__arc-text
             font-family font-display
             font-weight 800
-            font-size clamp(3.8rem, 6.4vw, 5.8rem)
-            line-height 0.96
-            letter-spacing -0.035em
-            margin 0
+            font-size 112px
+            letter-spacing 0.015em
 
         .hero__brand-terra
-            color light-ink
+            fill light-ink
 
         .hero__brand-guessr
-            color lime
+            fill lime
 
         .hero__tagline
             font-family font-display
             font-weight 300
-            font-size clamp(1.5rem, 2.3vw, 2.15rem)
+            font-size calc(var(--hero-ref) * 0.0195)
             line-height 1.24
+            letter-spacing 0.01em
             color light-body
-            margin 18px 0 0
+            margin calc(var(--hero-ref) * -0.008) 0 0
 
         .hero__rule
-            width 88px
+            width calc(var(--hero-ref) * 0.032)
+            min-width 40px
             height 2px
             background lime
-            margin clamp(1.8rem, 4vh, 2.6rem) 0 clamp(1.2rem, 2.6vh, 1.7rem)
+            opacity 0.85
+            margin calc(var(--hero-ref) * 0.016) 0 calc(var(--hero-ref) * 0.014)
 
         .hero__byline
             font-family font-display
             font-weight 500
-            font-size clamp(1rem, 1.2vw, 1.18rem)
+            font-size calc(var(--hero-ref) * 0.0112)
             color light-ink
-            letter-spacing 0.03em
+            letter-spacing 0.08em
             margin 0
 
         .hero__planet-stage
-            width clamp(260px, 26vw, 400px)
-            height clamp(260px, 26vw, 400px)
-            justify-self center
-            position relative
+            position absolute
+            left 50%
+            bottom calc(var(--planet-stage) * -0.68)
+            width var(--planet-stage)
+            height var(--planet-stage)
+            margin-left calc(var(--planet-stage) * -0.5)
+            z-index 1
             pointer-events none
 
         .hero__globe-host,
@@ -499,60 +583,208 @@ font-mono = "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace
             display block
 
     // =========================================================================
-    // 02 — Agenda (Pure White 4-Column Architectural Index + Dark Bottom Bar)
+    // 04 — Agenda (Clean Horizontal Visual Timeline & Proportional Overview)
     // =========================================================================
 
     &[data-layout="agenda"]
-        .agenda__grid
-            margin auto 0
-            display grid
-            grid-template-columns repeat(4, minmax(0, 1fr))
-            gap 44px
+        .slide-body
+            padding-top clamp(58px, 7.5vh, 84px)
+            padding-bottom clamp(52px, 7vh, 76px)
 
-        .agenda__col
-            border-top 2px solid ink
-            padding-top 22px
+        .slide-head
+            margin-bottom clamp(1.2rem, 2.5vh, 2rem)
+
+        .agenda-roadmap
+            margin auto 0
+            width 100%
             display flex
             flex-direction column
+            gap clamp(3.6rem, 9.5vh, 6.4rem)
 
-        .agenda__num
+        .agenda-tl
+            display grid
+            width 100%
+            align-items start
+
+        .agenda-tl__step
+            display flex
+            flex-direction column
+            min-width 0
+
+        .agenda-tl__top
+            padding-right clamp(18px, 2vw, 32px)
+            margin-bottom 16px
+
+        .agenda-tl__num
+            display inline-block
             font-family font-display
             font-weight 300
-            font-size 3rem
+            font-size clamp(2.15rem, 3vw, 2.95rem)
             line-height 1
-            color lime-mid
+            letter-spacing -0.02em
+            color ink-muted
             font-variant-numeric tabular-nums
-            margin-bottom 18px
 
-        .agenda__label
-            font-family font-display
-            font-weight 700
-            font-size 1.42rem
-            color ink
-            margin 0 0 6px
-            letter-spacing -0.015em
+        .agenda-tl__step.is-active .agenda-tl__num
+            font-weight 600
+            color lime-mid
 
-        .agenda__speaker
-            font-family font-display
-            font-weight 500
-            font-size 0.84rem
-            letter-spacing 0.06em
-            text-transform uppercase
-            color forest
-            margin 0 0 20px
+        // Continuous horizontal track with precision milestone nodes
+        .agenda-tl__rail
+            position relative
+            height 22px
+            display flex
+            align-items center
 
-        .agenda__topics
-            padding-top 16px
-            border-top 1px solid hair-light
+        .agenda-tl__node
+            position relative
+            z-index 2
+            flex-shrink 0
+            width 14px
+            height 14px
+            border-radius 50%
+            background white
+            border 2.5px solid ink
+            box-sizing border-box
+
+        .agenda-tl__step.is-active .agenda-tl__node
+            width 16px
+            height 16px
+            background lime-mid
+            border 3px solid white
+            outline 2px solid lime-mid
+
+        .agenda-tl__segment
+            flex 1
+            height 2px
+            background hair-light-strong
+            margin-left -1px
+
+        .agenda-tl__step.is-active .agenda-tl__segment
+            height 2.5px
+            background lime-mid
+
+        .agenda-tl__step.is-last .agenda-tl__segment
+            margin-right -2px
+
+        .agenda-tl__arrow
+            flex-shrink 0
+            width 10px
+            height 14px
+            overflow visible
+
+            polyline
+                fill none
+                stroke hair-light-strong
+                stroke-width 2
+                stroke-linecap square
+                stroke-linejoin miter
+
+        // Milestone content anchored directly beneath each node
+        .agenda-tl__body
             display flex
             flex-direction column
-            gap 10px
+            padding-right clamp(16px, 2vw, 30px)
 
-            li
-                font-size 0.94rem
+        .agenda-tl__step.is-last .agenda-tl__body
+            padding-right 0
+
+        .agenda-tl__stem
+            width 1.5px
+            height 22px
+            margin-left 6.25px
+            margin-bottom 14px
+            background hair-light-strong
+
+        .agenda-tl__step.is-active .agenda-tl__stem
+            margin-left 7.25px
+            background lime-mid
+
+        .agenda-tl__title
+            font-family font-display
+            font-weight 700
+            font-size clamp(1.06rem, 1.34vw, 1.36rem)
+            line-height 1.18
+            letter-spacing -0.015em
+            color ink
+            margin 0 0 9px
+
+        .agenda-tl__meta
+            display flex
+            align-items baseline
+            flex-wrap wrap
+            gap 7px
+            margin 0
+            line-height 1.3
+
+        .agenda-tl__speaker
+            font-family font-display
+            font-weight 600
+            font-size clamp(0.86rem, 1vw, 0.98rem)
+            letter-spacing 0.01em
+            color forest
+
+        .agenda-tl__sep
+            color ink-subtle
+            font-weight 400
+
+        .agenda-tl__dur
+            font-family font-mono
+            font-weight 500
+            font-size clamp(0.8rem, 0.9vw, 0.88rem)
+            color ink-body
+            font-variant-numeric tabular-nums
+
+        // Lightweight proportional total-structure strip
+        .agenda-overview
+            display flex
+            align-items flex-start
+            gap 8px
+            width 100%
+
+        .agenda-overview__item
+            display flex
+            flex-direction column
+            gap 12px
+            min-width 0
+
+        .agenda-overview__bar
+            display block
+            width 100%
+            height 4px
+            background hair-light-strong
+
+        .agenda-overview__item.is-primary .agenda-overview__bar
+            background navy
+
+        .agenda-overview__item.is-accent .agenda-overview__bar
+            background lime-mid
+
+        .agenda-overview__item.is-muted .agenda-overview__bar
+            background hair-light-strong
+
+        .agenda-overview__text
+            margin 0
+            font-family font-display
+            font-size clamp(0.86rem, 1vw, 0.98rem)
+            line-height 1.3
+            color ink-body
+            white-space nowrap
+
+            strong
+                font-weight 700
+                color ink
+                font-variant-numeric tabular-nums
+
+            span
                 font-weight 400
-                color ink-body
-                line-height 1.38
+
+        .agenda-overview__item.is-accent .agenda-overview__text strong
+            color forest
+
+        .agenda-overview__item.is-muted .agenda-overview__text span
+            font-weight 600
+            color ink
 
     // =========================================================================
     // 05, 10, 14 — Centered Section / Station Dividers (Dark & Light Themes)
@@ -627,73 +859,128 @@ font-mono = "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace
             color light-body
 
     // =========================================================================
-    // 03 — Split Idea (Reference Page 11 Numbered Rows on White + Dark Rail)
+    // 02 — Split Idea (Minimalist Dark Motivation Rail + Focused White Canvas)
     // =========================================================================
 
     &[data-layout="split-idea"]
-        .num-rows
-            margin-top 44px
+        .split-layout__dark
+            justify-content center
+            padding clamp(64px, 8vh, 96px) clamp(48px, 4.2vw, 76px) clamp(64px, 8vh, 96px) clamp(56px, 5vw, 96px)
+
+        .split-layout__light
+            justify-content center
+            padding clamp(64px, 8vh, 96px) clamp(64px, 6vw, 128px)
+
+        .split-rail__label
+            margin-bottom 22px
+            letter-spacing 0.2em
+
+        .split-rail__headline
+            font-size clamp(1.95rem, 2.7vw, 2.65rem)
+            font-weight 700
+            line-height 1.12
+            letter-spacing -0.025em
+            max-width 15ch
+            text-wrap balance
+
+        .idea-stage
+            width 100%
+            max-width 900px
+            margin 0 auto
             display flex
             flex-direction column
-            gap 34px
 
-        .num-row
-            display grid
-            grid-template-columns 72px minmax(0, 1fr)
-            gap 22px
-            align-items baseline
-
-        .num-row__idx
-            font-family font-display
+        .split-light__label
+            margin-bottom 22px
+            letter-spacing 0.2em
             font-weight 700
-            font-size 2.35rem
-            line-height 1
-            color lime-mid
-            font-variant-numeric tabular-nums
 
-        .num-row__body
+        .slide-head__title--split
+            font-size clamp(2.4rem, 3.45vw, 3.35rem)
+            font-weight 800
+            line-height 1.06
+            letter-spacing -0.03em
+            text-wrap balance
+
+        .split-light__lead
+            margin clamp(22px, 3vh, 32px) 0 0
+            padding-left 22px
+            border-left 3px solid lime-mid
             font-family font-display
             font-weight 400
-            font-size clamp(1.06rem, 1.35vw, 1.26rem)
-            line-height 1.46
+            font-size clamp(1.1rem, 1.36vw, 1.32rem)
+            line-height 1.5
             color ink-body
-
-            strong
-                font-weight 700
-                color ink
+            max-width 48ch
 
     // =========================================================================
-    // 04 — Goals + Flat Solid Kano KPI Block (Reference Page 4)
+    // 03 — Projektziele + Scientifically Accurate Kano-Modell Diagram
     // =========================================================================
 
     &[data-layout="goals"]
-        .goals
-            margin auto 0
-            display grid
-            grid-template-columns minmax(0, 1.65fr) minmax(340px, 0.92fr)
-            gap 64px
-            align-items center
+        .slide-body
+            padding 52px 80px 28px
 
-        .goals__list
+            @media only screen and (max-width 1360px)
+                padding 40px 48px 22px
+
+        .slide-head
+            margin-bottom clamp(1.2rem, 2.6vh, 2rem)
+
+        .goals
+            flex 1
+            min-height 0
+            display grid
+            grid-template-columns minmax(328px, 0.72fr) minmax(0, 1.62fr)
+            gap clamp(36px, 3.6vw, 52px)
+            align-items stretch
+
+        .goals__col
             display flex
             flex-direction column
-            gap 30px
+
+        .goals__head
+            display flex
+            align-items flex-end
+            min-height 38px
+            padding-bottom 12px
+            margin-bottom clamp(18px, 2.4vh, 28px)
+            border-bottom 2px solid ink
+
+        .goals__kicker,
+        .kano__kicker
+            font-family font-display
+            font-weight 700
+            font-size 0.76rem
+            line-height 1.2
+            letter-spacing 0.16em
+            text-transform uppercase
+            color forest
+            margin 0
+
+        .goals__list
+            margin auto 0
+            padding clamp(12px, 2vh, 24px) 0
+            display flex
+            flex-direction column
+            gap clamp(30px, 3.8vh, 46px)
 
         .goals__row
             display grid
-            grid-template-columns 64px minmax(0, 1fr)
+            grid-template-columns 44px minmax(0, 1fr)
             gap 20px
             align-items baseline
-            padding-top 20px
+            padding-top clamp(30px, 3.8vh, 46px)
             border-top 1px solid hair-light
 
             &:first-child
-                border-top 2px solid ink
+                padding-top 0
+                border-top none
 
         .goals__idx
             font-family font-display
             font-weight 700
-            font-size 1.9rem
+            font-size 1.68rem
             line-height 1
             color lime-mid
             font-variant-numeric tabular-nums
@@ -702,166 +989,1193 @@ font-mono = "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace
             h2
                 font-family font-display
                 font-weight 700
-                font-size 1.32rem
+                font-size 1.16rem
+                line-height 1.22
                 color ink
-                margin 0 0 6px
+                margin 0 0 8px
                 letter-spacing -0.015em
 
             p
-                font-size 0.98rem
+                font-size 0.88rem
                 font-weight 400
                 color ink-body
-                line-height 1.45
+                line-height 1.5
                 margin 0
+                text-wrap balance
 
-        .goals__kpi
-            background navy
-            color light-ink
-            padding 36px 36px 32px
+        // Right column: open academic Kano visualization (diagram as main visual focus)
+        .kano
             display flex
             flex-direction column
-            gap 24px
+            padding-left clamp(36px, 3.6vw, 52px)
+            border-left 1px solid hair-light
 
-        .goals__kpi-top
+        .kano__head
+            display flex
+            align-items flex-end
+            justify-content space-between
+            flex-wrap wrap
+            gap 12px
+            min-height 38px
+            padding-bottom 12px
+            margin-bottom clamp(18px, 2.4vh, 28px)
+            border-bottom 2px solid ink
+
+        .kano__prio
+            font-family font-display
+            font-size 0.82rem
+            line-height 1.2
+            font-weight 500
+            color ink-body
+            letter-spacing 0.01em
+            font-variant-numeric tabular-nums
+            margin 0
+            display flex
+            align-items baseline
+            gap 8px
+
+            strong
+                font-weight 700
+                color ink
+
+        .kano__prio-sep
+            color ink-subtle
+
+        .kano__content
+            display grid
+            grid-template-columns minmax(360px, 1.38fr) minmax(260px, 0.82fr)
+            gap clamp(32px, 3.4vw, 56px)
+            align-items center
+            margin auto 0
+
+        .kano__chart
+            width 100%
             display flex
             align-items center
-            gap 20px
+            justify-content center
 
-        .goals__kpi-value
-            font-family font-display
-            font-weight 800
-            font-size 4.4rem
-            line-height 0.9
-            letter-spacing -0.04em
-            color lime
-            font-variant-numeric tabular-nums
-
-        .goals__kpi-label
+        .kano-svg
             display block
-            font-family font-display
-            font-weight 700
-            font-size 1.22rem
-            color light-ink
-
-        .goals__kpi-sub
-            display block
-            margin-top 4px
-            font-family font-display
-            font-weight 400
-            font-size 0.88rem
-            color light-muted
-
-        .kano-bar
-            display flex
-            height 10px
             width 100%
-            gap 2px
+            max-width 560px
+            max-height 50vh
+            height auto
+            overflow visible
 
-        .kano-bar__seg
-            height 100%
+            &__guides
+                line
+                    stroke rgba(18, 20, 41, 0.08)
+                    stroke-width 1
+                    stroke-dasharray 3 4
 
-            &.is-base
-                background lime
-            &.is-perf
-                background ocean
-            &.is-delight
-                background amber-dark
-            &.is-indiff
-                background #5c617a
+            &__axis-line
+                stroke rgba(18, 20, 41, 0.36)
+                stroke-width 1.45
 
-        .kano-legend
+            &__arrow
+                fill none
+                stroke rgba(18, 20, 41, 0.58)
+                stroke-width 1.55
+                stroke-linecap round
+                stroke-linejoin round
+
+            &__origin
+                fill ink
+
+            &__axis-title
+                font-family font-display
+                font-size 13px
+                font-weight 700
+                fill ink
+                letter-spacing 0.01em
+
+            &__pole
+                font-family font-body
+                font-size 10.5px
+                font-weight 500
+                fill ink-muted
+
+        .kano-curve
+            fill none
+            stroke-linecap round
+            stroke-linejoin round
+
+            &--basis
+                stroke forest
+                stroke-width 3.4
+
+            &--perf
+                stroke ocean
+                stroke-width 3.2
+
+            &--delight
+                stroke amber-light
+                stroke-width 3.2
+
+            &--indiff
+                stroke #4b516b
+                stroke-width 2.9
+                stroke-dasharray 8 5
+
+        .kano-label
+            text
+                font-family font-display
+                font-size 11.5px
+                font-weight 700
+                letter-spacing 0.01em
+
+            &--basis
+                fill forest
+
+            &--perf
+                fill ocean
+
+            &--delight
+                fill amber-light
+
+            &--indiff
+                fill #4b516b
+
+        // Concise keyword legend aligned to the four color-coded Kano categories
+        .kano__groups
             display flex
             flex-direction column
-            gap 10px
+            gap clamp(14px, 2.2vh, 26px)
 
-            li
-                display flex
-                align-items center
-                gap 12px
-                font-family font-display
-                font-size 0.94rem
-                color light-body
+        .kano-group
+            padding 2px 0 2px 16px
+            border-left 3px solid hair-light-strong
 
-        .kano-legend__dot
-            width 9px
-            height 9px
-            flex-shrink 0
+            &--delight
+                border-left-color amber-light
 
-            &.is-base
-                background lime
-            &.is-perf
-                background ocean
-            &.is-delight
-                background amber-dark
-            &.is-indiff
-                background #5c617a
+                .kano-group__name,
+                .kano-group__count
+                    color amber-light
 
-        .kano-legend__name
-            flex 1
+            &--perf
+                border-left-color ocean
 
-        .kano-legend__val
+                .kano-group__name,
+                .kano-group__count
+                    color ocean
+
+            &--indiff
+                border-left-style dashed
+                border-left-color #4b516b
+
+                .kano-group__name,
+                .kano-group__count
+                    color #4b516b
+
+            &--basis
+                border-left-color forest
+
+                .kano-group__name,
+                .kano-group__count
+                    color forest
+
+        .kano-group__head
             font-family font-display
             font-weight 700
-            color light-ink
+            font-size 0.9rem
+            line-height 1.2
+            margin 0 0 7px
+            display flex
+            align-items baseline
+            gap 5px
+
+        .kano-group__count
+            font-weight 700
             font-variant-numeric tabular-nums
 
+        .kano-group__items
+            display flex
+            flex-direction column
+            gap 4px
+
+        .kano-keyword
+            position relative
+            padding-left 14px
+            font-family font-body
+            font-size 0.84rem
+            font-weight 400
+            line-height 1.38
+            color ink-body
+
+            &::before
+                content "–"
+                position absolute
+                left 0
+                color ink-subtle
+
     // =========================================================================
-    // 06 — Team & Roles (Unboxed 4-Column Typographic Grid + Dark Anchor Band)
+    // 06 — Unser Team (Centered 4-Portrait Showcase, Zero Chrome)
     // =========================================================================
 
     &[data-layout="team"]
-        .team__grid
-            margin auto 0
-            display grid
-            grid-template-columns repeat(4, minmax(0, 1fr))
-            gap 40px
+        .slide-body
+            justify-content center
+            align-items center
+            padding clamp(48px, 6.5vh, 80px) clamp(56px, 6vw, 112px)
 
-        .team__col
-            border-top 2px solid ink
-            padding-top 22px
+        .team__stage
+            width 100%
+            max-width 1400px
+            margin 0 auto
             display flex
             flex-direction column
+            align-items center
+            transform translateY(-1vh)
 
-        .team__num
-            font-family font-display
-            font-weight 300
-            font-size 2.5rem
-            line-height 1
-            color lime-mid
-            font-variant-numeric tabular-nums
-            margin-bottom 16px
+        .slide-head
+            margin-bottom clamp(2.2rem, 5vh, 3.8rem)
+
+        .slide-head__title
+            font-size clamp(2.35rem, 3.4vw, 3.2rem)
+            letter-spacing -0.028em
+
+        .team__grid
+            width 100%
+            display grid
+            grid-template-columns repeat(4, minmax(0, 1fr))
+            gap clamp(28px, 3.6vw, 60px)
+            align-items start
+
+        .team__member
+            display flex
+            flex-direction column
+            align-items center
+            text-align center
+            min-width 0
+
+        .team__portrait
+            width 100%
+            max-width clamp(220px, 21vw, 320px)
+            aspect-ratio 720 / 750
+            margin 0 0 clamp(22px, 3vh, 34px)
+            display flex
+            align-items flex-end
+            justify-content center
+
+            img
+                display block
+                width 100%
+                height 100%
+                max-height 45vh
+                object-fit contain
+                object-position center bottom
+                user-select none
+                pointer-events none
+
+        .team__meta
+            display flex
+            flex-direction column
+            align-items center
+            width 100%
 
         .team__name
             font-family font-display
             font-weight 700
-            font-size 1.55rem
-            color ink
-            margin 0 0 6px
+            font-size clamp(1.38rem, 1.85vw, 1.82rem)
+            line-height 1.15
             letter-spacing -0.02em
+            color ink
+            margin 0 0 8px
 
-        .team__pres
+        .team__role
             font-family font-display
             font-weight 600
-            font-size 0.92rem
+            font-size clamp(0.92rem, 1.12vw, 1.08rem)
+            line-height 1.25
+            letter-spacing 0.01em
             color forest
-            margin 0
+            margin 0 0 7px
 
-        .team__rule
-            width 100%
-            height 1px
-            background hair-light
-            margin 18px 0
-
-        .team__proj
-            font-size 0.9rem
+        .team__focus
+            font-family font-body
             font-weight 400
+            font-size clamp(0.8rem, 0.94vw, 0.92rem)
+            line-height 1.4
+            color ink-muted
+            margin 0
+            text-wrap balance
+
+    // =========================================================================
+    // 07 — Task Distribution Phase Matrix (Dark Editorial Rows + Member Matrix)
+    // =========================================================================
+
+    &[data-layout="distribution"]
+        .dist__list
+            margin auto 0
+            display flex
+            flex-direction column
+            border-top 2px solid hair-dark-strong
+
+        .dist__row
+            display grid
+            grid-template-columns 56px minmax(0, 1.55fr) minmax(170px, 0.7fr) 216px
+            gap 28px
+            align-items center
+            padding 22px 0
+            border-bottom 1px solid hair-dark
+
+        .dist__num
+            font-family font-display
+            font-weight 300
+            font-size 1.9rem
+            line-height 1
+            color lime
+            font-variant-numeric tabular-nums
+
+        .dist__main
+            h2
+                font-family font-display
+                font-weight 700
+                font-size 1.24rem
+                color light-ink
+                margin 0 0 4px
+                letter-spacing -0.015em
+
+            p
+                font-size 0.9rem
+                color light-body
+                line-height 1.4
+                margin 0
+
+        .dist__owners
+            font-family font-display
+            font-weight 600
+            font-size 0.88rem
+            color lime
+            letter-spacing 0.02em
+
+        .dist__matrix
+            display grid
+            grid-template-columns repeat(4, 1fr)
+            gap 10px
+            justify-items center
+
+        .dist__chip
+            width 44px
+            height 38px
+            display flex
+            align-items center
+            justify-content center
+            font-family font-mono
+            font-size 0.82rem
+            font-weight 600
+            border 1px solid hair-dark
+            color light-subtle
+            background transparent
+
+            &.is-active
+                border-color lime
+                background lime
+                color navy
+
+        .dist__legend
+            margin-top 24px
+            display flex
+            justify-content center
+            gap 36px
+
+            li
+                display flex
+                align-items center
+                gap 10px
+                font-family font-display
+                font-size 0.88rem
+                color light-muted
+
+                span
+                    display inline-flex
+                    align-items center
+                    justify-content center
+                    width 24px
+                    height 24px
+                    border 1px solid lime
+                    color lime
+                    font-family font-mono
+                    font-size 0.72rem
+                    font-weight 600
+
+    // =========================================================================
+    // 08 — Team Collaboration & Organization (Minimal Coherent Diagram)
+    // =========================================================================
+
+    &[data-layout="collaboration"]
+        .slide-body
+            justify-content center
+            align-items center
+            max-width 1520px
+            padding clamp(48px, 6vh, 80px) clamp(52px, 6vw, 104px)
+
+        .collab__stage
+            width 100%
+            max-width 1320px
+            margin 0 auto
+            display flex
+            flex-direction column
+            align-items center
+            transform translateY(-1vh)
+
+        .slide-head
+            margin-bottom clamp(3rem, 7vh, 5rem)
+
+        .slide-head__title
+            font-size clamp(2.25rem, 3.2vw, 3.05rem)
+            letter-spacing -0.025em
+
+        .collab__diagram
+            width 100%
+            display flex
+            flex-direction column
+            align-items center
+
+        // Main horizontal row: Left Group ⇄ Exchange Arrows ⇄ Right Group
+        .collab__main
+            width 100%
+            display grid
+            grid-template-columns minmax(310px, 1fr) minmax(300px, 0.96fr) minmax(310px, 1fr)
+            column-gap clamp(32px, 3.8vw, 60px)
+            align-items center
+
+        // Cohesive side groups (soft flat matte surface, zero lines, zero borders)
+        .collab__group
+            display flex
+            flex-direction column
+            align-items center
+            text-align center
+            padding clamp(32px, 4.4vh, 48px) clamp(26px, 2.6vw, 40px)
+            background rgba(18, 20, 41, 0.035)
+            min-width 0
+
+            &--right
+                background rgba(43, 110, 53, 0.05)
+
+        .collab__group-title
+            font-family font-display
+            font-weight 700
+            font-size clamp(1.5rem, 2.02vw, 2.05rem)
+            line-height 1.12
+            letter-spacing -0.024em
+            color ink
+            white-space nowrap
+            margin 0 0 clamp(22px, 3vh, 30px)
+
+        .collab__group--right .collab__group-title
+            color forest
+
+        // Clean inline tool lockup (logo + name side-by-side)
+        .collab__tool
+            display inline-flex
+            align-items center
+            justify-content center
+            gap 11px
+            min-width 0
+
+        .collab__logo-wrap
+            width clamp(28px, 2vw, 34px)
+            height clamp(28px, 2vw, 34px)
+            display flex
+            align-items center
+            justify-content center
+            flex-shrink 0
+
+        .collab__tool--channel .collab__logo-wrap
+            width clamp(26px, 1.85vw, 31px)
+            height clamp(26px, 1.85vw, 31px)
+
+        .collab__logo
+            display block
+            width 92%
+            height 92%
+
+            &--github
+                width 88%
+                height 88%
+
+            &--gdocs
+                width 96%
+                height 96%
+
+            &--whatsapp
+                width 90%
+                height 90%
+
+            &--discord
+                width 98%
+                height 98%
+
+        .collab__tool-name
+            font-family font-display
+            font-weight 600
+            font-size clamp(1.02rem, 1.16vw, 1.18rem)
+            line-height 1.2
+            letter-spacing -0.01em
+            color ink
+            white-space nowrap
+
+        .collab__tool--channel .collab__tool-name
+            font-size clamp(0.96rem, 1.08vw, 1.08rem)
             color ink-body
-            line-height 1.48
+
+        // AI usage metadata — grouped inside each side purely by whitespace
+        .collab__ai
+            margin-top clamp(24px, 3.2vh, 34px)
+            display flex
+            flex-direction column
+            align-items center
+            gap 5px
+            min-width 0
+
+        .collab__ai-label
+            font-family font-display
+            font-weight 700
+            font-size clamp(0.86rem, 0.96vw, 0.96rem)
+            line-height 1.2
+            letter-spacing 0.01em
+            color ink
+
+        .collab__ai.is-with .collab__ai-label
+            color forest
+
+        .collab__ai-items
+            display flex
+            flex-wrap wrap
+            align-items baseline
+            justify-content center
+            gap 0.36em
+            font-family font-body
+            font-weight 400
+            font-size clamp(0.84rem, 0.94vw, 0.94rem)
+            line-height 1.4
+            color ink-body
+
+        .collab__dot
+            color ink-subtle
+            font-weight 600
+            user-select none
+
+        .collab__ai.is-with .collab__dot
+            color forest
+            opacity 0.55
+
+        // Central exchange — the sole drawn connection on the slide
+        .collab__exchange
+            display flex
+            flex-direction column
+            gap clamp(30px, 4vh, 44px)
+            width 100%
+
+        .collab__flow
+            display flex
+            flex-direction column
+            align-items center
+            gap clamp(9px, 1.2vh, 13px)
+            width 100%
+
+        .collab__flow-label
+            font-family font-display
+            font-weight 600
+            font-size clamp(0.96rem, 1.12vw, 1.12rem)
+            line-height 1.2
+            letter-spacing -0.005em
+            color ink
+            white-space nowrap
+
+        .collab__flow--backward .collab__flow-label
+            color forest
+
+        .collab__arrow
+            display flex
+            align-items center
+            width 100%
+            height 14px
+
+        .collab__arrow-line
+            flex 1
+            height 2px
+            background ink
+
+        .collab__arrow-head
+            width 12px
+            height 14px
+            flex-shrink 0
+            overflow visible
+
+            polyline
+                fill none
+                stroke ink
+                stroke-width 2
+                stroke-linecap square
+                stroke-linejoin miter
+
+        .collab__flow--forward .collab__arrow-head
+            margin-left -2px
+
+        .collab__flow--backward
+            .collab__arrow-line
+                background forest
+
+            .collab__arrow-head
+                margin-right -2px
+
+                polyline
+                    stroke forest
+
+        // Shared communication channels quietly anchored below (zero dividers)
+        .collab__channels
+            margin-top clamp(46px, 6.8vh, 76px)
+            display flex
+            flex-direction column
+            align-items center
+            gap clamp(16px, 2.2vh, 22px)
+
+        .collab__channels-label
+            font-family font-display
+            font-weight 600
+            font-size 0.74rem
+            line-height 1.2
+            letter-spacing 0.16em
+            text-transform uppercase
+            color ink-muted
+
+        .collab__channel-list
+            display flex
+            align-items center
+            justify-content center
+            gap clamp(40px, 5vw, 72px)
+
+        .collab__channel
+            min-width 0
+
+        @media only screen and (max-width 1080px)
+            .collab__main
+                grid-template-columns minmax(230px, 1fr) minmax(240px, 0.95fr) minmax(230px, 1fr)
+                column-gap 20px
+
+            .collab__group
+                padding 24px 18px
+
+            .collab__group-title
+                font-size 1.26rem
+
+            .collab__flow-label
+                font-size 0.88rem
+
+            .collab__channel-list
+                gap 32px
+
+    // =========================================================================
+    // 10 — Technical Pivot: Street View Risk → 3D-Diorama Solution
+    // =========================================================================
+
+    &[data-layout="diorama-pivot"]
+        .presentation__scrim
+            background-color rgba(9, 10, 22, 0.94)
+            backdrop-filter blur(20px)
+            -webkit-backdrop-filter blur(20px)
+
+        &[data-flow="print"] .presentation__scrim,
+        &[data-standalone="true"] .presentation__scrim
+            background-color #0b0c1b
+            backdrop-filter none
+            -webkit-backdrop-filter none
+
+        .slide-body
+            justify-content center
+            align-items center
+            padding clamp(44px, 5.4vh, 68px) clamp(56px, 5.5vw, 96px)
+
+        .pivot__stage
+            width unquote('min(100%, 1240px, 115vh)')
+            margin 0 auto
+            display flex
+            flex-direction column
+            align-items stretch
+            container-type inline-size
+
+        .slide-head
+            margin-bottom clamp(1.75rem, 3.6vh, 2.5rem)
+
+        .slide-head__title
+            font-size clamp(2.05rem, 2.95vw, 2.8rem)
+            letter-spacing -0.026em
+            line-height 1.08
+
+        // Commanding centered hero screenshot
+        .pivot__hero
+            width 100%
+
+        .pivot__figure
+            margin 0
+            width 100%
+            display flex
+            flex-direction column
+
+        .pivot__frame
+            position relative
+            width 100%
+            border-radius 18px
+            overflow hidden
+            background navy
+            border 1px solid rgba(247, 248, 252, 0.08)
+            box-shadow 0 28px 72px rgba(3, 4, 12, 0.56)
+
+            img
+                display block
+                width 100%
+                height auto
+
+        // 3-part narrative progression aligned flush with the hero screenshot
+        .pivot__flow
+            width 100%
+            margin-top clamp(1.95rem, 4vh, 2.75rem)
+            display grid
+            grid-template-columns max-content minmax(48px, 1fr) max-content minmax(48px, 1fr) max-content
+            align-items center
+
+        .pivot__col
+            min-width 0
+
+            &.is-problem
+                .pivot__heading
+                    color rgba(247, 248, 252, 0.92)
+
+                .pivot__points li
+                    color rgba(224, 228, 242, 0.88)
+
+                    &::before
+                        color rgba(247, 248, 252, 0.42)
+
+            &.is-solution
+                .pivot__heading
+                    color light-ink
+
+                .pivot__points li
+                    color rgba(235, 238, 248, 0.94)
+
+                    &::before
+                        color rgba(186, 232, 98, 0.78)
+
+            &.is-outcome
+                .pivot__heading
+                    color lime
+
+                .pivot__points li
+                    color light-ink
+                    font-weight 500
+
+                    &::before
+                        color lime
+
+        .pivot__tag
+            display block
+            font-family font-display
+            font-weight 600
+            font-size clamp(0.66rem, 0.76vw, 0.74rem)
+            line-height 1.2
+            letter-spacing 0.18em
+            text-transform uppercase
+            margin-bottom 5px
+
+        .pivot__heading
+            font-family font-display
+            font-weight 600
+            font-size clamp(1.18rem, 1.44vw, 1.42rem)
+            line-height 1.15
+            letter-spacing -0.016em
+            color light-ink
+            margin 0 0 clamp(10px, 1.4vh, 14px)
+
+        .pivot__points
+            display flex
+            flex-direction column
+            gap clamp(6px, 0.9vh, 10px)
+
+            li
+                position relative
+                padding-left 16px
+                font-family font-body
+                font-weight 400
+                font-size clamp(0.78rem, 0.9vw, 0.9rem)
+                line-height 1.46
+                letter-spacing -0.004em
+                color light-body
+
+                &::before
+                    content "–"
+                    position absolute
+                    left 0
+                    font-weight 400
+
+        .pivot__connector
+            display flex
+            align-items center
+            justify-content center
+            padding 12px clamp(16px, 1.6vw, 24px) 0 clamp(10px, 1vw, 16px)
+
+            svg
+                display block
+                width clamp(34px, 2.7vw, 46px)
+                height auto
+                overflow visible
+
+                line, polyline
+                    fill none
+                    stroke rgba(186, 232, 98, 0.72)
+                    stroke-width 1.45
+                    stroke-linecap round
+                    stroke-linejoin round
+
+        @container (max-width: 960px)
+            .pivot__flow
+                grid-template-columns minmax(0, 1fr) 36px minmax(0, 1fr) 36px minmax(0, 1fr)
+                column-gap clamp(14px, 1.8vw, 22px)
+
+            .pivot__connector
+                padding 10px 0 0
+
+                svg
+                    width 28px
+
+    // =========================================================================
+    // 11 — Challenge Visual (Technische Herausforderungen & Lösungen)
+    // =========================================================================
+
+    &[data-layout="challenge-visual"]
+        .slide-body
+            max-width 1560px
+            padding clamp(46px, 5.4vh, 62px) clamp(40px, 4.4vw, 76px) clamp(38px, 4.5vh, 54px)
+
+        .slide-head
+            margin-bottom clamp(0.8rem, 1.8vh, 1.4rem)
+
+        .cvis
+            width 100%
+            margin auto 0
+            display grid
+            grid-template-columns repeat(2, minmax(0, 1fr))
+            gap clamp(24px, 2.8vw, 44px)
+            align-items stretch
+
+        .cvis__panel
+            display flex
+            flex-direction column
+            min-width 0
+            background rgba(243, 244, 248, 0.80)
+            border 1px solid hair-light
+            border-radius 10px
+            padding clamp(16px, 2vh, 22px) clamp(18px, 1.8vw, 24px) clamp(14px, 1.7vh, 18px)
+
+        .cvis__panel-head
+            display flex
+            align-items baseline
+            justify-content space-between
+            gap 16px
+            padding-bottom clamp(10px, 1.2vh, 13px)
+            margin-bottom clamp(10px, 1.2vh, 14px)
+            border-bottom 1px solid hair-light
+            flex-shrink 0
+
+        .cvis__panel-title
+            font-family font-display
+            font-weight 700
+            font-size clamp(1.18rem, 1.46vw, 1.42rem)
+            line-height 1.15
+            letter-spacing -0.02em
+            color ink
             margin 0
 
-            &.is-pending
-                color ink-muted
-                font-style italic
+        .cvis__panel-kicker
+            font-family font-mono
+            font-weight 500
+            font-size clamp(0.68rem, 0.78vw, 0.78rem)
+            letter-spacing 0.04em
+            color forest
+            white-space nowrap
+
+        .cvis__canvas
+            display flex
+            align-items center
+            justify-content center
+
+        .cvis__svg
+            width 100%
+            height auto
+            max-height 62vh
+            display block
+
+        // Architectural boxes & accents
+        .cvis-box
+            &--light
+                fill white
+                stroke rgba(18, 20, 41, 0.18)
+                stroke-width 1.35
+
+                &.is-dashed
+                    stroke-dasharray 5 4
+                    stroke rgba(59, 111, 212, 0.45)
+
+            &--navy
+                fill navy
+                stroke rgba(18, 20, 41, 0.9)
+                stroke-width 1.35
+
+            &--navy-inner
+                fill navy-soft
+                stroke rgba(247, 248, 252, 0.16)
+                stroke-width 1.2
+
+                &.is-highlight
+                    stroke rgba(186, 232, 98, 0.42)
+
+            &--outcome
+                fill white
+                stroke rgba(43, 110, 53, 0.34)
+                stroke-width 1.35
+
+        .cvis-accent
+            &--ocean
+                fill ocean
+
+            &--lime
+                fill lime
+
+            &--lime-mid
+                fill lime-mid
+
+            &--forest
+                fill forest
+
+            &--ink
+                fill ink
+
+        .cvis-core-rule
+            stroke rgba(247, 248, 252, 0.14)
+            stroke-width 1
+
+        .cvis-outcome-sep
+            stroke hair-light
+            stroke-width 1
+
+        // Flow lines, bus & arrowheads
+        .cvis-bus-line,
+        .cvis-bus-rail
+            fill none
+            stroke rgba(18, 20, 41, 0.34)
+            stroke-width 1.6
+            stroke-linecap square
+
+        .cvis-flow-line
+            fill none
+            stroke-width 2.2
+            stroke-linecap round
+            stroke-linejoin round
+
+            &.is-ocean
+                stroke ocean
+
+            &.is-forest
+                stroke forest
+
+            &.is-lime
+                stroke lime
+
+            &.is-lime-dim
+                stroke rgba(186, 232, 98, 0.65)
+
+            &.is-dashed
+                stroke-dasharray 5 4
+                stroke-width 1.8
+
+        .cvis-arrow-head
+            &.is-ocean
+                fill ocean
+
+            &.is-forest
+                fill forest
+
+            &.is-lime
+                fill lime
+
+        .cvis-pulse
+            opacity 0
+
+            &.is-ocean
+                fill ocean
+
+            &.is-forest
+                fill forest
+
+            &.is-lime
+                fill lime
+
+        // State machine nodes
+        .cvis-state__bg
+            fill navy-soft
+            stroke rgba(247, 248, 252, 0.2)
+            stroke-width 1.2
+
+        .cvis-state__ring
+            fill none
+            stroke lime
+            stroke-width 2.2
+            opacity 0
+
+        .cvis-state[data-state="playing"] .cvis-state__ring
+            opacity 1
+
+        // SVG Typography
+        .cvis-t-heading
+            font-family font-display
+            font-weight 700
+            font-size 20px
+            fill ink
+            letter-spacing -0.015em
+
+        .cvis-t-pill
+            font-family font-mono
+            font-weight 600
+            font-size 11.5px
+
+            &.is-ocean
+                fill ocean
+
+        .cvis-t-body
+            font-family font-body
+            font-weight 500
+            font-size 13.5px
+            fill ink-body
+
+        .cvis-t-mono
+            font-family font-mono
+            font-weight 400
+            font-size 11.5px
+            fill ink-muted
+
+            &.is-ocean
+                fill ocean
+
+        .cvis-t-edge
+            font-family font-display
+            font-weight 700
+            font-size 14px
+            letter-spacing 0.005em
+
+            &.is-ocean
+                fill ocean
+
+            &.is-forest
+                fill forest
+
+        .cvis-t-core-kicker
+            font-family font-display
+            font-weight 700
+            font-size 13.5px
+            letter-spacing 0.09em
+            fill lime
+
+        .cvis-t-core-sub
+            font-family font-body
+            font-weight 500
+            font-size 12.5px
+            fill light-body
+
+        .cvis-t-mod-title
+            font-family font-display
+            font-weight 700
+            font-size 16px
+            fill light-ink
+
+        .cvis-t-mod-body
+            font-family font-body
+            font-weight 400
+            font-size 12.5px
+            fill light-body
+
+        .cvis-t-mod-accent
+            font-family font-mono
+            font-weight 600
+            font-size 11.5px
+            fill lime
+
+        .cvis-t-client-title
+            font-family font-display
+            font-weight 700
+            font-size 18.5px
+            fill ink
+
+        .cvis-t-target-kicker
+            font-family font-mono
+            font-weight 600
+            font-size 10.5px
+            letter-spacing 0.08em
+            fill forest
+
+        .cvis-t-target-val
+            font-family font-display
+            font-weight 700
+            font-size 17.5px
+            fill forest
+
+        .cvis-t-group-kicker
+            font-family font-display
+            font-weight 700
+            font-size 12.5px
+            letter-spacing 0.09em
+            fill ink
+
+        .cvis-t-player-name
+            font-family font-display
+            font-weight 700
+            font-size 14.5px
+            fill ink
+
+        .cvis-t-state-code
+            font-family font-mono
+            font-weight 600
+            font-size 12px
+            fill lime
+
+        .cvis-t-state-title
+            font-family font-display
+            font-weight 700
+            font-size 15px
+            fill light-ink
+
+        .cvis-t-sm-loop
+            font-family font-mono
+            font-weight 500
+            font-size 11.5px
+            fill lime
+
+        .cvis-t-guar-title
+            font-family font-display
+            font-weight 700
+            font-size 14.5px
+            fill ink
+
+        .cvis-t-guar-detail
+            font-family font-body
+            font-weight 400
+            font-size 12px
+            fill ink-muted
+
+        @media only screen and (max-width 1080px)
+            .cvis
+                gap 18px
+
+            .cvis__panel
+                padding 14px 16px
+
+            .cvis__panel-title
+                font-size 1.05rem
+
+            .cvis__panel-kicker
+                display none
 
     // =========================================================================
     // 07 — Entry & Setup (Dark Large Side-by-Side Uncropped Screenshots)
@@ -1229,75 +2543,380 @@ font-mono = "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace
                 margin 0
 
     // =========================================================================
-    // 13 — Challenges & Solutions (Split 30/70 Unboxed Rows, Ref Pages 11 & 15)
+    // 12 & 18 — Split 40/60 Expressive Spreads (Shared Editorial Visual System)
     // =========================================================================
 
-    &[data-layout="challenges"]
-        .challenge-rows
-            margin-top 40px
+    &[data-layout="challenges"],
+    &[data-layout="statement"]
+        .split-layout__dark,
+        .split-layout__light
+            display grid
+            grid-template-columns minmax(0, 1fr)
+            grid-template-rows clamp(68px, 8.6vh, 94px) minmax(0, 1fr)
+            justify-content stretch
+            align-content stretch
+            gap 0
+
+        .split-layout__dark
+            padding clamp(72px, 10vh, 112px) clamp(36px, 3.6vw, 64px) clamp(62px, 8.5vh, 96px) clamp(48px, 5vw, 96px)
+
+        .split-layout__light
+            padding clamp(72px, 10vh, 112px) clamp(44px, 4.8vw, 96px) clamp(62px, 8.5vh, 96px) clamp(40px, 4vw, 76px)
+
+        .challenges-head
+            position relative
             display flex
             flex-direction column
-            gap 32px
+            justify-content flex-end
+            padding-bottom clamp(16px, 2.1vh, 24px)
 
-        .challenge-row
-            display grid
-            grid-template-columns 68px minmax(0, 1fr)
-            gap 20px
-            align-items baseline
-            padding-top 22px
-            border-top 1px solid hair-light
+        .challenges-head__rule
+            position absolute
+            left 0
+            right 0
+            bottom 0
+            height 2px
+            display block
 
-            &:first-child
-                border-top none
-                padding-top 0
+        .challenges-head--dark .challenges-head__rule
+            background hair-dark-strong
 
-        .challenge-row__idx
+        .challenges-head--light .challenges-head__rule
+            background hair-light-strong
+
+        .split-rail__headline
             font-family font-display
             font-weight 700
-            font-size 2.2rem
-            line-height 1
-            color lime-mid
+            font-size clamp(1.7rem, 2.25vw, 2.35rem)
+            line-height 1.08
+            letter-spacing -0.025em
+            color light-ink
+            margin 0
+            text-wrap balance
+
+        .slide-head__title--split
+            font-family font-display
+            font-weight 800
+            font-size clamp(1.9rem, 2.6vw, 2.75rem)
+            line-height 1.06
+            letter-spacing -0.03em
+            color ink
+            margin 0
+            text-wrap balance
+
+        // Left Panel — Quantitative Quality Visuals (3 synchronized bands)
+        .qstats
+            display grid
+            grid-template-rows repeat(3, minmax(0, 1fr))
+            height 100%
+            margin 0
+
+        .qstat
+            display flex
+            flex-direction column
+            justify-content center
+            gap clamp(14px, 2vh, 22px)
+            padding clamp(14px, 1.8vh, 22px) 0
+
+            & + .qstat
+                border-top 1px solid hair-dark
+
+        .qstat__head
+            display flex
+            align-items baseline
+            flex-wrap wrap
+            gap 6px clamp(14px, 1.3vw, 20px)
+
+        .qstat__value
+            font-family font-display
+            font-weight 800
+            font-size clamp(2.45rem, 3.35vw, 3.55rem)
+            line-height 0.92
+            letter-spacing -0.035em
+            color lime
             font-variant-numeric tabular-nums
 
-        .challenge-row__body
-            h2
-                font-family font-display
-                font-weight 700
-                font-size 1.24rem
-                color ink
-                margin 0 0 10px
+        .qstat--ratio.is-accent .qstat__value
+            color amber-dark
 
-            p
-                font-size 0.92rem
-                line-height 1.42
-                margin 0 0 6px
-                display grid
-                grid-template-columns 84px minmax(0, 1fr)
-                gap 12px
+        .qstat__denom
+            font-weight 600
+            font-size 0.58em
+            color rgba(247, 248, 252, 0.44)
+            letter-spacing -0.01em
+            margin-left 2px
 
-                &:last-child
-                    margin-bottom 0
+        .qstat__label
+            font-family font-display
+            font-weight 500
+            font-size clamp(0.96rem, 1.15vw, 1.2rem)
+            line-height 1.22
+            letter-spacing 0.005em
+            color rgba(247, 248, 252, 0.88)
 
-                span
-                    font-family font-display
-                    font-weight 700
-                    font-size 0.74rem
-                    letter-spacing 0.1em
-                    text-transform uppercase
-                    padding-top 3px
+        // 01: 377 Tests — Verification sweep meter + check
+        .qstat__viz--meter
+            display grid
+            grid-template-columns minmax(0, 1fr) 18px
+            align-items center
+            gap 12px
 
-        .challenge-row__prob
+        .qstat__meter-track
+            position relative
+            height 8px
+            background rgba(247, 248, 252, 0.11)
+            overflow hidden
+
+        .qstat__meter-fill
+            display block
+            width 100%
+            height 100%
+            background lime
+
+        .qstat__meter-check
+            width 18px
+            height 18px
+            display block
+            color lime
+
+        // 02: 19/20 Requirements — 20-segment precision bar
+        .qstat__viz--segments
+            display grid
+            grid-template-columns repeat(20, minmax(0, 1fr))
+            gap clamp(3px, 0.34vw, 5px)
+            height clamp(16px, 2.1vh, 22px)
+
+        .qstat__seg
+            display block
+            height 100%
+
+            &.is-done
+                background lime
+
+            &.is-open
+                background transparent
+                border 1.5px solid rgba(247, 248, 252, 0.38)
+                box-sizing border-box
+
+        // 03: 2x Review Effort — Compact Plan / Ist proportional bars
+        .qstat__ratio-grid
+            position relative
+            display flex
+            flex-direction column
+            gap 10px
+
+        .qstat__ratio-ref
+            position absolute
+            top -4px
+            bottom -4px
+            left calc(54px + (100% - 54px) * 0.5)
+            border-left 1px dashed rgba(247, 248, 252, 0.34)
+            pointer-events none
+            z-index 2
+
+        .qstat__ratio-row
+            display grid
+            grid-template-columns 40px minmax(0, 1fr)
+            gap 14px
+            align-items center
+
+        .qstat__ratio-tag
+            font-family font-mono
+            font-size 0.72rem
+            font-weight 500
+            letter-spacing 0.08em
+            text-transform uppercase
+            color light-muted
+
+            &.is-actual
+                color amber-dark
+                font-weight 600
+
+        .qstat__ratio-track
+            height 13px
+            background rgba(247, 248, 252, 0.08)
+            overflow hidden
+
+        .qstat__ratio-bar
+            display block
+            height 100%
+            width var(--w)
+
+            &.is-plan
+                background rgba(247, 248, 252, 0.4)
+
+            &.is-actual
+                background amber-dark
+
+        // Right Panel — 3 Compact Visual Stories (matching 3-band cadence)
+        .challenge-stories
+            display grid
+            grid-template-rows repeat(3, minmax(0, 1fr))
+            height 100%
+            margin 0
+
+        .challenge-story
+            display grid
+            grid-template-columns clamp(102px, 8.6vw, 144px) minmax(0, 1fr)
+            gap clamp(24px, 2.8vw, 44px)
+            align-items center
+            padding clamp(14px, 1.8vh, 22px) 0
+
+            & + .challenge-story
+                border-top 1px solid hair-light
+
+        .challenge-story__illu
+            display flex
+            align-items center
+            justify-content center
+
+        .story-illu__svg
+            display block
+            width 100%
+            height auto
+            overflow visible
+
+        .story-illu__guide
+            stroke rgba(18, 20, 41, 0.09)
+            stroke-width 1
+
+        .story-illu__axis,
+        .story-illu__ticks
+            stroke rgba(18, 20, 41, 0.24)
+            stroke-width 1.25
+            fill none
+
+        .story-illu__handoff
+            fill none
+            stroke-width 1.6
+            stroke-dasharray 2 2
+
+            &.is-forest
+                stroke forest
+
+            &.is-lime
+                stroke lime-mid
+
+        .story-illu__slot
+            &.is-ink
+                fill ink
+
+            &.is-forest
+                fill forest
+
+            &.is-lime
+                fill lime-mid
+
+        .story-illu__code
+            stroke ink-muted
+            stroke-width 2.4
+            stroke-linecap round
+
+            &.is-soft
+                stroke ink-subtle
+
+        .story-illu__spark
+            fill ink
+
+        .story-illu__lens-ring
+            fill white
+            stroke amber-light
+            stroke-width 2.2
+
+        .story-illu__lens-handle
+            stroke amber-light
+            stroke-width 2.8
+            stroke-linecap round
+
+        .story-illu__check
+            fill none
+            stroke amber-light
+            stroke-width 2.4
+            stroke-linecap round
+            stroke-linejoin round
+
+        .story-illu__rack
+            fill white
+            stroke ink
+            stroke-width 2
+
+        .story-illu__led
+            fill forest
+
+        .story-illu__vent
+            stroke ink-muted
+            stroke-width 1.8
+            stroke-linecap round
+
+        .story-illu__baseline
+            stroke rgba(18, 20, 41, 0.16)
+            stroke-width 1
+            stroke-dasharray 2.5 3
+
+        .story-illu__wave
+            fill none
+            stroke forest
+            stroke-width 2.2
+            stroke-linecap round
+            stroke-linejoin round
+
+        .story-illu__ping
+            fill forest
+
+        .challenge-story__body
+            display flex
+            flex-direction column
+            gap clamp(8px, 1vh, 13px)
+            min-width 0
+
+        .challenge-story__title
+            font-family font-display
+            font-weight 700
+            font-size clamp(1.32rem, 1.76vw, 1.88rem)
+            line-height 1.14
+            letter-spacing -0.02em
+            color ink
+            margin 0
+
+        .challenge-story__flow
+            display flex
+            flex-wrap wrap
+            align-items center
+            gap 0.22em 0.55em
+            font-family font-display
+            font-size clamp(0.88rem, 1.24vw, 1.34rem)
+            line-height 1.32
+            margin 0
+
+        .challenge-story__problem
+            font-weight 400
             color ink-muted
 
-            span
-                color amber-light
+        .challenge-story__arrow
+            display inline-flex
+            align-items center
+            flex-shrink 0
+            color forest
 
-        .challenge-row__sol
+            svg
+                display block
+                width 24px
+                height 12px
+                overflow visible
+
+            line, polyline
+                fill none
+                stroke currentColor
+                stroke-width 1.9
+                stroke-linecap round
+                stroke-linejoin round
+
+        .challenge-story.is-accent .challenge-story__arrow
+            color amber-light
+
+        .challenge-story__solution
+            font-weight 600
             color ink
-            font-weight 500
-
-            span
-                color forest
 
     // =========================================================================
     // 15 — Plan / Ist Hours (Borderless Swiss Table + Risks + Dark Anchor Band)
@@ -1650,161 +3269,931 @@ font-mono = "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace
             color ink-muted
 
     // =========================================================================
-    // 18 — Conclusion Statement (Split 38% Dark / 62% Crisp White)
+    // 14 — Effort Summary (Minimal Architectural Animated Waterfall)
+    // =========================================================================
+
+    &[data-layout="effort-summary"]
+        .slide-body
+            padding-top clamp(58px, 7.5vh, 84px)
+            padding-bottom clamp(34px, 4.8vh, 52px)
+
+        .slide-head
+            margin-bottom clamp(0.8rem, 2.2vh, 1.5rem)
+
+        .ewf
+            flex 1
+            min-height 0
+            width 100%
+            display flex
+            align-items center
+            justify-content center
+
+        .ewf__svg
+            display block
+            width 100%
+            max-width 1340px
+            max-height 100%
+            height auto
+            overflow visible
+
+        .ewf__grid-line
+            stroke rgba(18, 20, 41, 0.08)
+            stroke-width 1
+
+        .ewf__tick
+            font-family font-mono
+            font-size 13px
+            font-weight 400
+            fill ink-subtle
+            font-variant-numeric tabular-nums
+
+        .ewf__baseline
+            stroke rgba(18, 20, 41, 0.30)
+            stroke-width 1.5
+
+        .ewf__bar
+            &--base
+                fill navy
+
+            &--dev
+                fill amber-light
+
+            &--actual-base
+                fill navy-soft
+
+            &--actual-over
+                fill amber-light
+
+        .ewf__bridge
+            fill none
+            stroke-width 1.5
+            stroke-dasharray 4 4
+
+            &--base
+                stroke rgba(18, 20, 41, 0.30)
+
+            &--dev
+                stroke rgba(184, 93, 25, 0.56)
+
+        .ewf__datum-line
+            fill none
+            stroke rgba(43, 110, 53, 0.56)
+            stroke-width 1.5
+            stroke-dasharray 5 4
+
+        .ewf__datum-dot
+            fill forest
+
+        .ewf__datum-val
+            font-family font-mono
+            font-size 15px
+            font-weight 600
+            fill forest
+            font-variant-numeric tabular-nums
+
+        .ewf__datum-label
+            font-family font-display
+            font-size 13px
+            font-weight 500
+            fill ink-muted
+
+        .ewf__val
+            font-family font-display
+            font-weight 800
+            font-size 44px
+            letter-spacing -0.025em
+            fill ink
+            font-variant-numeric tabular-nums
+
+            &.is-base,
+            &.is-actual
+                font-size 46px
+
+            &.is-risk
+                fill forest
+
+            &.is-dev
+                fill amber-light
+
+        .ewf__unit
+            font-family font-display
+            font-weight 600
+            font-size 19px
+            letter-spacing 0.02em
+            fill ink-muted
+
+        .ewf__val.is-risk .ewf__unit
+            fill rgba(43, 110, 53, 0.72)
+
+        .ewf__val.is-dev .ewf__unit
+            fill rgba(184, 93, 25, 0.78)
+
+        .ewf__meta
+            font-family font-mono
+            font-size 15px
+            font-weight 600
+            letter-spacing 0.02em
+            fill forest
+            font-variant-numeric tabular-nums
+
+        .ewf__badge
+            rect
+                fill amber-light
+
+            text
+                font-family font-display
+                font-weight 700
+                font-size 18px
+                letter-spacing 0.01em
+                fill white
+                font-variant-numeric tabular-nums
+
+        .ewf__label
+            font-family font-display
+            font-weight 700
+            font-size 17px
+            letter-spacing -0.01em
+            fill ink
+
+            &.is-risk
+                fill forest
+
+            &.is-dev
+                fill amber-light
+
+        .ewf__note
+            margin clamp(0.6rem, 1.8vh, 1.25rem) auto 0
+            flex-shrink 0
+            font-family font-body
+            font-size 0.82rem
+            font-weight 400
+            color ink-muted
+            text-align center
+            letter-spacing 0.005em
+            line-height 1.4
+
+    // =========================================================================
+    // 15 — Effort Chart (Minimalist Dark Paired Bar Chart + Focal Percentage)
+    // =========================================================================
+
+    &[data-layout="effort-chart"]
+        .echart
+            margin auto 0
+            padding-bottom 2vh
+            display grid
+            grid-template-columns minmax(0, 1.52fr) minmax(350px, 0.86fr)
+            gap clamp(56px, 6.5vw, 120px)
+            align-items center
+
+            @media only screen and (max-width 1280px)
+                grid-template-columns minmax(0, 1.48fr) minmax(290px, 0.86fr)
+                gap clamp(36px, 4.5vw, 64px)
+
+        .echart__main
+            display flex
+            flex-direction column
+
+        .echart__legend
+            display grid
+            grid-template-columns 304px minmax(0, 1fr)
+            gap 34px
+            margin-bottom clamp(24px, 3vh, 36px)
+
+        .echart__legend-items
+            grid-column 2
+            display flex
+            align-items center
+            gap 34px
+            font-family font-display
+            font-size clamp(1rem, 1.18vw, 1.16rem)
+            font-weight 500
+            color light-body
+
+            span
+                display inline-flex
+                align-items center
+                gap 11px
+
+            i
+                display inline-block
+                width 24px
+
+                &.is-plan
+                    height 11px
+                    background rgba(247, 248, 252, 0.38)
+
+                &.is-actual
+                    height 18px
+                    background lime
+
+        .echart__unit
+            margin-left auto
+            font-family font-mono
+            font-size clamp(0.84rem, 0.94vw, 0.94rem)
+            font-weight 500
+            letter-spacing 0.04em
+            color light-muted
+
+        .echart__list
+            display flex
+            flex-direction column
+            gap clamp(22px, 3vh, 34px)
+
+        .echart__row
+            display grid
+            grid-template-columns 304px minmax(0, 1fr)
+            gap 34px
+            align-items center
+
+            &.is-focal
+                .echart__label strong
+                    font-weight 700
+                    color white
+
+                .echart__num.is-plan
+                    color light-body
+                    font-weight 500
+
+                .echart__num.is-actual
+                    color lime
+                    font-weight 700
+
+        .echart__label
+            strong
+                display block
+                font-family font-display
+                font-weight 500
+                font-size clamp(1.16rem, 1.46vw, 1.48rem)
+                letter-spacing -0.012em
+                color rgba(247, 248, 252, 0.84)
+                line-height 1.14
+                white-space nowrap
+
+        .echart__bars
+            display flex
+            flex-direction column
+            gap 6px
+
+        .echart__bar-line
+            display flex
+            align-items center
+            gap 15px
+
+            &.is-plan
+                height 20px
+
+            &.is-actual
+                height 26px
+
+        .echart__fill
+            display block
+            width var(--w)
+            min-width 8px
+            flex-shrink 0
+
+            &.is-plan
+                height 12px
+                background rgba(247, 248, 252, 0.38)
+
+            &.is-actual
+                height 24px
+                background lime
+
+        .echart__num
+            font-style normal
+            font-family font-mono
+            font-variant-numeric tabular-nums
+            line-height 1
+            white-space nowrap
+
+            &.is-plan
+                font-size clamp(0.88rem, 1.04vw, 1.02rem)
+                font-weight 400
+                color rgba(197, 201, 220, 0.80)
+
+            &.is-actual
+                font-size clamp(1.08rem, 1.3vw, 1.28rem)
+                font-weight 600
+                color rgba(247, 248, 252, 0.92)
+
+        .echart__callout
+            display flex
+            flex-direction column
+            align-items flex-start
+
+        .echart__callout-val
+            display inline-flex
+            align-items baseline
+            gap 0.1em
+            font-family font-display
+            font-weight 800
+            font-size clamp(5.6rem, 8.2vw, 8.4rem)
+            line-height 0.86
+            letter-spacing -0.04em
+            color lime
+            font-variant-numeric tabular-nums
+
+        .echart__callout-pct
+            font-size 0.7em
+            font-weight 700
+            letter-spacing -0.02em
+
+        .echart__callout-title
+            font-family font-display
+            font-weight 600
+            font-size clamp(1.48rem, 2.05vw, 2.02rem)
+            line-height 1.2
+            letter-spacing -0.015em
+            color light-ink
+            margin 24px 0 0
+            max-width 18ch
+            text-wrap balance
+
+        .echart__split
+            margin-top clamp(34px, 4.4vh, 48px)
+            width 100%
+            max-width 420px
+            display flex
+            flex-direction column
+            gap 13px
+
+        .echart__split-head
+            display flex
+            justify-content space-between
+            align-items baseline
+            font-family font-mono
+            font-size clamp(1.04rem, 1.22vw, 1.24rem)
+            font-weight 600
+            font-variant-numeric tabular-nums
+            line-height 1
+
+            .is-impl
+                color light-body
+
+            .is-other
+                color lime
+
+        .echart__split-bar
+            display flex
+            gap 4px
+            width 100%
+            height 16px
+
+        .echart__split-seg
+            display block
+            height 100%
+
+            &.is-impl
+                background rgba(247, 248, 252, 0.36)
+
+            &.is-other
+                background lime
+
+        @media only screen and (max-width 1280px), only screen and (max-height 780px)
+            .echart
+                padding-bottom 0
+
+            .echart__legend,
+            .echart__row
+                grid-template-columns 240px minmax(0, 1fr)
+                gap 22px
+
+            .echart__legend
+                margin-bottom 20px
+
+            .echart__list
+                gap 17px
+
+            .echart__bars
+                gap 4px
+
+            .echart__bar-line
+                gap 12px
+
+                &.is-plan
+                    height 16px
+
+                &.is-actual
+                    height 20px
+
+            .echart__fill
+                &.is-plan
+                    height 9px
+
+                &.is-actual
+                    height 18px
+
+            .echart__label strong
+                font-size 1.12rem
+
+            .echart__num
+                &.is-plan
+                    font-size 0.86rem
+
+                &.is-actual
+                    font-size 1.06rem
+
+            .echart__callout-val
+                font-size clamp(4.8rem, 7vw, 6.2rem)
+
+            .echart__callout-title
+                font-size clamp(1.32rem, 1.75vw, 1.56rem)
+                margin-top 18px
+
+            .echart__split
+                margin-top 28px
+                max-width 340px
+
+            .echart__split-bar
+                height 13px
+
+    // =========================================================================
+    // 16 — Effort Deviations & Causes (Light Architectural Diverging Bar Chart)
+    // =========================================================================
+
+    &[data-layout="effort-deviations"]
+        .slide-body
+            padding-top clamp(56px, 7.2vh, 82px)
+            padding-bottom clamp(34px, 4.6vh, 50px)
+
+        .slide-head
+            margin-bottom clamp(0.6rem, 1.8vh, 1.25rem)
+
+        .edev
+            flex 1
+            min-height 0
+            width 100%
+            display flex
+            align-items center
+            justify-content center
+
+        .edev__svg
+            display block
+            width 100%
+            max-width 1440px
+            max-height 100%
+            height auto
+            overflow visible
+
+        .edev__dir
+            font-family font-display
+            font-weight 700
+            font-size 13px
+            letter-spacing 0.14em
+            text-transform uppercase
+
+            &.is-over
+                fill amber-light
+
+            &.is-under
+                fill ocean
+
+        .edev__tick
+            font-family font-mono
+            font-size 13px
+            font-weight 400
+            fill #7c829b
+            font-variant-numeric tabular-nums
+
+            &.is-zero
+                font-weight 600
+                fill ink
+
+        .edev__axis-top
+            stroke rgba(18, 20, 41, 0.24)
+            stroke-width 1.25
+
+        .edev__grid-line
+            stroke rgba(18, 20, 41, 0.11)
+            stroke-width 1
+            stroke-dasharray 3 4
+
+        .edev__zero-line
+            stroke rgba(18, 20, 41, 0.48)
+            stroke-width 2
+
+        .edev__group-rule
+            stroke rgba(18, 20, 41, 0.10)
+            stroke-width 1
+
+        .edev__guide
+            stroke rgba(18, 20, 41, 0.19)
+            stroke-width 1
+            stroke-dasharray 2 5
+
+        .edev__rail
+            &.is-over
+                fill amber-light
+
+            &.is-exact
+                fill forest
+
+            &.is-under
+                fill ocean
+
+        .edev__cat
+            font-family font-display
+            font-weight 700
+            font-size 13px
+            letter-spacing 0.16em
+            text-transform uppercase
+
+            &.is-over
+                fill amber-light
+
+            &.is-exact
+                fill forest
+
+            &.is-under
+                fill ocean
+
+        .edev__pkg
+            font-family font-display
+            font-weight 600
+            font-size 22px
+            letter-spacing -0.01em
+            fill ink
+
+            &.is-hero
+                font-weight 800
+                font-size 24px
+                fill ink
+
+            &.is-under
+                font-weight 700
+
+        .edev__bar
+            &.is-over
+                fill #cf7429
+
+                &.is-hero
+                    fill amber-light
+
+            &.is-under
+                fill ocean
+
+        .edev__marker
+            &.is-exact
+                fill forest
+                stroke rgba(255, 255, 255, 0.94)
+                stroke-width 2.5
+                paint-order stroke
+
+            &.is-retro
+                fill rgba(255, 255, 255, 0.96)
+                stroke forest
+                stroke-width 2.5
+
+        .edev__val
+            font-family font-display
+            font-weight 800
+            font-size 23px
+            letter-spacing -0.02em
+            font-variant-numeric tabular-nums
+
+            &.is-over
+                fill amber-light
+
+                &.is-hero
+                    font-size 27px
+
+            &.is-exact
+                fill forest
+                font-size 21px
+                font-weight 700
+
+            &.is-under
+                fill ocean
+                font-size 24px
+
+        .edev__unit
+            font-family font-display
+            font-weight 600
+            font-size 14px
+            letter-spacing 0.02em
+            opacity 0.78
+
+        .edev__val.is-hero .edev__unit
+            font-size 15.5px
+
+        .edev__cause
+            font-family font-body
+            font-weight 400
+            font-size 18px
+            fill ink-body
+
+            &.is-hero,
+            &.is-under
+                font-weight 500
+                fill ink
+
+            &.is-retro
+                font-size 16px
+                fill ink-muted
+                font-style italic
+
+        .edev__dash
+            fill ink-subtle
+            font-style normal
+
+        .edev__note
+            margin clamp(0.5rem, 1.5vh, 1.1rem) auto 0
+            flex-shrink 0
+            font-family font-body
+            font-size 0.82rem
+            font-weight 400
+            color ink-muted
+            text-align center
+            letter-spacing 0.005em
+            line-height 1.4
+
+    // =========================================================================
+    // 18 — Zielerreichung & Fazit (Split 40/60 — Sibling to Slide 12)
     // =========================================================================
 
     &[data-layout="statement"]
-        .statement__left
-            padding 72px 64px 72px 88px
+        .split-layout__dark,
+        .split-layout__light
+            grid-template-rows clamp(148px, 19.5vh, 212px) minmax(0, 1fr)
 
         .statement__lines
             margin 0
             display flex
             flex-direction column
-            gap 6px
+            gap 2px
             font-family font-display
             font-weight 800
-            font-size clamp(3rem, 5vw, 4.5rem)
-            line-height 1.02
+            font-size clamp(1.95rem, 2.75vw, 2.95rem)
+            line-height 1.04
             letter-spacing -0.03em
             color light-ink
 
             .is-accent
                 color lime
 
-        .statement__right
-            padding 72px 88px 72px 80px
-            gap 40px
+        .qstat__viz-stack
+            display flex
+            flex-direction column
+            gap 9px
 
-        .statement__group
-            border-top 2px solid forest
-            padding-top 20px
+        .qstat__note
+            display flex
+            align-items center
+            gap 8px
+            margin 0
+            font-family font-mono
+            font-size clamp(0.66rem, 0.76vw, 0.76rem)
+            font-weight 400
+            letter-spacing 0.02em
+            color light-muted
+            line-height 1.25
 
-            h2
-                font-family font-display
-                font-weight 700
-                font-size 0.84rem
-                letter-spacing 0.16em
-                text-transform uppercase
-                color forest
-                margin 0 0 18px
+        .qstat__note-swatch
+            width 7px
+            height 10px
+            flex-shrink 0
+            border 1.5px solid rgba(247, 248, 252, 0.42)
+            box-sizing border-box
 
-            ul
-                display flex
-                flex-direction column
-                gap 14px
+        // 03: 0 API-Keys — Minimalist crossed-key mark + open channel indicators
+        .qstat__viz--zerokey
+            display grid
+            grid-template-columns 22px minmax(0, 1fr)
+            align-items center
+            gap 12px
 
-                li
-                    font-family font-display
-                    font-size 1.04rem
-                    font-weight 400
-                    color ink-body
-                    line-height 1.42
-                    padding-left 20px
-                    position relative
+        .qstat__zerokey-icon
+            width 22px
+            height 22px
+            display block
+            overflow visible
 
-                    &::before
-                        content "—"
-                        position absolute
-                        left 0
-                        color forest
+        .qstat__zerokey-key
+            fill none
+            stroke rgba(247, 248, 252, 0.44)
+            stroke-width 1.65
+            stroke-linecap round
+            stroke-linejoin round
 
-            &.is-open
-                border-top-color amber-light
+        .qstat__zerokey-slash
+            fill none
+            stroke lime
+            stroke-width 2.1
+            stroke-linecap round
 
-                h2
-                    color amber-light
+        .qstat__zerokey-channels
+            display grid
+            grid-template-columns repeat(2, minmax(0, 1fr))
+            gap 10px
 
-                ul li::before
-                    color amber-light
+        .qstat__zerokey-channel
+            display flex
+            align-items center
+            gap 10px
+            min-height 30px
+            padding 0 11px 0 0
+            background rgba(247, 248, 252, 0.065)
+            border 1px solid rgba(247, 248, 252, 0.1)
+            box-sizing border-box
+
+        .qstat__zerokey-bar
+            display block
+            width 3px
+            align-self stretch
+            background lime
+            flex-shrink 0
+
+        .qstat__zerokey-name
+            font-family font-display
+            font-style normal
+            font-weight 500
+            font-size clamp(0.78rem, 0.88vw, 0.88rem)
+            color light-ink
+            letter-spacing 0.01em
+
+        .qstat__zerokey-status
+            margin-left auto
+            font-family font-mono
+            font-weight 500
+            font-size clamp(0.64rem, 0.72vw, 0.72rem)
+            letter-spacing 0.08em
+            text-transform uppercase
+            color lime
+
+        // Right Panel — Project Objectives Copy & Custom Geometric SVGs
+        .goal-story__meta
+            display flex
+            flex-wrap wrap
+            align-items center
+            gap 0.2em 0.52em
+            font-family font-display
+            font-size clamp(0.9rem, 1.24vw, 1.34rem)
+            line-height 1.32
+            margin 0
+
+        .goal-story__tag
+            font-weight 500
+            color ink-body
+
+        .goal-story__sep
+            font-weight 700
+            color forest
+
+        .goal-illu__globe
+            fill white
+            stroke ink
+            stroke-width 2
+
+        .goal-illu__meridian
+            fill none
+            stroke rgba(18, 20, 41, 0.22)
+            stroke-width 1.2
+
+        .goal-illu__pin
+            &.is-forest
+                fill forest
+
+            &.is-lime
+                fill lime-mid
+
+        .goal-illu__sun
+            fill none
+            stroke lime-mid
+            stroke-width 1.9
+
+        .goal-illu__cloud
+            fill white
+            stroke forest
+            stroke-width 2
+            stroke-linejoin round
+
+        .goal-illu__biome
+            &.is-ink
+                fill ink
+
+            &.is-forest
+                fill forest
+
+            &.is-lime
+                fill lime-mid
+
+            &.is-muted
+                fill ink-muted
+
+        .goal-illu__frame
+            fill white
+            stroke ink
+            stroke-width 2
+
+        .goal-illu__dot
+            &.is-forest
+                fill forest
+
+            &.is-muted
+                fill ink-subtle
+
+        .goal-illu__url
+            stroke rgba(18, 20, 41, 0.2)
+            stroke-width 1.8
+            stroke-linecap round
+
+        .goal-illu__guest-stroke
+            fill none
+            stroke ink
+            stroke-width 2
+            stroke-linecap round
+
+        .goal-illu__entry-shaft,
+        .goal-illu__entry-head
+            fill none
+            stroke forest
+            stroke-width 2
+            stroke-linecap round
+            stroke-linejoin round
+
+        .goal-illu__portal-box
+            fill rgba(43, 110, 53, 0.08)
+            stroke forest
+            stroke-width 1.6
+
+        .goal-illu__play
+            fill lime-mid
+
+        .goal-illu__split
+            stroke rgba(18, 20, 41, 0.22)
+            stroke-width 1.2
+            stroke-dasharray 2 3
+
+        .goal-illu__bar,
+        .goal-illu__node
+            &.is-ink
+                fill ink
+
+            &.is-forest
+                fill forest
+
+            &.is-lime
+                fill lime-mid
+
+            &.is-muted
+                fill ink-muted
 
     // =========================================================================
-    // 19 — Live-Demo (Dark Open Launchpad + Slanted Lime Rule)
+    // 19 — Live-Demo (Minimalistic Centered Transition Slide)
     // =========================================================================
 
     &[data-layout="demo"]
         .demo
-            margin auto 0
-            display grid
-            grid-template-columns minmax(0, 1.25fr) 36px minmax(320px, 0.95fr)
-            gap 28px
+            width 100%
+            height 100%
+            display flex
             align-items center
+            justify-content center
 
-        .demo__steps
+        .demo__inner
             display flex
             flex-direction column
-            border-top 1px solid hair-dark-strong
+            align-items center
+            justify-content center
+            text-align center
+            padding 0 64px
+            max-width 1280px
 
-        .demo__step
-            display grid
-            grid-template-columns 48px minmax(0, 1fr)
-            gap 16px
-            align-items baseline
-            padding 16px 0
-            border-bottom 1px solid hair-dark
-
-            strong
-                display block
-                font-family font-display
-                font-weight 700
-                font-size 1.12rem
-                color light-ink
-                margin-bottom 2px
-
-            p
-                font-size 0.9rem
-                color light-muted
-                line-height 1.38
-                margin 0
-
-        .demo__step-num
-            font-family font-display
-            font-weight 700
-            font-size 1.15rem
-            color lime
-            font-variant-numeric tabular-nums
-
-        .demo__prompt
-            display flex
-            flex-direction column
-            padding-left 12px
-
-        .demo__prompt-label
-            font-family font-display
-            font-weight 600
-            font-size 0.78rem
-            letter-spacing 0.2em
-            text-transform uppercase
-            color lime
-            margin-bottom 14px
-
-        .demo__prompt-q
+        .demo__title
             font-family font-display
             font-weight 800
-            font-size clamp(2.1rem, 3.2vw, 3rem)
-            line-height 1.08
-            letter-spacing -0.025em
+            font-size clamp(4.2rem, 7.6vw, 7.2rem)
+            line-height 1.02
+            letter-spacing -0.03em
             color light-ink
             margin 0
 
-        .demo__prompt-hint
-            font-size 0.98rem
+        .demo__subtitle
+            font-family font-body
+            font-weight 400
+            font-size clamp(1.3rem, 1.9vw, 1.85rem)
+            line-height 1.4
+            letter-spacing 0.005em
             color light-body
-            line-height 1.48
-            margin 4px 0 22px
-
-        .demo__clues
-            font-family font-mono
-            font-size 0.78rem
-            color lime
-            letter-spacing 0.02em
-            margin 0
+            margin clamp(20px, 2.6vh, 34px) 0 0
+            max-width 40ch
 
     // =========================================================================
-    // 20 — Closing Q&A (Dark Corporate Asymmetric Split, Ref Page 30)
+    // 20 — Closing Q&A (Minimal Centered Composition + Continuous Confetti)
     // =========================================================================
 
     &[data-layout="qa"]
+        .presentation__scrim
+            background-color rgba(11, 12, 26, 0.91)
+            backdrop-filter blur(8px)
+            -webkit-backdrop-filter blur(8px)
+
+        &[data-flow="print"] .presentation__scrim,
+        &[data-standalone="true"] .presentation__scrim
+            background-color #0c0d1c
+            backdrop-filter none
+            -webkit-backdrop-filter none
+
         .qa
             width 100%
             height 100%
@@ -1812,24 +4201,43 @@ font-mono = "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace
             overflow hidden
             display flex
             align-items center
+            justify-content center
+
+        .qa__confetti-host
+            position absolute
+            inset 0
+            pointer-events none
+            overflow hidden
+
+            &--back
+                z-index 1
+
+            &--front
+                z-index 3
+
+        .qa__confetti-canvas
+            position absolute
+            inset 0
+            width 100%
+            height 100%
+            display block
 
         .qa__inner
             position relative
             z-index 2
-            width 100%
-            max-width 1480px
-            margin 0 auto
-            padding 0 112px
-            display grid
-            grid-template-columns minmax(0, 1.1fr) 48px minmax(0, 0.9fr)
-            gap 36px
+            display flex
+            flex-direction column
             align-items center
+            justify-content center
+            text-align center
+            padding 0 64px
+            max-width 1280px
 
         .qa__thanks
             font-family font-display
             font-weight 800
-            font-size clamp(3.4rem, 6vw, 5.4rem)
-            line-height 1
+            font-size clamp(4.2rem, 7.6vw, 7.4rem)
+            line-height 1.02
             letter-spacing -0.035em
             color light-ink
             margin 0
@@ -1837,67 +4245,54 @@ font-mono = "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace
         .qa__question
             font-family font-display
             font-weight 700
-            font-size clamp(2.6rem, 4.6vw, 4.1rem)
-            line-height 1.06
-            letter-spacing -0.025em
+            font-size clamp(2.6rem, 4.5vw, 4.4rem)
+            line-height 1.1
+            letter-spacing -0.022em
             color lime
-            margin 12px 0 0
-
-        .qa__slant
-            min-height 260px
-
-        .qa__right
-            display flex
-            flex-direction column
-            gap 10px
-
-        .qa__brand
-            font-family font-display
-            font-weight 800
-            font-size 1.9rem
-            letter-spacing -0.02em
-            margin-bottom 8px
-
-            span
-                color light-ink
-
-            em
-                font-style normal
-                color lime
-
-        .qa__byline
-            font-family font-display
-            font-weight 500
-            font-size 1.15rem
-            color light-ink
-            margin 0
-
-        .qa__academic
-            font-family font-display
-            font-weight 400
-            font-size 0.9rem
-            letter-spacing 0.1em
-            text-transform uppercase
-            color light-muted
-            margin 0
-
-        .qa__hint
-            margin 18px 0 0
-            font-family font-mono
-            font-size 0.72rem
-            color light-subtle
+            margin clamp(18px, 2.2vh, 30px) 0 0
 
     // =========================================================================
     // Appendix A1 — Clean Borderless 2-Column Requirements Matrix
     // =========================================================================
 
-    &[data-layout="appendix-audit"]
+    &[data-layout="appendix-audit"],
+    &[data-layout="appendix-effort"]
         .audit__tables
             margin auto 0
             display grid
             grid-template-columns repeat(2, minmax(0, 1fr))
             gap 40px
             align-items start
+
+        .aeffort__summary
+            margin 22px 0 12px
+            padding 16px 20px
+            background mist
+            border-top 2px solid ink
+            display grid
+            grid-template-columns repeat(3, minmax(0, 1fr))
+            gap 24px
+
+            li
+                display flex
+                flex-direction column
+                gap 3px
+
+                strong
+                    font-family font-display
+                    font-weight 700
+                    font-size 0.84rem
+                    color ink
+
+                span
+                    font-family font-mono
+                    font-size 0.72rem
+                    color ink-muted
+
+                em
+                    font-style normal
+                    font-weight 600
+                    color forest
 
         .audit__table
             width 100%
@@ -2045,6 +4440,5 @@ html.is-print-deck body
         break-after auto
         page-break-after auto
 
-    .hero__planet-stage
-        width 390px
-        height 390px
+    .hero--title
+        --hero-ref 1920px

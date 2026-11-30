@@ -36,6 +36,14 @@ const EXTRUDE_DEPTH = 24
 const BEVEL_THICKNESS = 4
 const BEVEL_SIZE = 3
 
+// Two-line title lettering in the starting (landing) area.
+// Positioned at the original "BRUNOSIMON" letter cluster centre, facing the
+// landing respawn so they read naturally on first arrival.
+const TITLE_LETTERING = [
+    { text: 'TERRA GUESSR', local: [ -5.2, -1.4, 3.1 ], capHeight: 1.3 },
+    { text: 'PRÄSENTIERT',  local: [ -5.2, -2.5, 3.1 ], capHeight: 0.78 },
+]
+
 const STATION_SIGNAGE = {
     // Local offsets are relative to area.model.position (same space as every
     // ZoneIdentity.js local[] array). y is the zone's authored ground level
@@ -60,19 +68,19 @@ const STATION_SIGNAGE = {
         capHeight: 0.58,
     },
     gameplay: {
-        text: 'ISABEL',
+        text: 'LINUS',
         local: [ -3.30, -3.20, -4.44 ],
-        capHeight: 0.40,
+        capHeight: 0.44,
     },
     engineering: {
-        text: 'YEVHEN',
+        text: 'ISABEL',
         local: [ -0.15, -3.20, -2.95 ],
-        capHeight: 0.50,
+        capHeight: 0.48,
     },
     qualitaet: {
-        text: 'LINUS',
+        text: 'YEVHEN',
         local: [ -3.56, -2.75, 0.40 ],
-        capHeight: 0.50,
+        capHeight: 0.48,
     },
 }
 
@@ -94,6 +102,8 @@ export class NameLettering
 
         for(const id of Object.keys(STATION_SIGNAGE))
             this.build(id)
+
+        this.buildTitleLettering()
     }
 
     /**
@@ -217,5 +227,39 @@ export class NameLettering
 
         this.game.scene.add(mesh)
         this.names[id] = mesh
+    }
+
+    buildTitleLettering()
+    {
+        const area = this.game.world.areas.landing
+        if(!area)
+            return
+
+        const respawn = this.game.respawns?.getByName('landing')
+
+        for(const config of TITLE_LETTERING)
+        {
+            const geometry = this.buildGeometry(config.text, config.capHeight)
+            const material = this.game.materials.list.get('palette')
+
+            const mesh = new THREE.Mesh(geometry, material)
+            mesh.castShadow = true
+            mesh.receiveShadow = true
+
+            const worldX = area.model.position.x + config.local[0]
+            const worldY = area.model.position.y + config.local[1]
+            const worldZ = area.model.position.z + config.local[2]
+            mesh.position.set(worldX, worldY, worldZ)
+
+            if(respawn)
+            {
+                mesh.rotation.y = Math.atan2(
+                    respawn.position.x - worldX,
+                    respawn.position.z - worldZ,
+                )
+            }
+
+            this.game.scene.add(mesh)
+        }
     }
 }

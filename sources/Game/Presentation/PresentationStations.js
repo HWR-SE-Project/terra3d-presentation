@@ -89,22 +89,22 @@ export const INTERACTION_RADIUS = 3.2
 // ever read it - this file is the single source of truth, not the glb.
 const RAW = {
     konzept: {
-        title: 'Konzept',
+        title: 'Projektidee & Ziele',
         slideRange: [ 1, 4 ],
         center: vec2(35.27, -40.61),
         landmark: vec2(32.46, -33.18), // faceted gem stack
         accent: '#bae862',
     },
     gameplay: {
-        title: 'Team & Produkt',
-        slideRange: [ 5, 9 ],
+        title: 'Projektteam & Rollen',
+        slideRange: [ 5, 8 ],
         center: vec2(67.99, 6.62),
         landmark: vec2(67.03, 3.15), // origami Earth globe
         accent: '#bae862',
     },
     engineering: {
-        title: 'Engineering',
-        slideRange: [ 10, 13 ],
+        title: 'Herausforderungen & Lösungen',
+        slideRange: [ 9, 12 ],
         center: vec2(-1.67, 20.73),
         landmark: vec2(-2.97, 20.13), // pulsing core
         accent: '#bae862',
@@ -116,8 +116,8 @@ const RAW = {
         standPointOverride: vec2(-0.02, 20.65),
     },
     qualitaet: {
-        title: 'Aufwand & Qualität',
-        slideRange: [ 14, 20 ],
+        title: 'Aufwand & Abschluss',
+        slideRange: [ 13, 20 ],
         center: vec2(-9.59, 70.70),
         landmark: vec2(-11.41, 69.45), // ring + checkmark
         accent: '#bae862',
