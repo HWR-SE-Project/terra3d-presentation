@@ -31,6 +31,7 @@ export class ZoneIdentity
         this.setGameplay()
         this.setEngineering()
         this.setQualitaet()
+        this.setAbschluss()
 
         this.game.ticker.events.on('tick', () =>
         {
@@ -245,7 +246,7 @@ export class ZoneIdentity
             this.spinners.push((delta) => { merged.rotation.y += delta * (2 * Math.PI / 75) })
         }
 
-        const sign = this.placeSign(area, '02', 'PROJEKTTEAM', PALETTE.sky, [ -4.12, -1.3, -0.87 ])
+        const sign = this.placeSign(area, '02', 'TEAM & GAMEPLAY', PALETTE.sky, [ -4.12, -1.3, -0.87 ])
 
         this.stands.gameplay = { glow, sign, pulse: pivot ? [ pivot ] : [] }
     }
@@ -328,6 +329,63 @@ export class ZoneIdentity
         const sign = this.placeSign(area, '04', 'AUFWAND & FAZIT', PALETTE.lime, [ base.x + 0.7, base.y + 1.3, base.z ])
 
         this.stands.qualitaet = { glow, sign, pulse: [ ring, tickShort, tickLong ] }
+    }
+
+    setAbschluss()
+    {
+        const area = this.game.world.areas.abschluss
+        if(!area)
+            return
+
+        // Landmark sits at (-61.50, 0, 70.50), local offset (2.50, 0, -2.00)
+        // from the synthetic area root at (-64.00, 0, 72.50).
+        const base = { x: 2.50, y: 0, z: -2.00 }
+
+        const glow = this.placeGlowDisc(area, 'emissiveLimeRadialGradient', 1.15, [ base.x, base.y + 0.02, base.z ])
+
+        // Stepped faceted plinth + rising 8-point summit star + glowing beacon
+        const plinth = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.42, 0.56, 0.34, 6),
+            new MeshDefaultMaterial({ colorNode: color(PALETTE.cream) })
+        )
+        plinth.position.fromArray(this.worldPosition(area, [ base.x, base.y + 0.17, base.z ]))
+        plinth.castShadow = true
+        plinth.receiveShadow = true
+        this.game.scene.add(plinth)
+
+        const starGroup = new THREE.Group()
+        starGroup.position.fromArray(this.worldPosition(area, [ base.x, base.y + 1.18, base.z ]))
+
+        const starA = new THREE.Mesh(
+            new THREE.OctahedronGeometry(0.46, 0),
+            new MeshDefaultMaterial({ colorNode: color(PALETTE.lime) })
+        )
+        const starB = new THREE.Mesh(
+            new THREE.OctahedronGeometry(0.46, 0),
+            new MeshDefaultMaterial({ colorNode: color(PALETTE.cream) })
+        )
+        starB.rotation.set(Math.PI / 4, Math.PI / 4, 0)
+        starA.castShadow = true
+        starB.castShadow = true
+        starGroup.add(starA, starB)
+        this.game.scene.add(starGroup)
+
+        const beacon = new THREE.Mesh(
+            new THREE.IcosahedronGeometry(0.18, 0),
+            this.game.materials.list.get('emissiveLimeRadialGradient')
+        )
+        beacon.position.fromArray(this.worldPosition(area, [ base.x, base.y + 1.92, base.z ]))
+        this.game.scene.add(beacon)
+
+        this.spinners.push((delta) =>
+        {
+            starGroup.rotation.y += delta * 0.45
+            beacon.rotation.y -= delta * 0.7
+        })
+
+        const sign = this.placeSign(area, '05', 'ABSCHLUSS', PALETTE.lime, [ 0.35, 1.45, -2.45 ])
+
+        this.stands.abschluss = { glow, sign, pulse: [ plinth, starGroup, beacon ] }
     }
 
     /**

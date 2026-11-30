@@ -79,6 +79,11 @@ const STATION_SIGNAGE = {
         local: [ -3.56, -2.75, 0.40 ],
         capHeight: 0.48,
     },
+    abschluss: {
+        text: 'MAKSYM',
+        local: [ 3.23, 0.00, 0.36 ],
+        capHeight: 0.54,
+    },
 }
 
 export class NameLettering

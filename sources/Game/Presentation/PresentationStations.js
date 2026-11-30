@@ -96,15 +96,15 @@ const RAW = {
         accent: '#bae862',
     },
     gameplay: {
-        title: 'Projektteam & Rollen',
-        slideRange: [ 5, 8 ],
+        title: 'Team & Gameplay',
+        slideRange: [ 5, 9 ],
         center: vec2(67.99, 6.62),
         landmark: vec2(67.03, 3.15), // origami Earth globe
         accent: '#bae862',
     },
     engineering: {
         title: 'Herausforderungen & Lösungen',
-        slideRange: [ 9, 12 ],
+        slideRange: [ 10, 13 ],
         center: vec2(-1.67, 20.73),
         landmark: vec2(-2.97, 20.13), // pulsing core
         accent: '#bae862',
@@ -116,15 +116,22 @@ const RAW = {
         standPointOverride: vec2(-0.02, 20.65),
     },
     qualitaet: {
-        title: 'Aufwand & Abschluss',
-        slideRange: [ 13, 20 ],
+        title: 'Aufwand Plan / Ist',
+        slideRange: [ 14, 17 ],
         center: vec2(-9.59, 70.70),
         landmark: vec2(-11.41, 69.45), // ring + checkmark
         accent: '#bae862',
     },
+    abschluss: {
+        title: 'Erkenntnisse & Abschluss',
+        slideRange: [ 18, 21 ],
+        center: vec2(-64.00, 72.50),
+        landmark: vec2(-61.50, 70.50), // summit beacon + compass star
+        accent: '#bae862',
+    },
 }
 
-export const STATION_ORDER = [ 'konzept', 'gameplay', 'engineering', 'qualitaet' ]
+export const STATION_ORDER = [ 'konzept', 'gameplay', 'engineering', 'qualitaet', 'abschluss' ]
 
 export const STATIONS = {}
 
@@ -159,8 +166,11 @@ const ROUTE_OVERRIDES = {
     'konzept>gameplay': [ STATIONS.konzept.standPoint, vec2(37.89, -16.68), STATIONS.gameplay.standPoint ],
     'konzept>engineering': [ STATIONS.konzept.standPoint, vec2(47.52, 0.66), STATIONS.engineering.standPoint ],
     'konzept>qualitaet': [ STATIONS.konzept.standPoint, vec2(17.79, -24.75), STATIONS.qualitaet.standPoint ],
+    'konzept>abschluss': [ STATIONS.konzept.standPoint, vec2(-12.00, -32.00), vec2(-20.00, 62.00), STATIONS.abschluss.standPoint ],
     'gameplay>engineering': [ STATIONS.gameplay.standPoint, vec2(44.59, 0.64), STATIONS.engineering.standPoint ],
     'gameplay>qualitaet': [ STATIONS.gameplay.standPoint, vec2(29.31, 5.21), STATIONS.qualitaet.standPoint ],
+    'gameplay>abschluss': [ STATIONS.gameplay.standPoint, vec2(29.31, 5.21), vec2(-18.00, 64.00), STATIONS.abschluss.standPoint ],
+    'engineering>abschluss': [ STATIONS.engineering.standPoint, vec2(-20.00, 58.00), STATIONS.abschluss.standPoint ],
 }
 
 export function getStation(id)

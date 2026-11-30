@@ -1,17 +1,17 @@
 /**
  * Slide content — pure data, decoupled from SlideRenderer and PresentationController.
  *
- * 20-slide corporate-editorial academic presentation across 4 3D stations
+ * 21-slide corporate-editorial academic presentation across 5 3D stations
  * (+ 2 optional Q&A appendix slides A1 & A2), strictly compliant with SWE Kurs B 2026
  * examination requirements (Gruppe D: Maksym, Linus, Isabel, Yevhen · 25–30 Min.):
  *
  *   Teil 1 — Maksym : Projektidee & Ziele                (Folien 01–04 · 3:00 Min.)
- *   Teil 2 — Linus  : Projektteam & Rollenverteilung     (Folien 05–08 · 4:00 Min.)
- *   Teil 3 — Isabel : Herausforderungen & Lösungen       (Folien 09–12 · 4:00 Min.)
- *   Teil 4 — Yevhen : Aufwandsgegenüberstellung Plan/Ist (Folien 13–16 · 4:00 Min.)
- *   Teil 5 — Maksym : Erkenntnisse & Abschluss           (Folien 17–18 · 1:00 Min.)
+ *   Teil 2 — Linus  : Team & Gameplay                    (Folien 05–09 · 4:00 Min.)
+ *   Teil 3 — Isabel : Herausforderungen & Lösungen       (Folien 10–13 · 4:00 Min.)
+ *   Teil 4 — Yevhen : Aufwandsgegenüberstellung Plan/Ist (Folien 14–17 · 4:00 Min.)
+ *   Teil 5 — Maksym : Erkenntnisse & Fazit               (Folien 18–19 · 1:00 Min.)
  *                     → Maksym gesamt: 3:00 + 1:00 = 4:00 Min.
- *   Teil 6 — Team   : Live-Demo & Fragerunde             (Folien 19–20 · 5–10 Min. + 4:00 Min. Q&A)
+ *   Teil 6 — Team   : Live-Demo & Fragerunde             (Folien 20–21 · 5–10 Min. + 4:00 Min. Q&A)
  *
  *   Gesamt-Vortragszeit: 16:00 Min. (4 × 4:00 Min.)
  *   Live-Demo:           5–10 Min. (Richtwert ~7–8 Min.)
@@ -39,13 +39,12 @@ export const SLIDES = {
         subtitle: 'Die Welt spielerisch entdecken.',
         byline: 'Maksym · Linus · Isabel · Yevhen',
         academicLine: 'Abschlusspräsentation · 2026',
-        durationSec: 40,
+        durationSec: 35,
         notes: [
-            'Sprecher: Maksym | Zielzeit: ~40 Sek. (Teil 1 gesamt: 3:00 Min. · Maksym gesamt inkl. Teil 5: 4:00 Min.)',
+            'Sprecher: Maksym | Zielzeit: ~35 Sek. (Teil 1 gesamt: 3:00 Min. · Maksym gesamt inkl. Teil 5: 4:00 Min.)',
             'Begrüßung & ruhiger Blickkontakt: Prüfer:in und Kommiliton:innen willkommen heißen.',
-            'Emotionaler Einstieg (Storytelling mit Bezug zum 3D-Globus): „Der Klimawandel beschäftigt unser Team sehr. Doch abstrakte Zahlen allein schaffen selten Nähe — man schützt vor allem das, was man kennt, erlebt und schätzt.“',
-            'Publikumsaktivierung (Handzeichen): „Stellen Sie sich vor: 20,6 °C, Nacht, Regen auf einer kleinen 3D-Insel — kein Ortsname, kein Foto. Wer traut sich zu, allein aus Natur und Live-Wetter den Ort auf unserem Planeten zu finden?“ Kurze Sprechpause (2 Sek.) für Reaktionen.',
-            'Überleitung: „Genau aus diesem Gedanken entstand TerraGuessr — ein interaktives Geografie-Spiel, das Neugier auf unsere Erde weckt und Aufmerksamkeit für den Klimaschutz schafft.“',
+            'Publikumsaktivierung mit Bezug zum 3D-Globus (Handzeichen): „Stellen Sie sich vor: 20,6 °C, Nacht, Regen auf einer kleinen 3D-Insel — kein Ortsname, kein Foto. Wer traut sich zu, allein aus Natur und Wetter den Ort auf unserem Planeten zu finden?“ Kurze Sprechpause (2 Sek.) für Reaktionen.',
+            'Überleitung zu Folie 02: „Genau das ist TerraGuessr — doch bevor wir ins Spiel schauen, zeigen wir kurz, warum uns diese Idee so wichtig war.“',
         ],
     },
 
@@ -64,10 +63,10 @@ export const SLIDES = {
         durationSec: 60,
         notes: [
             'Sprecher: Maksym | Zielzeit: ~60 Sek.',
-            'Problemstellung & Motivation klar verbinden: Unser Team ist besorgt über den Klimawandel. Gleichzeitig zeigt sich: Trockene Fakten allein wecken selten emotionale Nähe zu unserem Planeten. Unsere Motivation ist deshalb Klimaschutz und gesellschaftliches Bewusstsein für den Klimawandel.',
-            'Projektidee direkt daraus ableiten: Mit einem interaktiven Geografie-Spiel wollen wir die Welt spielerisch entdecken lassen und gleichzeitig das Bewusstsein für unseren Planeten stärken. Indem Spieler verschiedene Regionen erkunden und sich mit der Vielfalt der Erde beschäftigen, stärken wir ihre Verbundenheit zur Erde und lenken Aufmerksamkeit auf die Bedeutung ihres Schutzes.',
-            'Umsetzung in 3 Schritten: Statt Street-View-Fotos generiert TerraGuessr pro Runde ein 3D-Biom-Diorama (7 Biome, 140 globale Orte) mit aktuellem Live-Wetter von MET Norway. Spieler verknüpfen Natur- und Wetterindizien, tippen auf der offenen Weltkarte und vergleichen ihre Ergebnisse im Solo- oder Mehrspielermodus.',
-            'Ehrliche Einordnung: Das Spiel senkt natürlich nicht direkt Emissionen — sein Beitrag liegt in der spielerischen Bewusstseinsbildung und Aufmerksamkeit für unsere Erde.',
+            'Problemstellung & Motivation: Der Klimawandel beschäftigt unser Team sehr. Trockene Zahlen und Berichte allein schaffen jedoch selten emotionale Nähe — man schützt vor allem das, was man kennt, erlebt und schätzt.',
+            'Projektidee & Vision: Mit TerraGuessr wollen wir genau diese Verbundenheit spielerisch stärken. Statt abstrakter Fakten erleben Spieler Regionen unserer Erde anhand von Natur und aktuellem Wetter und entwickeln Neugier auf die Vielfalt unseres Planeten — allein oder gemeinsam.',
+            'Ehrliche Einordnung: Das Spiel senkt natürlich nicht direkt Emissionen — sein Beitrag liegt in der spielerischen Bewusstseinsbildung und Aufmerksamkeit für den Klimaschutz.',
+            'Hinweis (kein Vorgriff): Spielablauf und Mechanik folgen bewusst erst bei Linus (Folie 09), technische Schnittstellen erst bei Isabel.',
         ],
     },
 
@@ -151,15 +150,15 @@ export const SLIDES = {
             ],
         },
         footerBar: 'Verbindlichkeit (16 Pflicht · 4 Soll) und Kano-Modell (Kundenzufriedenheit) betrachten zwei unabhängige Dimensionen',
-        durationSec: 55,
+        durationSec: 60,
         notes: [
-            'Sprecher: Maksym | Zielzeit: ~55 Sek.',
-            'Links unsere drei klar verständlichen Projektziele: (1) Die Welt spielerisch entdecken, um geografisches Wissen zu erweitern und Bewusstsein für unseren Planeten und den Klimaschutz zu stärken; (2) Einfacher Zugang für alle – intuitiv direkt im Browser ohne komplizierte Einrichtung; (3) Gemeinsam spielen und sich messen – fairer Wettbewerb im Einzel- und Mehrspielermodus.',
+            'Sprecher: Maksym | Zielzeit: ~60 Sek.',
+            'Links unsere drei messbaren Leitziele: (1) Geografisches Wissen und Klimabewusstsein spielerisch fördern; (2) Niedrigschwelliger Zugang direkt im Browser ohne Installation; (3) Fairer Wettbewerb im Einzel- und Mehrspielermodus.',
             'Rechts die Übersetzung in 20 dokumentierte Anforderungen nach dem Kano-Modell (X-Achse: Erfüllungsgrad, Y-Achse: Kundenzufriedenheit):',
-            '• 13 Basisanforderungen (alle Pflicht): selbstverständlich erwartet – fehlen sie, entsteht sofort Unzufriedenheit (Kernspielablauf R1/R2/R4/R7/R8/R9/R11, Wetterdaten R3/R6/R13/R15, HTTPS-Browserzugang R17, serverseitige API-Schlüssel R19).',
+            '• 13 Basisanforderungen (alle Pflicht): selbstverständlich erwartet — fehlen sie, entsteht sofort Unzufriedenheit (Kernspielablauf, Wetterdaten, HTTPS-Zugang, serverseitige API-Schlüssel).',
             '• 2 Leistungsanforderungen (alle Pflicht): je besser erfüllt, desto höher die Zufriedenheit (faire Bewertungsformel R10, max. 2 s Ladezeit zur nächsten Runde R12).',
-            '• 3 Begeisterungsanforderungen (alle Soll): schaffen echte Begeisterung über den Kern hinaus (Schwierigkeitsgrade R5, interaktives Tutorial R14, Mehrspieler-Lobby & Rangliste R16).',
-            '• 2 Unerhebliche Anforderungen (1 Pflicht, 1 Soll): für Nutzende kaum direkt spürbar – wichtig zur Trennung von Verbindlichkeit und Kano: R20 (Trennung Oberfläche/Spiellogik) ist aus Wartbarkeitssicht eine Pflichtanforderung, bleibt im Kano-Modell aber unerheblich; R18 (6-Monats-Speicherung) ist eine Sollanforderung.',
+            '• 3 Begeisterungsanforderungen (alle Soll): schaffen Mehrwert über den Kern hinaus (Schwierigkeitsgrade R5, interaktives Tutorial R14, Mehrspieler-Lobby & Rangliste R16).',
+            '• 2 Unerhebliche Anforderungen (1 Pflicht, 1 Soll): für Nutzende kaum direkt spürbar — zeigt die Trennung von Verbindlichkeit und Kano: R20 (Trennung UI/Spiellogik) ist Pflicht für Wartbarkeit, im Kano-Modell aber unerheblich; R18 (6-Monats-Speicherung) ist eine Sollanforderung.',
         ],
     },
 
@@ -174,10 +173,10 @@ export const SLIDES = {
         subtitle: 'Ablauf im 30-Minuten-Zeitrahmen',
         items: [
             { number: '01', label: 'Idee & Ziele', speaker: 'Maksym', duration: '3 Min.', minutes: 3, active: true },
-            { number: '02', label: 'Team & Rollen', speaker: 'Linus', duration: '4 Min.', minutes: 4 },
+            { number: '02', label: 'Team & Gameplay', speaker: 'Linus', duration: '4 Min.', minutes: 4 },
             { number: '03', label: 'Hürden & Lösungen', speaker: 'Isabel', duration: '4 Min.', minutes: 4 },
             { number: '04', label: 'Aufwand Plan / Ist', speaker: 'Yevhen', duration: '4 Min.', minutes: 4 },
-            { number: '05', label: 'Fazit & Live-Demo', speaker: 'Maksym', duration: '1 Min.', minutes: 1 },
+            { number: '05', label: 'Erkenntnisse & Fazit', speaker: 'Maksym', duration: '1 Min.', minutes: 1 },
         ],
         overview: [
             { duration: '16 Min.', label: 'Vortrag', weight: 16, tone: 'primary' },
@@ -187,26 +186,26 @@ export const SLIDES = {
         durationSec: 25,
         notes: [
             'Sprecher: Maksym | Zielzeit: ~25 Sek.',
-            'Agenda knapp als roten Faden vorstellen: Nach unserer Klimaschutz-Motivation, der Projektidee und den Zielen übernimmt Linus (Team & Rollen), dann Isabel (Herausforderungen & Lösungen), Yevhen (Plan/Ist-Aufwand) und ich schließe mit Erkenntnissen & Fazit ab — gefolgt von der Live-Demo und Ihrer Fragerunde.',
-            'Klare Übergabe an Linus (Station 02): „Wer hinter TerraGuessr steckt und wie wir zusammengearbeitet haben, stellt Ihnen jetzt Linus vor.“',
+            'Agenda knapp als roten Faden vorstellen: Nach Motivation, Projektidee und Zielen übernimmt Linus (Team, Rollen & Gameplay), dann Isabel (Herausforderungen & Lösungen), Yevhen (Plan/Ist-Aufwand) und ich schließe mit Erkenntnissen & Fazit ab — gefolgt von Live-Demo und Fragerunde.',
+            'Klare Übergabe an Linus (Station 02): „Wer hinter TerraGuessr steckt, wie wir zusammengearbeitet haben und wie das Spiel funktioniert, stellt Ihnen jetzt Linus vor.“',
         ],
     },
 
     // =========================================================================
-    // Teil 2 — Linus: Projektteam & Rollenverteilung (Folien 05–08 · 4:00 Min.)
+    // Teil 2 — Linus: Team & Gameplay (Folien 05–09 · 4:00 Min.)
     // =========================================================================
 
     5: {
         id: 5,
         stationId: 'gameplay',
         speaker: 'Linus',
-        part: 'Teil 2 · Projektteam & Rollenverteilung',
+        part: 'Teil 2 · Team & Gameplay',
         theme: 'dark',
         layout: 'divider',
         sectionNumber: '02',
         kicker: 'Teil 2 · Linus',
-        title: 'Projektteam & Rollen',
-        subtitle: 'Verantwortlichkeiten · Aufgabenverteilung · Zusammenarbeit',
+        title: 'Team & Gameplay',
+        subtitle: 'Rollen · Zusammenarbeit · Spielkonzept',
         durationSec: 10,
         notes: [
             'Sprecher: Linus | Zielzeit: ~10 Sek. (Teil 2 gesamt: 4:00 Min.)',
@@ -218,44 +217,41 @@ export const SLIDES = {
         id: 6,
         stationId: 'gameplay',
         speaker: 'Linus',
-        part: 'Teil 2 · Projektteam & Rollenverteilung',
+        part: 'Teil 2 · Team & Gameplay',
         theme: 'light',
         layout: 'team',
         title: 'Unser Team',
         members: [
             {
                 name: 'Maksym',
-                role: 'Entwicklung',
-                focus: 'Frontend · Backend · 3D',
+                role: 'Lead Software Architect & Developer',
                 avatar: '/presentation/team/maksym.webp',
             },
             {
                 name: 'Linus',
-                role: 'Anforderungsanalyse',
-                focus: 'Konzeption · Anforderungen',
+                role: 'UI/UX Designer & Project Coordinator',
                 avatar: '/presentation/team/linus.webp',
             },
             {
                 name: 'Isabel',
-                role: 'Anforderungsanalyse',
-                focus: 'Konzeption · Anforderungen',
+                role: 'Product Owner & Quality Assurance (QA)',
                 avatar: '/presentation/team/isabel.webp',
             },
             {
                 name: 'Yevhen',
-                role: 'Entwicklung',
-                focus: 'Backend · Tests · CI/CD · UML',
+                role: 'Software Developer & Technical Documentation',
                 avatar: '/presentation/team/yevhen.webp',
             },
         ],
-        durationSec: 80,
+        durationSec: 55,
         notes: [
-            'Sprecher: Linus | Zielzeit: ~1:20 Min.',
-            'Alle vier Teammitglieder persönlich und wertschätzend vorstellen — direkt aus docs/aufwandsschaetzung.pdf verifiziert:',
-            '• Linus & Isabel: Schwerpunkt Anforderungsanalyse — haben die Projektidee mitentwickelt und gemeinsam mit Yevhen die 20 fachlichen Anforderungen eigenständig ohne KI formuliert.',
-            '• Maksym & Yevhen: Schwerpunkt Entwicklung — gesamte technische Umsetzung (Frontend, 3D-Dioramen, Backend, Datenbank, automatisierte Tests, Deployment) sowie spätere Präzisierung einzelner Anforderungen (Git: 245 Commits Maksym, 104 Commits Yevhen).',
-            '• Yevhen betreute zudem die UML-Modellierung und konsolidierte die Aufwandsschätzung.',
-            'Bezug zur Problemstellung: Diese klare Rollenteilung hielt Fachlichkeit (Was soll das Spiel leisten?) und Technik (Wie setzen wir es sauber um?) sauber getrennt.',
+            'Sprecher: Linus | Zielzeit: ~55 Sek.',
+            'Alle vier Teammitglieder persönlich und wertschätzend mit ihren Kernrollen vorstellen:',
+            '• Maksym — Lead Software Architect & Developer: Systemarchitektur, 3D-Umsetzung, Frontend & Backend.',
+            '• Linus — UI/UX Designer & Project Coordinator: Gestaltung, Benutzerführung & Projektkoordination.',
+            '• Isabel — Product Owner & Quality Assurance (QA): Fachliche Anforderungen, Produktperspektive & Qualitätssicherung.',
+            '• Yevhen — Software Developer & Technical Documentation: Softwareentwicklung, Tests, CI/CD, UML & technische Dokumentation.',
+            'Diese klare Rollenteilung hielt Fachlichkeit, Gestaltung und technische Umsetzung sauber verzahnt.',
         ],
     },
 
@@ -263,38 +259,38 @@ export const SLIDES = {
         id: 7,
         stationId: 'gameplay',
         speaker: 'Linus',
-        part: 'Teil 2 · Projektteam & Rollenverteilung',
+        part: 'Teil 2 · Team & Gameplay',
         theme: 'dark',
         layout: 'distribution',
         title: 'Aufgabenverteilung im Projektverlauf',
-        subtitle: 'Von der gemeinsamen Idee bis zur fertigen Webanwendung',
+        subtitle: 'Klare Verantwortlichkeiten von der Idee bis zur Abschlusspräsentation',
         phases: [
             {
                 num: '01',
                 phase: 'Ideenfindung',
                 owners: 'Alle 4',
-                detail: 'Spielprinzip, Biome & Wetter-Indizien gemeinsam entwickelt',
+                detail: 'Spielkonzept, Leitidee und Zielsetzung gemeinsam erarbeitet',
                 members: [ 'M', 'L', 'I', 'Y' ],
             },
             {
                 num: '02',
                 phase: 'Anforderungsanalyse',
                 owners: 'Linus · Isabel · Yevhen',
-                detail: '20 Anforderungen eigenständig ohne KI in Google Docs · später präzisiert',
+                detail: '20 funktionale und nicht-funktionale Anforderungen strukturiert',
                 members: [ 'L', 'I', 'Y' ],
             },
             {
                 num: '03',
-                phase: 'Implementierung & Tests',
+                phase: 'Implementierung & Qualität',
                 owners: 'Maksym · Yevhen',
-                detail: 'Frontend, 3D-Dioramen, Backend, CI/CD, 377 Tests & Code-Reviews',
+                detail: 'Frontend, 3D-Szene, Backend, automatisierte Tests & CI/CD',
                 members: [ 'M', 'Y' ],
             },
             {
                 num: '04',
                 phase: 'Studienartefakte & Demo',
                 owners: 'Alle 4',
-                detail: 'UML-Diagramm, Plan/Ist-Schätzung, Präsentation & Live-Demo',
+                detail: 'UML-Diagramm, Aufwandsschätzung, Präsentation & Live-Demo',
                 members: [ 'M', 'L', 'I', 'Y' ],
             },
         ],
@@ -304,14 +300,14 @@ export const SLIDES = {
             { code: 'I', name: 'Isabel' },
             { code: 'Y', name: 'Yevhen' },
         ],
-        durationSec: 75,
+        durationSec: 50,
         notes: [
-            'Sprecher: Linus | Zielzeit: ~1:15 Min.',
-            'Phasenweise Verantwortung erklären — jede Phase hat klare Ansprechpartner:',
+            'Sprecher: Linus | Zielzeit: ~50 Sek.',
+            'Wer trug in welcher Projektphase Verantwortung? (Werkzeuge und KI-Regeln folgen direkt auf Folie 08 — hier nicht vorgreifen!):',
             '1) Ideenfindung zu viert: Gemeinsames Brainstorming zu Spielidee und Zielsetzung.',
-            '2) Anforderungsanalyse: Linus, Isabel und Yevhen schrieben die 20 Anforderungen bewusst ohne KI-Hilfe in Google Docs; während der Entwicklung wurden Details wie Best-of-N (R2/R8) und Multiplayer-Review (R16) präzisiert.',
-            '3) Implementierung & Tests: Maksym und Yevhen setzten die gesamte Anwendung um — automatisierte Tests (Unit, Integration, E2E) entstanden direkt mit jedem Feature, ergänzt durch manuelle Tests und Reviews.',
-            '4) Abschlussartefakte: UML-Anwendungsfalldiagramm (12 Use Cases, 5 Akteure), Aufwandsschätzung und diese Präsentation mit Live-Demo.',
+            '2) Anforderungsanalyse: Linus, Isabel und Yevhen strukturierten die 20 Anforderungen als verbindliche Basis.',
+            '3) Implementierung & Qualität: Maksym und Yevhen entwickelten die Webanwendung inkl. automatisierter Tests parallel zu den Features (konkrete Test- und Review-Zahlen folgen bei Isabel).',
+            '4) Abschlussartefakte zu viert: UML-Anwendungsfalldiagramm (12 Use Cases, 5 Akteure), Aufwandsschätzung sowie diese Präsentation und Live-Demo.',
         ],
     },
 
@@ -319,7 +315,7 @@ export const SLIDES = {
         id: 8,
         stationId: 'gameplay',
         speaker: 'Linus',
-        part: 'Teil 2 · Projektteam & Rollenverteilung',
+        part: 'Teil 2 · Team & Gameplay',
         theme: 'light',
         layout: 'collaboration',
         title: 'Teamorganisation & Zusammenarbeit',
@@ -350,23 +346,64 @@ export const SLIDES = {
                 { id: 'discord', label: 'Discord' },
             ],
         },
-        durationSec: 75,
+        durationSec: 55,
         notes: [
-            'Sprecher: Linus | Zielzeit: ~1:15 Min.',
-            'Wie hat die Zusammenarbeit im Alltag konkret funktioniert — nicht nur welche Tools, sondern wie wir Informationen ausgetauscht haben:',
-            '• Werkzeuge & Koordination: GitHub für Code-Austausch, Versionierung & Reviews; Google Docs für die gemeinsame Anforderungsanalyse; WhatsApp für die laufende Abstimmung im Alltag und Discord für gezielte Besprechungen & technische Klärungen (~6 h gesamt / 0,75 PT).',
-            '• Austausch zwischen den Teams: Die Anforderungsanalyse (Linus, Isabel & Yevhen) lieferte die 20 Anforderungen an die Entwicklung (Maksym & Yevhen). Aus der Umsetzung und dem Playtesting flossen Feedback und technische Klärungen zurück — etwa beim 3D-Diorama-Pivot (R4/R19), bei Best-of-N (R2/R8) und beim 15-s-Multiplayer-Review (R16), wodurch Anforderungen gezielt präzisiert wurden.',
-            '• KI-Einsatz (ergänzend): Bewusste Trennung — Ideenfindung und fachliche Anforderungsanalyse blieben reine Teamarbeit ohne KI; in Entwicklung, Tests und Dokumentation nutzten wir KI gezielt und sicherten Ergebnisse durch Reviews und manuelles Testen ab.',
-            'Klare Übergabe an Isabel (Station 03): „Welche konkreten Hürden uns dabei begegnet sind und wie wir sie gelöst haben, zeigt jetzt Isabel.“',
+            'Sprecher: Linus | Zielzeit: ~55 Sek.',
+            'Wie haben wir konkret zusammengearbeitet — Werkzeuge, Informationsfluss und unsere KI-Richtlinie:',
+            '• Werkzeuge & Kommunikation: Google Docs für die fachlichen Anforderungen, GitHub für Code, Versionierung und Reviews. Im Alltag stimmten wir uns kurz über WhatsApp ab und klärten technische Fragen gezielt in Discord-Calls.',
+            '• Rückkopplung statt Einbahnstraße: Aus der Umsetzung und dem Playtesting flossen laufend Feedback und technische Klärungen zurück — so wurden Details wie Best-of-N-Tipps gezielt in den Anforderungen nachgeschärft.',
+            '• Klare KI-Grenze: Ideenfindung und Anforderungsanalyse blieben bewusst reine Teamarbeit ohne KI; in Entwicklung, Tests und Dokumentation setzten wir KI gezielt als Werkzeug ein und sicherten Ergebnisse durch Reviews ab.',
+            'Überleitung zu Folie 09: „Wie sich dieses Konzept aus Spielersicht anfühlt und wie eine Runde konkret abläuft, zeige ich jetzt.“',
+        ],
+    },
+
+    9: {
+        id: 9,
+        stationId: 'gameplay',
+        speaker: 'Linus',
+        part: 'Teil 2 · Team & Gameplay',
+        theme: 'dark',
+        layout: 'gameplay-overview',
+        title: 'Gameplay – Wie funktioniert TerraGuessr?',
+        hero: {
+            src: '/presentation/screens/gameplay-overview.webp',
+            alt: 'TerraGuessr Spielansicht mit 3D-Insel-Diorama, Echtzeit-Wetterdaten und Weltkarte zur Tippabgabe',
+        },
+        steps: [
+            {
+                number: '01',
+                title: 'Umgebung erkunden',
+                description: '3D-Biome, Landschaft und Tageszeit',
+            },
+            {
+                number: '02',
+                title: 'Hinweise nutzen',
+                description: 'Echtzeit-Wetterdaten analysieren',
+            },
+            {
+                number: '03',
+                title: 'Standort erraten',
+                description: 'Tipp auf der Weltkarte abgeben',
+            },
+        ],
+        durationSec: 70,
+        notes: [
+            'Sprecher: Linus | Zielzeit: ~1:10 Min. (Teil 2 gesamt: 4:00 Min.)',
+            'UI/UX-Konzept und Kern-Gameplay aus Spielersicht in drei Schritten (bewusst ohne technische Backend-/Pivot-Details — die folgen bei Isabel):',
+            '• 01 — Umgebung erkunden: Zu Beginn jeder Runde landet man auf einem 3D-Diorama aus 7 Biomen und 140 weltweiten Orten. Landschaft, Vegetation und Tageszeit liefern erste visuelle Hinweise — hier etwa eine tropische Küsteninsel bei Abenddämmerung.',
+            '• 02 — Hinweise nutzen: Oben links zeigt das Wetterpanel aktuelle Echtzeitdaten des gesuchten Ortes — Temperatur, Niederschlag, Luftfeuchtigkeit und Wind. Optional lassen sich weitere Indizien wie Höhe oder Wolkenbedeckung freischalten.',
+            '• 03 — Standort erraten: Alle Eindrücke werden kombiniert, unten rechts setzt man seinen Pin auf der Weltkarte und bestätigt den Tipp — anschließend bewertet das Spiel die Distanz mit bis zu 5.000 Punkten.',
+            '• Modi & Einstieg: Direkt im Browser spielbar (auch als Gast) in drei Schwierigkeitsgraden (Easy mit 6 Städten, Medium, Hard) — sowohl im Einzelspieler als auch im Mehrspielermodus für 2–16 Personen.',
+            'Klare Übergabe an Isabel (Station 03): „Welche technischen und organisatorischen Hürden uns auf dem Weg dorthin begegnet sind und wie wir sie gelöst haben, zeigt jetzt Isabel.“',
         ],
     },
 
     // =========================================================================
-    // Teil 3 — Isabel: Herausforderungen & Lösungen (Folien 09–12 · 4:00 Min.)
+    // Teil 3 — Isabel: Herausforderungen & Lösungen (Folien 10–13 · 4:00 Min.)
     // =========================================================================
 
-    9: {
-        id: 9,
+    10: {
+        id: 10,
         stationId: 'engineering',
         speaker: 'Isabel',
         part: 'Teil 3 · Herausforderungen & Lösungen',
@@ -383,56 +420,75 @@ export const SLIDES = {
         ],
     },
 
-    10: {
-        id: 10,
+    11: {
+        id: 11,
         stationId: 'engineering',
         speaker: 'Isabel',
         part: 'Teil 3 · Herausforderungen & Lösungen',
         theme: 'dark',
         layout: 'diorama-pivot',
         title: 'Vom Street-View-Risiko zum 3D-Diorama',
-        hero: {
-            src: '/presentation/screens/gameplay-diorama.webp',
-            alt: 'Aktive 3D-Spielrunde mit 3D-Biom-Diorama, Live-Wetter und offener Weltkarte',
+        pivotDiagram: {
+            before: {
+                kicker: 'VORHER · STREET-VIEW-PROTOTYP',
+                clientTitle: 'Google Street View SDK',
+                clientSub: 'Direktabruf im Browser',
+                risks: [
+                    { code: 'R4', text: 'Zielkoordinaten im Client sichtbar' },
+                    { code: 'R19', text: 'Externe Google-API-Keys erforderlich' },
+                ],
+            },
+            bridgeLabel: 'Architektur-Pivot',
+            after: {
+                kicker: 'NACHHER · SERVERSEITIGES 3D-DIORAMA',
+                serverTitle: 'TerraGuessr Backend',
+                serverSub: 'Zielort & Koordinaten verborgen',
+                serverBadge: 'R4 geschützt',
+                payloadLabel: 'Anonymisierte 3D-Szene + Wetterwerte',
+                clientLeftTitle: 'Prozedurales 3D-Diorama',
+                clientLeftSub: 'Kein Foto- oder Orts-Leak',
+                clientRightTitle: 'Offene Leaflet-/Esri-Karte',
+                clientRightSub: '0 API-Keys · R19 erfüllt',
+            },
         },
         stages: [
             {
                 kind: 'problem',
                 title: 'Problem',
                 points: [
-                    'Sichtbare Zielkoordinaten',
-                    'Abhängigkeit von externen API-Keys',
+                    'Zielkoordinaten im Browser sichtbar (R4)',
+                    'Abhängigkeit von Google-API-Keys (R19)',
                 ],
             },
             {
                 kind: 'solution',
                 title: 'Lösung',
                 points: [
-                    'Eigene 3D-Dioramen',
-                    'Wetter und Landschaft als Hinweise',
+                    'Prozedurale 3D-Szene statt Street View',
+                    'Offene Leaflet-/Esri-Karte ohne Key',
                 ],
             },
             {
                 kind: 'outcome',
                 title: 'Ergebnis',
                 points: [
-                    'Eigenständiges Gameplay',
-                    'Serverseitig geschützte Zielorte',
+                    'Zielort erst nach Rundenende sichtbar',
+                    '0 externe Karten-API-Keys',
                 ],
             },
         ],
-        durationSec: 80,
+        durationSec: 75,
         notes: [
-            'Sprecherin: Isabel | Zielzeit: ~1:20 Min.',
-            'Konkretes Beispiel #1 direkt aus dem Projektverlauf:',
-            '• Ausgangsproblem (Vorher): Unser früher Prototyp setzte auf Google Street View. Dabei traten zwei kritische Konflikte auf: Das Client-SDK verriet Zielkoordinaten im Browser (Verstoß gegen R4) und verlangte Google-API-Keys (R19). Zusätzlich hatten wir vorab kein fertiges UI-Design, sodass mehrere Oberflächen-Entwürfe verworfen wurden.',
-            '• Unsere Lösung (Nachher): Statt Street View entwickelten wir eigene prozedurale 3D-Biom-Dioramen (7 Biome × 20 Orte = 140 Standorte) kombiniert mit Live-Wetter und einer offenen Leaflet/Esri-Weltkarte. Der Client erhält nur eine anonymisierte Szene — Zielort und Koordinaten bleiben bis zum Rundenende auf dem Server.',
-            '• Ergebnis (auf den großen Screenshot zeigen): Links das Live-Wetterpanel, in der Mitte das eigenständige 3D-Diorama und rechts die offene Weltkarte für die Tippabgabe — komplett ohne Karten-API-Key.',
+            'Sprecherin: Isabel | Zielzeit: ~1:15 Min.',
+            'Technische Hürde #1 direkt aus dem Projektverlauf (Spielprinzip hat Linus bereits gezeigt — hier geht es rein um das Architektur- und Sicherheitsproblem):',
+            '• Ausgangsproblem (links): Unser früher Prototyp nutzte Google Street View. Dabei traten zwei kritische Konflikte auf: Das Client-SDK verriet Zielkoordinaten im Browser (Verstoß gegen R4) und verlangte Google-API-Keys (R19). Zusätzlich führten fehlende Vorab-Mockups dazu, dass mehrere frühe UI-Entwürfe verworfen wurden.',
+            '• Architektur-Pivot (rechts): Wir haben Street View durch ein serverseitiges 3D-Diorama-Konzept ersetzt und für die Weltkarte auf offene Leaflet-/Esri-Kacheln umgestellt.',
+            '• Ergebnis: Der Client erhält nur eine anonymisierte Szene samt Wetterwerten — Zielort und Koordinaten bleiben bis zum Rundenende sicher auf dem Server, komplett ohne externe Karten-API-Keys.',
         ],
     },
 
-    11: {
-        id: 11,
+    12: {
+        id: 12,
         stationId: 'engineering',
         speaker: 'Isabel',
         part: 'Teil 3 · Herausforderungen & Lösungen',
@@ -501,9 +557,9 @@ export const SLIDES = {
                 { title: 'Gemeinsamer Reveal', detail: 'Auswertung & Rangliste' },
             ],
         },
-        durationSec: 75,
+        durationSec: 80,
         notes: [
-            'Sprecherin: Isabel | Zielzeit: ~1:15 Min.',
+            'Sprecherin: Isabel | Zielzeit: ~1:20 Min.',
             'Links — Live-Wetter & Ladezeiten (R12/R13):',
             '• Externe Wetterdaten kommen ohne API-Key von der MET Norway API (Locationforecast 2.0, 3 s Timeout, max. 3 Orte, Aktualität ≤ 120 Min.).',
             '• Um externe Latenzen vom Spielablauf zu entkoppeln, kombiniert das Backend einen In-Memory-Cache (15–60 Min. TTL, max. 512 Orte, Request-Deduplizierung & Circuit Breaker) mit einem Warm-Pool für Runde 1 sowie Hintergrund-Prefetching der Folgerunde N+1.',
@@ -515,27 +571,20 @@ export const SLIDES = {
         ],
     },
 
-    12: {
-        id: 12,
+    13: {
+        id: 13,
         stationId: 'engineering',
         speaker: 'Isabel',
         part: 'Teil 3 · Herausforderungen & Lösungen',
         theme: 'split',
         layout: 'challenges',
-        railHeadline: 'Qualität in Zahlen',
+        railHeadline: 'Qualitätssicherung',
         railStats: [
             {
                 kind: 'counter',
                 target: 377,
                 value: '377',
                 label: 'Automatisierte Tests',
-            },
-            {
-                kind: 'segments',
-                done: 19,
-                total: 20,
-                value: '19/20',
-                label: 'Anforderungen',
             },
             {
                 kind: 'ratio',
@@ -573,21 +622,21 @@ export const SLIDES = {
         durationSec: 75,
         notes: [
             'Sprecherin: Isabel | Zielzeit: ~1:15 Min.',
-            'Neben den technischen Hürden offen über unseren Projektalltag sprechen:',
-            '01 Zeitliche Abstimmung: Da wir neben dem Studium zu sehr unterschiedlichen Zeiten gearbeitet haben, haben wir Aufgaben flexibel verteilt und uns asynchron über GitHub, WhatsApp und kurze Discord-Calls abgestimmt.',
-            '02 Arbeiten mit KI: Mit KI-Unterstützung entstand neuer Code deutlich schneller — gerade nach größeren UI-Umbauten mussten wir ihn aber gründlicher prüfen und manuell testen. Dadurch hat sich der Aufwand für Code-Reviews von 0,25 auf 0,50 PT verdoppelt.',
+            'Neben den technischen Hürden offen über unseren Projektalltag und die Qualitätssicherung sprechen:',
+            '01 Zeitliche Abstimmung: Da wir neben dem Studium zu sehr unterschiedlichen Zeiten gearbeitet haben, haben wir Aufgaben flexibel verteilt und asynchron abgestimmt.',
+            '02 Arbeiten mit KI: Mit KI-Unterstützung entstand neuer Code deutlich schneller — gerade nach größeren UI-Umbauten mussten wir ihn aber gründlicher prüfen und manuell testen. Dadurch hat sich unser Review-Aufwand im Vergleich zum Plan verdoppelt (konkrete Personentage zeigt gleich Yevhen).',
             '03 Technischer Betrieb: Im Free-Tier-Hosting auf Render ging der Server bei Inaktivität in den Ruhezustand; regelmäßige Keep-Alive-Anfragen halten den Dienst erreichbar.',
-            'Zahlen links einordnen: Ein Zwischenaudit gegen alle 20 Anforderungen deckte reale Detailfehler auf (z. B. Distanzformat auf 0,1 km, abgeschnittene Wetter-Labels). Zusammen mit 377 automatisierten Tests (Unit, PostgreSQL-Integration, Playwright-E2E) sind 19/20 Anforderungen direkt im Code umgesetzt (R17 CI/CD-Pipeline konfiguriert).',
+            'Qualitätssicherung links einordnen: Ein gezieltes Zwischenaudit deckte reale Detailfehler auf (z. B. Distanzformat auf 0,1 km, abgeschnittene Wetter-Labels), und 377 automatisierte Tests (Unit, PostgreSQL-Integration, Playwright-E2E über 3 Browser-Engines) sichern die Stabilität dauerhaft ab.',
             'Klare Übergabe an Yevhen (Station 04): „Wie sich diese Umbauten und Prüfungen konkret in unseren Plan- und Ist-Zahlen niederschlugen, zeigt jetzt Yevhen.“',
         ],
     },
 
     // =========================================================================
-    // Teil 4 — Yevhen: Aufwandsgegenüberstellung Plan/Ist (Folien 13–16 · 4:00 Min.)
+    // Teil 4 — Yevhen: Aufwandsgegenüberstellung Plan/Ist (Folien 14–17 · 4:00 Min.)
     // =========================================================================
 
-    13: {
-        id: 13,
+    14: {
+        id: 14,
         stationId: 'qualitaet',
         speaker: 'Yevhen',
         part: 'Teil 4 · Aufwandsgegenüberstellung Plan/Ist',
@@ -604,8 +653,8 @@ export const SLIDES = {
         ],
     },
 
-    14: {
-        id: 14,
+    15: {
+        id: 15,
         stationId: 'qualitaet',
         speaker: 'Yevhen',
         part: 'Teil 4 · Aufwandsgegenüberstellung Plan/Ist',
@@ -642,8 +691,8 @@ export const SLIDES = {
         ],
     },
 
-    15: {
-        id: 15,
+    16: {
+        id: 16,
         stationId: 'qualitaet',
         speaker: 'Yevhen',
         part: 'Teil 4 · Aufwandsgegenüberstellung Plan/Ist',
@@ -663,19 +712,19 @@ export const SLIDES = {
         callout: {
             label: 'Aufwand außerhalb der Implementierung',
         },
-        durationSec: 85,
+        durationSec: 80,
         notes: [
-            'Sprecher: Yevhen | Zielzeit: ~1:25 Min.',
-            'Das Balkendiagramm von oben nach unten gezielt lesen — nicht jede Zahl ablesen, sondern die 3 wichtigsten Muster herausarbeiten:',
-            '1) AP 2 Implementierung (+2,50 PT) ist absolut die größte Abweichung — davon allein +1,75 PT im Teilpaket UI & 3D-Spielansicht (1,25 → 3,00 PT). Hinweis: Automatisierte Tests entstanden direkt mit jedem Feature und zählen zu AP 2.',
-            '2) AP 3 Dokumentation & Präsentation ist das einzige Paket unter Plan (−0,125 PT): Technische Doku sank durch KI von 0,50 auf 0,125 PT (−0,375), während UML wegen strenger Standardprüfungen um +0,25 PT stieg.',
-            '3) Bemerkenswerte Gesamtverteilung: 56 % des Gesamtaufwands (9,375 PT) lagen außerhalb der eigentlichen Implementierung — allein 3,50 PT (21 %) in der ohne KI erarbeiteten Ideenfindung & Anforderungsanalyse.',
-            'Hinweis für Q&A: Alle 18 Einzelzeilen aus docs/aufwandsschaetzung.pdf liegen in Anhang A2 (Taste A → →).',
+            'Sprecher: Yevhen | Zielzeit: ~1:20 Min.',
+            'Das Balkendiagramm von oben nach unten auf Arbeitspaket-Ebene lesen (Detailursachen folgen bewusst erst auf Folie 17 — hier noch nicht vorwegnehmen!):',
+            '1) AP 2 Implementierung (5,00 → 7,50 PT, inkl. direkt mit den Features entwickelter automatisierter Tests) ist absolut der größte Block und der deutlichste Zuwachs.',
+            '2) Nur AP 3 Dokumentation & Präsentation blieb leicht unter Plan (2,25 → 2,125 PT); Deployment / CI/CD traf den Plan exakt (0,50 PT).',
+            '3) Zentrale Struktur-Erkenntnis rechts: 56 % des Gesamtaufwands (9,375 PT) lagen außerhalb der eigentlichen Programmierung — allein Konzeption umfasste 4,00 PT, dazu Doku, Tests/Reviews, Besprechungen und Projektmanagement.',
+            'Überleitung zu Folie 17: „Welche Teilpakete und konkreten Ursachen hinter diesen Abweichungen stecken, zeigt der nächste Blick.“ (Alle 16 Einzelzeilen liegen für Q&A in Anhang A2.)',
         ],
     },
 
-    16: {
-        id: 16,
+    17: {
+        id: 17,
         stationId: 'qualitaet',
         speaker: 'Yevhen',
         part: 'Teil 4 · Aufwandsgegenüberstellung Plan/Ist',
@@ -715,125 +764,115 @@ export const SLIDES = {
             ],
         },
         methodNote: '* Retrospektiv geschätzt (keine unabhängige Zeitmessung) · Wesentliche Abweichungstreiber aus Plan/Ist (1 PT = 8 h).',
-        durationSec: 80,
+        durationSec: 85,
         notes: [
-            'Sprecher: Yevhen | Zielzeit: ~1:20 Min.',
+            'Sprecher: Yevhen | Zielzeit: ~1:25 Min.',
             'Das divergierende Balkendiagramm von oben (größte Überschreitung) nach unten (Unterschreitung) erklären:',
-            '• Über Plan: Haupttreiber war UI & 3D (+1,75 PT) durch mehrere Designänderungen ohne fertige Vorab-Mockups. QS, APIs & Sync (+1,00 PT: doppelte Reviews, Bugfixing, Wetter-API & Multiplayer-Timing) sowie Analyse & UML (+0,75 PT: Nachschärfung ohne KI & Standardprüfungen) folgten.',
+            '• Über Plan: Haupttreiber war UI & 3D (+1,75 PT: 1,25 → 3,00 PT) durch mehrere Designänderungen ohne fertige Vorab-Mockups. Dahinter folgen QS, APIs & Sync (+1,00 PT: höhere Review- und Bugfixing-Anteile von 0,25 → 0,50 PT sowie Wetter- und Multiplayer-Anpassungen) und Analyse & UML (+0,75 PT: Nachschärfungen und strenge UML-Standardprüfungen).',
             '• Im Plan: Spiellogik & Setup (2,00 PT) sowie CI/CD & Hosting (0,50 PT) trafen exakt. Selbstkritisch einordnen: Präsentation & Schätzung (1,50 PT, offener Marker) wurden retrospektiv geschätzt — nicht als unabhängige Messung missverstehen.',
             '• Unter Plan: Projektdokumentation sparte mit KI 75 % der geplanten Zeit (−0,375 PT: 0,50 → 0,125 PT).',
-            'Klare Übergabe zurück an Maksym (Teil 5): „Welche Lehren wir aus diesen Zahlen ziehen und wie unser Gesamtfazit ausfällt, fasst jetzt Maksym zusammen.“',
+            'Klare Übergabe zurück an Maksym (Teil 5): „Welche Lehren wir aus diesen Erfahrungen ziehen und wie unser Gesamtfazit ausfällt, fasst jetzt Maksym zusammen.“',
         ],
     },
 
     // =========================================================================
-    // Teil 5 — Maksym: Erkenntnisse & Abschluss (Folien 17–18 · Zielzeit: 1:00 Min.)
+    // Teil 5 — Maksym: Erkenntnisse & Fazit (Folien 18–19 · Zielzeit: 1:00 Min.)
     // =========================================================================
 
-    17: {
-        id: 17,
-        stationId: 'qualitaet',
+    18: {
+        id: 18,
+        stationId: 'abschluss',
         speaker: 'Maksym',
-        part: 'Teil 5 · Erkenntnisse & Abschluss',
+        part: 'Teil 5 · Erkenntnisse & Fazit',
         theme: 'dark',
         layout: 'learnings',
         title: 'Erkenntnisse & Lessons Learned',
-        subtitle: 'Was uns der Plan/Ist-Vergleich und das Projekt gelehrt haben',
         items: [
             {
-                tag: '01 · KI-Effekt',
-                title: 'Prüfen skaliert nicht wie Generieren',
-                text: 'KI verkürzte Code & Tech-Doku stark — aber 56 % des Aufwands lagen außerhalb der Implementierung, und Code-Reviews verdoppelten sich.',
+                kind: 'ai-review',
+                title: 'KI spart Zeit, ersetzt aber keine Prüfung.',
+                action: 'Code-Reviews von Anfang an einplanen.',
             },
             {
-                tag: '02 · Design First',
-                title: 'UI-Entwürfe vor dem Code klären',
-                text: 'Fehlende Mockups verursachten die größte Abweichung (+1,75 PT). Künftig zuerst klickbare Prototypen abstimmen, dann implementieren.',
+                kind: 'design-first',
+                title: 'Erst gestalten, dann entwickeln.',
+                action: 'UI-Prototypen vor der Implementierung abstimmen.',
             },
             {
-                tag: '03 · Messung & Realbetrieb',
-                title: 'Laufend tracken & früh real testen',
-                text: 'Zeiten kontinuierlich je Arbeitspaket erfassen statt nachzuschätzen; externe APIs & Multiplayer-Timing früh unter Realbedingungen prüfen.',
+                kind: 'test-document',
+                title: 'Früher testen, laufend dokumentieren.',
+                action: 'Aufwand kontinuierlich erfassen und technische Risiken frühzeitig prüfen.',
             },
         ],
         durationSec: 30,
         notes: [
             'Sprecher: Maksym | Zielzeit: ~30 Sek. (Teil 5 gesamt: 1:00 Min. → Maksym gesamt: 3:00 + 1:00 = 4:00 Min.)',
-            'Direkt an Yevhens Plan/Ist-Vergleich anknüpfen:',
-            '1) KI verschiebt den Engpass: Code entsteht schnell, aber Anforderungsanalyse, Architektur-Entscheidungen, Reviews und manuelle Tests bestimmen über die Hälfte des Gesamtaufwands.',
-            '2) Design vor Implementierung: Die größte Kostenstelle (+1,75 PT) kam nicht aus der Spiellogik, sondern aus fehlenden UI-Mockups.',
-            '3) Laufende Zeiterfassung & frühe Realtests: Retrospektive Nachschätzung macht Abweichungen unscharf; externe APIs und Sync-Timing deckt man nur im laufenden Betrieb rechtzeitig auf.',
+            'Drei konkrete Schlussfolgerungen für künftige Projekte herausstellen — bewusst ohne erneute Plan/Ist-Zahlen von Yevhen:',
+            '• KI spart Zeit, ersetzt aber keine Prüfung: Schnelle Umsetzung zahlt sich nur aus, wenn Reviews und manuelles Testen von Beginn an fest eingeplant sind.',
+            '• Erst gestalten, dann entwickeln: Künftig stimmen wir zuerst klickbare UI-Prototypen im Team ab, bevor wir produktiven Frontend-Code schreiben.',
+            '• Früher testen, laufend dokumentieren: Aufwand fortlaufend direkt während der Arbeit erfassen und externe Schnittstellen-Risiken früh unter Realbedingungen prüfen.',
         ],
     },
 
-    18: {
-        id: 18,
-        stationId: 'qualitaet',
+    19: {
+        id: 19,
+        stationId: 'abschluss',
         speaker: 'Maksym',
-        part: 'Teil 5 · Erkenntnisse & Abschluss',
+        part: 'Teil 5 · Erkenntnisse & Fazit',
         theme: 'split',
         layout: 'statement',
         statementLines: [ 'Entdecken.', 'Erleben.', 'Schützen.' ],
         railStats: [
             {
                 kind: 'segments',
-                done: 19,
+                done: 20,
                 total: 20,
-                value: '19/20',
-                label: 'Anforderungen',
-                note: 'R17 offen: Live- & Browser-Check',
-            },
-            {
-                kind: 'counter',
-                target: 377,
-                value: '377',
-                label: 'automatisierte Tests',
-            },
-            {
-                kind: 'zero-keys',
-                value: '0',
-                label: 'Karten-/Wetter-API-Keys',
-                channels: [
-                    { name: 'Karte', status: 'offen' },
-                    { name: 'Wetter', status: 'offen' },
-                ],
+                value: '20/20',
+                label: 'Anforderungen umgesetzt',
+                breakdown: '16/16 Pflicht · 4/4 Soll',
             },
         ],
-        title: 'Unsere Projektziele',
+        title: 'Zielerreichung & Fazit',
         objectives: [
             {
                 kind: 'climate-world',
-                title: 'Geografisches Wissen & Klimabewusstsein',
-                highlights: [ '7 Biome', '140 Orte', 'Live-Wetter' ],
+                title: 'Welt entdecken & Bewusstsein',
+                status: 'Konzeptionell erreicht',
+                statusTone: 'partial',
+                verdict: '7 Biome, 140 Orte & Live-Wetter umgesetzt — Wirkung nicht empirisch gemessen',
             },
             {
                 kind: 'browser-access',
-                title: 'Einfacher Zugang',
-                highlights: [ 'Direkt im Browser', 'Gastmodus' ],
+                title: 'Einfacher Browser-Zugang',
+                status: 'Vollständig erreicht',
+                statusTone: 'done',
+                verdict: 'Direktstart & Gastmodus live über HTTPS und moderne Browser verfügbar',
             },
             {
                 kind: 'fair-competition',
                 title: 'Fairer Wettbewerb',
-                highlights: [ 'Einzelspieler', '2–16 Spieler' ],
+                status: 'Vollständig erreicht',
+                statusTone: 'done',
+                verdict: 'Einzel- & Mehrspieler (2–16) mit einheitlicher Wertung & Rangliste realisiert',
             },
         ],
         durationSec: 30,
         notes: [
             'Sprecher: Maksym | Zielzeit: ~30 Sek.',
-            'Roten Faden zurück zu Teil 1 (Motivation & Projektziele) sauber schließen:',
-            '• Unsere drei Projektziele im Überblick: (1) Geografisches Wissen & Klimabewusstsein adressieren — 7 Biome, 140 Orte und Live-Wetter machen die Vielfalt der Erde spielerisch erlebbar (eine empirische Messung von gestiegenem Klimabewusstsein war nicht Teil des Projekts); (2) Einfacher Zugang direkt im Browser inklusive Gastmodus; (3) Fairer Wettbewerb im Einzelspieler und für 2–16 Spieler im Mehrspielermodus.',
-            '• Qualitätsbilanz links: 19 von 20 Anforderungen direkt im Code umgesetzt — als einziger offener Punkt bleibt transparent R17 (abschließender Live- & Browser-Check); abgesichert durch 377 automatisierte Tests und 0 externe Karten-/Wetter-API-Keys.',
-            '• Kurze Sprechpause, dann dynamische Überleitung zur Live-Demo: „Statt weiter über TerraGuessr zu sprechen, erleben wir es jetzt live — und laden Sie gleich zum Mitraten ein. Im Anschluss stehen wir gerne für alle Ihre Fragen bereit.“',
+            'Originalziele aus Teil 1 ehrlich bewerten statt sie nur zu wiederholen (ohne Test- oder Aufwandszahlen von Isabel/Yevhen nochmals aufzuzählen):',
+            '• Anforderungen links: Alle 20 von 20 Anforderungen (16/16 Pflicht, 4/4 Soll) sind vollständig umgesetzt.',
+            '• Zielbewertung rechts: (1) Welt entdecken & Bewusstsein ist konzeptionell erreicht — 7 Biome, 140 Orte und Live-Wetter machen die Erde erlebbar, eine empirische Messung von Klimabewusstsein lag aber außerhalb des Projektumfangs; (2) Einfacher Browser-Zugang ist vollständig erreicht (Direktstart, Gastmodus & Live-HTTPS-Deployment laufen in modernen Browsern); (3) Fairer Wettbewerb im Einzel- und Mehrspielermodus (2–16 Spieler) ist vollständig erreicht.',
+            '• Dynamische Überleitung zur Live-Demo: „Statt weiter über TerraGuessr zu sprechen, erleben wir es jetzt live — und laden Sie gleich zum Mitraten ein.“',
         ],
     },
 
     // =========================================================================
-    // Teil 6 — Live-Demo & Fragerunde | Gesamtes Team (Folien 19–20)
+    // Teil 6 — Live-Demo & Fragerunde | Gesamtes Team (Folien 20–21)
     // =========================================================================
 
-    19: {
-        id: 19,
-        stationId: 'qualitaet',
+    20: {
+        id: 20,
+        stationId: 'abschluss',
         speaker: 'Team',
         part: 'Teil 6 · Live-Demo',
         theme: 'dark',
@@ -844,14 +883,14 @@ export const SLIDES = {
         notes: [
             'Sprecher: Gesamtes Team | Zielzeit: 5–10 Min. (Richtwert ~7–8 Min.)',
             'VORBEREITUNG VOR PRÜFUNGSBEGINN: 1) Live-URL (Vercel/Render/Neon) ODER lokal `docker compose up -d` + `npm run dev --prefix frontend` (:8080) vorab testen. 2) Zweites Browserfenster für Mehrspieler-Lobby bereithalten. 3) Kein Karten-/Wetter-API-Key nötig.',
-            'Publikumsaktivierung in Schritt 03: Eine echte Runde (Medium oder Easy) im Browser starten, Biom-Diorama drehen, Wetterdaten vorlesen und das Publikum aktiv raten lassen, bevor der Pin gesetzt wird.',
-            'Notfall-Backup bei Netzausfall: Verifizierte Screenshots auf Folien 02, 10 und 11. Nach der Demo weiter zu Folie 20 („Vielen Dank. Fragen?“).',
+            'Publikumsaktivierung: Eine echte Runde (Medium oder Easy) im Browser starten, Biom-Diorama drehen, Wetterdaten vorlesen und das Publikum aktiv raten lassen, bevor der Pin gesetzt wird.',
+            'Notfall-Backup bei Netzausfall: Lokale Docker-Instanz oder verifizierter Gameplay-Screenshot auf Folie 09. Nach der Demo weiter zu Folie 21 („Vielen Dank. Fragen?“).',
         ],
     },
 
-    20: {
-        id: 20,
-        stationId: 'qualitaet',
+    21: {
+        id: 21,
+        stationId: 'abschluss',
         speaker: 'Team',
         part: 'Abschluss · Fragerunde',
         theme: 'dark',
@@ -898,12 +937,12 @@ export const APPENDIX_SLIDES = [
             { nr: 14, text: 'Interaktives 2-Runden-Tutorial & Field Guide', obligation: 'sollte', kano: 'Begeisterung', status: 'umgesetzt' },
             { nr: 15, text: 'Einheitliche, responsive Wetteranzeige (ohne Clipping)', obligation: 'muss', kano: 'Basis', status: 'umgesetzt' },
             { nr: 16, text: 'Mehrspieler (2–16) · 15-s-Review · Rangliste & Rematch', obligation: 'sollte', kano: 'Begeisterung', status: 'umgesetzt' },
-            { nr: 17, text: 'Öffentliches HTTPS-Deployment & Browser-Kompatibilität', obligation: 'muss', kano: 'Basis', status: 'konfiguriert' },
+            { nr: 17, text: 'Öffentliches HTTPS-Deployment & Browser-Kompatibilität', obligation: 'muss', kano: 'Basis', status: 'umgesetzt' },
             { nr: 18, text: '6-Monats-Archivierung (Konten) & täglicher Cron-Purge', obligation: 'sollte', kano: 'Unerheblich', status: 'umgesetzt' },
             { nr: 19, text: 'Geheime Keys nur serverseitig (0 Karten-/Wetter-Keys)', obligation: 'muss', kano: 'Basis', status: 'umgesetzt' },
             { nr: 20, text: 'Trennung UI (services/index.ts) & reine Domain-Logik', obligation: 'muss', kano: 'Unerheblich', status: 'umgesetzt' },
         ],
-        footnote: 'Gesamt: 19/20 direkt im Code umgesetzt & getestet (377 Testfälle) · R17 als Vercel/Render/Neon-CI/CD + Playwright (3 Browser) konfiguriert.',
+        footnote: 'Gesamt: 20/20 Anforderungen umgesetzt & getestet (377 Testfälle · 16/16 Pflicht · 4/4 Soll) · Deployment über Vercel/Render/Neon & 3 Browser verifiziert.',
     },
     {
         id: 'A2',

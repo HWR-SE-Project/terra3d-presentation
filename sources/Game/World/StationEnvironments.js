@@ -45,6 +45,7 @@ const ACCENT_MATERIAL = {
     gameplay: 'emissiveBlueRadialGradient',
     engineering: 'emissiveOrangeRadialGradient',
     qualitaet: 'emissiveLimeRadialGradient',
+    abschluss: 'emissiveLimeRadialGradient',
 }
 
 const TREE_SPECIES = {
@@ -59,7 +60,8 @@ const NEXT_STATION = {
     konzept: 'gameplay',
     gameplay: 'engineering',
     engineering: 'qualitaet',
-    qualitaet: 'konzept',
+    qualitaet: 'abschluss',
+    abschluss: 'konzept',
 }
 
 export class StationEnvironments
@@ -76,6 +78,7 @@ export class StationEnvironments
         this.setGameplay()
         this.setEngineering()
         this.setQualitaet()
+        this.setAbschluss()
 
         this.game.ticker.events.on('tick', () =>
         {
@@ -815,6 +818,120 @@ export class StationEnvironments
                 cup.position.set(trophyPoint.x, trophyPoint.y + 0.15, trophyPoint.z)
                 this.game.scene.add(cupStand, cup)
                 this.spinners.push((delta) => { cup.rotation.y += delta * 0.4 })
+            }
+        }
+    }
+
+    // ---------------------------------------------------------- Abschluss
+
+    setAbschluss()
+    {
+        const station = STATIONS.abschluss
+        if(!this.game.world.areas.abschluss)
+            return
+
+        this.addBench(this.place(station, -2.4, -2.4), station.landmark)
+        this.addBench(this.place(station, 2.4, -2.2), station.landmark)
+
+        this.addLantern(this.place(station, -2.8, -3.1), ACCENT_MATERIAL.abschluss)
+        this.addLantern(this.place(station, 2.8, -3.1), ACCENT_MATERIAL.abschluss)
+        this.addLantern(this.place(station, -2.8, 2.4), ACCENT_MATERIAL.abschluss)
+        this.addLantern(this.place(station, 2.8, 2.6), ACCENT_MATERIAL.abschluss)
+
+        // Backdrop trees on the far side of the camera framing so the
+        // establishing shot stays open while framing the finale clearing.
+        this.addTreeCluster('cherry', [
+            this.place(station, 4.4, -0.6),
+            this.place(station, 3.8, 3.2),
+            this.place(station, -1.2, 4.4),
+        ])
+
+        this.addFoliageCluster([
+            this.place(station, 3.4, 1.8),
+            this.place(station, 1.6, 3.6),
+            this.place(station, -0.4, 3.8),
+            this.place(station, 3.6, -2.2),
+            this.place(station, -3.6, -2.2),
+        ])
+
+        this.addRockCluster([
+            this.place(station, 1.8, 2.8),
+            this.place(station, -2.8, 2.8),
+            this.place(station, 3.0, -1.2),
+        ])
+
+        this.addPathDots(station)
+        this.addDirectionSign(station, 2.4, -3.9)
+
+        // Hero: celebratory plaza rings + softly orbiting prism confetti sparks
+        // in TerraGuessr's closing palette echoing the final slide.
+        const center = this.place(station, 0, 0, 0.015)
+        if(center)
+        {
+            const accentMaterial = this.game.materials.list.get(ACCENT_MATERIAL.abschluss)
+            const creamMaterial = new MeshDefaultMaterial({ colorNode: color(PALETTE.cream) })
+
+            const outerRing = new THREE.Mesh(new THREE.RingGeometry(1.55, 1.72, 24), creamMaterial)
+            outerRing.rotation.x = -Math.PI / 2
+            outerRing.position.set(center.x, center.y, center.z)
+            outerRing.receiveShadow = true
+
+            const glowRing = new THREE.Mesh(new THREE.RingGeometry(1.78, 1.84, 24), accentMaterial)
+            glowRing.rotation.x = -Math.PI / 2
+            glowRing.position.set(center.x, center.y + 0.005, center.z)
+            this.game.scene.add(outerRing, glowRing)
+
+            const sparkPalette = [ '#bae862', '#fbf7ee', '#ebb054', '#57c4e8' ]
+            const sparkMaterials = sparkPalette.map((hex) => new MeshDefaultMaterial({ colorNode: color(hex) }))
+            const sparks = Array.from({ length: 8 }, (_, i) =>
+            {
+                const geometry = i % 2 === 0
+                    ? new THREE.OctahedronGeometry(0.085, 0)
+                    : new THREE.BoxGeometry(0.11, 0.055, 0.11)
+                const mesh = new THREE.Mesh(geometry, sparkMaterials[i % sparkMaterials.length])
+                const angle = (i / 8) * Math.PI * 2
+                mesh.userData.angle = angle
+                mesh.userData.radius = 1.32 + (i % 3) * 0.16
+                mesh.userData.baseY = center.y + 0.85 + (i % 4) * 0.28
+                mesh.userData.phase = this.rng() * Math.PI * 2
+                mesh.position.set(
+                    center.x + Math.cos(angle) * mesh.userData.radius,
+                    mesh.userData.baseY,
+                    center.z + Math.sin(angle) * mesh.userData.radius
+                )
+                this.game.scene.add(mesh)
+                return mesh
+            })
+
+            this.spinners.push((delta, elapsed) =>
+            {
+                for(const spark of sparks)
+                {
+                    spark.userData.angle += delta * 0.28
+                    spark.position.x = center.x + Math.cos(spark.userData.angle) * spark.userData.radius
+                    spark.position.z = center.z + Math.sin(spark.userData.angle) * spark.userData.radius
+                    spark.position.y = spark.userData.baseY + Math.sin(elapsed * 1.1 + spark.userData.phase) * 0.14
+                    spark.rotation.x += delta * 0.7
+                    spark.rotation.y += delta * 0.9
+                }
+            })
+
+            // Easter egg: tiny golden summit prism resting beside the greenery
+            const eggPoint = this.place(station, 1.2, 2.9, 0)
+            if(eggPoint)
+            {
+                const plinth = new THREE.Mesh(
+                    new THREE.CylinderGeometry(0.06, 0.08, 0.16, 6),
+                    new MeshDefaultMaterial({ colorNode: color(PALETTE.stoneDark) })
+                )
+                const prism = new THREE.Mesh(
+                    new THREE.OctahedronGeometry(0.075, 0),
+                    new MeshDefaultMaterial({ colorNode: color('#ebb054') })
+                )
+                plinth.position.set(eggPoint.x, eggPoint.y + 0.08, eggPoint.z)
+                prism.position.set(eggPoint.x, eggPoint.y + 0.24, eggPoint.z)
+                this.game.scene.add(plinth, prism)
+                this.spinners.push((delta) => { prism.rotation.y += delta * 0.5 })
             }
         }
     }

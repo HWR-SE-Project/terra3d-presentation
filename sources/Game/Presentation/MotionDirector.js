@@ -436,6 +436,12 @@ export class MotionDirector
                     steps: [],
                 }
 
+            case 'gameplay-overview':
+                return {
+                    enter: [ { t: 'custom', run: (root) => this._gameplayOverviewEnter(root) } ],
+                    steps: [],
+                }
+
             case 'diorama-pivot':
                 return {
                     enter: [ { t: 'custom', run: (root) => this._dioramaPivotEnter(root) } ],
@@ -474,9 +480,7 @@ export class MotionDirector
 
             case 'learnings':
                 return {
-                    enter: [
-                        { t: 'reveal', q: '.learnings__col', o: { y: 12, stagger: 0.1, delay: 0.12 } },
-                    ],
+                    enter: [ { t: 'custom', run: (root) => this._learningsEnter(root) } ],
                     steps: [],
                 }
 
@@ -755,14 +759,14 @@ export class MotionDirector
         }
     }
 
-    _dioramaPivotEnter(root)
+    _gameplayOverviewEnter(root)
     {
         const tl = gsap.timeline()
         this.track(tl)
 
-        const frame = root.querySelector('.pivot__frame')
-        const cols = root.querySelectorAll('.pivot__col')
-        const connectors = root.querySelectorAll('.pivot__connector')
+        const frame = root.querySelector('.gp__frame')
+        const steps = root.querySelectorAll('.gp__step')
+        const connectors = root.querySelectorAll('.gp__connector')
 
         if(frame)
         {
@@ -772,12 +776,122 @@ export class MotionDirector
                 0.08)
         }
 
+        const stepKeys = [ '01', '02', '03' ]
+        stepKeys.forEach((key, idx) =>
+        {
+            const t = 0.26 + idx * 0.22
+            const step = steps[idx]
+            const connector = idx > 0 ? connectors[idx - 1] : null
+            const anno = root.querySelector(`.gp__anno[data-anno="${key}"]`)
+
+            if(connector)
+            {
+                tl.fromTo(connector,
+                    { autoAlpha: 0, scaleX: 0, transformOrigin: 'left center' },
+                    { autoAlpha: 1, scaleX: 1, duration: 0.3, ease: 'power2.out', clearProps: 'transform,opacity,visibility' },
+                    t - 0.08)
+            }
+
+            if(step)
+            {
+                tl.fromTo(step,
+                    { autoAlpha: 0, y: 10 },
+                    { autoAlpha: 1, y: 0, duration: 0.4, ease: 'power2.out', clearProps: 'transform,opacity,visibility' },
+                    t)
+            }
+
+            if(anno)
+            {
+                const anchorEls = anno.querySelectorAll('.gp__anno-box, .gp__anno-ring, .gp__anno-dot')
+                const line = anno.querySelector('.gp__anno-line')
+                const badge = anno.querySelector('.gp__anno-badge')
+
+                if(anchorEls.length)
+                {
+                    tl.fromTo(anchorEls,
+                        { autoAlpha: 0 },
+                        { autoAlpha: 1, duration: 0.34, ease: 'power2.out', clearProps: 'opacity,visibility' },
+                        t)
+                }
+
+                if(line)
+                {
+                    tl.fromTo(line,
+                        { drawSVG: '0% 0%', autoAlpha: 0 },
+                        { drawSVG: '0% 100%', autoAlpha: 1, duration: 0.36, ease: 'power2.out', clearProps: 'opacity,visibility' },
+                        t + 0.06)
+                }
+
+                if(badge)
+                {
+                    tl.fromTo(badge,
+                        { autoAlpha: 0 },
+                        { autoAlpha: 1, duration: 0.28, ease: 'power2.out', clearProps: 'opacity,visibility' },
+                        t + 0.16)
+                }
+            }
+        })
+    }
+
+    _dioramaPivotEnter(root)
+    {
+        const tl = gsap.timeline()
+        this.track(tl)
+
+        const frame = root.querySelector('.pivot__frame')
+        const beforePanel = root.querySelector('.pivot-arch__panel--before')
+        const bridge = root.querySelector('.pivot-arch__bridge')
+        const bridgeLine = root.querySelector('.pivot-arch__bridge-line')
+        const afterPanel = root.querySelector('.pivot-arch__panel--after')
+        const cols = root.querySelectorAll('.pivot__col')
+        const connectors = root.querySelectorAll('.pivot__connector')
+
+        if(frame)
+        {
+            tl.fromTo(frame,
+                { autoAlpha: 0, y: 12 },
+                { autoAlpha: 1, y: 0, duration: 0.44, ease: 'power2.out', clearProps: 'transform,opacity,visibility' },
+                0.06)
+        }
+
+        if(beforePanel)
+        {
+            tl.fromTo(beforePanel,
+                { autoAlpha: 0, x: -10 },
+                { autoAlpha: 1, x: 0, duration: 0.42, ease: 'power2.out', clearProps: 'transform,opacity,visibility' },
+                0.14)
+        }
+
+        if(bridge)
+        {
+            tl.fromTo(bridge,
+                { autoAlpha: 0 },
+                { autoAlpha: 1, duration: 0.3, ease: 'power1.out', clearProps: 'opacity,visibility' },
+                0.28)
+        }
+
+        if(bridgeLine)
+        {
+            tl.fromTo(bridgeLine,
+                { drawSVG: '0% 0%' },
+                { drawSVG: '0% 100%', duration: 0.36, ease: 'power2.out' },
+                0.3)
+        }
+
+        if(afterPanel)
+        {
+            tl.fromTo(afterPanel,
+                { autoAlpha: 0, x: 10 },
+                { autoAlpha: 1, x: 0, duration: 0.44, ease: 'power2.out', clearProps: 'transform,opacity,visibility' },
+                0.36)
+        }
+
         if(cols[0])
         {
             tl.fromTo(cols[0],
                 { autoAlpha: 0, y: 10 },
                 { autoAlpha: 1, y: 0, duration: 0.4, ease: 'power2.out', clearProps: 'transform,opacity,visibility' },
-                0.22)
+                0.34)
         }
 
         if(connectors[0])
@@ -785,7 +899,7 @@ export class MotionDirector
             tl.fromTo(connectors[0],
                 { autoAlpha: 0, scaleX: 0, transformOrigin: 'left center' },
                 { autoAlpha: 1, scaleX: 1, duration: 0.32, ease: 'power2.out', clearProps: 'transform,opacity,visibility' },
-                0.34)
+                0.46)
         }
 
         if(cols[1])
@@ -793,7 +907,7 @@ export class MotionDirector
             tl.fromTo(cols[1],
                 { autoAlpha: 0, y: 10 },
                 { autoAlpha: 1, y: 0, duration: 0.4, ease: 'power2.out', clearProps: 'transform,opacity,visibility' },
-                0.4)
+                0.52)
         }
 
         if(connectors[1])
@@ -801,7 +915,7 @@ export class MotionDirector
             tl.fromTo(connectors[1],
                 { autoAlpha: 0, scaleX: 0, transformOrigin: 'left center' },
                 { autoAlpha: 1, scaleX: 1, duration: 0.32, ease: 'power2.out', clearProps: 'transform,opacity,visibility' },
-                0.5)
+                0.62)
         }
 
         if(cols[2])
@@ -809,7 +923,7 @@ export class MotionDirector
             tl.fromTo(cols[2],
                 { autoAlpha: 0, y: 10 },
                 { autoAlpha: 1, y: 0, duration: 0.42, ease: 'power2.out', clearProps: 'transform,opacity,visibility' },
-                0.56)
+                0.68)
         }
     }
 
@@ -880,7 +994,8 @@ export class MotionDirector
         const riskNum = root.querySelector('.ewf__step--risk .ewf__num')
         const riskLabel = root.querySelector('.ewf__step--risk .ewf__label')
 
-        const datumLine = root.querySelector('.ewf__datum-line')
+        const datumLineLeft = root.querySelector('.ewf__datum-line--left')
+        const datumLineRight = root.querySelector('.ewf__datum-line--right')
         const datumCopy = root.querySelectorAll('.ewf__datum-dot, .ewf__datum-val, .ewf__datum-label')
 
         const devBar = root.querySelector('.ewf__bar--dev')
@@ -891,8 +1006,7 @@ export class MotionDirector
 
         const bridgeDev = root.querySelector('.ewf__bridge--dev')
 
-        const actualBaseBar = root.querySelector('.ewf__bar--actual-base')
-        const actualOverBar = root.querySelector('.ewf__bar--actual-over')
+        const actualBar = root.querySelector('.ewf__bar--actual')
         const actualVal = root.querySelector('.ewf__step--actual .ewf__val')
         const actualNum = root.querySelector('.ewf__step--actual .ewf__num')
         const actualLabel = root.querySelector('.ewf__step--actual .ewf__label')
@@ -923,7 +1037,7 @@ export class MotionDirector
         if(riskLabel)
             tl.fromTo(riskLabel, { autoAlpha: 0, y: 6 }, { autoAlpha: 1, y: 0, duration: this._dur(0.32), ease: 'power2.out', clearProps: 'transform,opacity,visibility' }, 0.88)
 
-        animateLine(datumLine, 1.06, 0.42)
+        animateLine(datumLineLeft, 1.06, 0.28)
         if(datumCopy.length)
             tl.fromTo(datumCopy, { autoAlpha: 0, y: 4 }, { autoAlpha: 1, y: 0, duration: this._dur(0.32), stagger: 0.04, ease: 'power2.out', clearProps: 'transform,opacity,visibility' }, 1.14)
 
@@ -939,8 +1053,8 @@ export class MotionDirector
 
         // Beat 4: Tatsächlicher Aufwand (16,875 PT)
         animateLine(bridgeDev, 1.56, 0.22)
-        animateBar(actualBaseBar, 1.66, 0.50)
-        animateBar(actualOverBar, 2.00, 0.28)
+        animateLine(datumLineRight, 1.56, 0.22)
+        animateBar(actualBar, 1.66, 0.58)
         if(actualVal)
             tl.fromTo(actualVal, { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: this._dur(0.36), ease: 'power2.out', clearProps: 'transform,opacity,visibility' }, 1.72)
         animateNum(actualNum, 1.72, 0.56)
@@ -1504,7 +1618,7 @@ export class MotionDirector
                 0.96)
         }
 
-        // Left Stat 02 — 19/20 progressive 20-segment bar
+        // Left Stat 02 — 20/20 progressive 20-segment bar
         const segHead = root.querySelector('.qstat--segments .qstat__head')
         const doneSegs = root.querySelectorAll('.qstat__seg.is-done')
         const openSegs = root.querySelectorAll('.qstat__seg.is-open')
@@ -1767,10 +1881,11 @@ export class MotionDirector
                 0.1)
         }
 
-        // Left Stat 01 — 19/20 progressive 20-segment bar + brief R17 open note
+        // Left Stat 01 — 20/20 progressive 20-segment bar + breakdown
         const segHead = root.querySelector('.qstat--segments .qstat__head')
         const doneSegs = root.querySelectorAll('.qstat__seg.is-done')
         const openSegs = root.querySelectorAll('.qstat__seg.is-open')
+        const segBreakdown = root.querySelector('.qstat__breakdown')
         const segNote = root.querySelector('.qstat__note')
 
         if(segHead)
@@ -1797,12 +1912,20 @@ export class MotionDirector
                 0.66)
         }
 
+        if(segBreakdown)
+        {
+            tl.fromTo(segBreakdown,
+                { autoAlpha: 0, y: 4 },
+                { autoAlpha: 1, y: 0, duration: 0.3, ease: 'power2.out', clearProps: 'transform,opacity,visibility' },
+                0.64)
+        }
+
         if(segNote)
         {
             tl.fromTo(segNote,
                 { autoAlpha: 0, y: 4 },
                 { autoAlpha: 1, y: 0, duration: 0.3, ease: 'power2.out', clearProps: 'transform,opacity,visibility' },
-                0.7)
+                0.72)
         }
 
         // Left Stat 02 — 377 animated counter + verification meter + check
@@ -1896,7 +2019,7 @@ export class MotionDirector
                 0.58)
         }
 
-        // Right Panel — 3 compact objective rows with custom SVG micro-motion
+        // Right Panel — 3 compact objective evaluation rows with custom SVG micro-motion
         const stories = root.querySelectorAll('.goal-story')
 
         stories.forEach((story, idx) =>
@@ -1904,7 +2027,8 @@ export class MotionDirector
             const t0 = 0.24 + idx * 0.17
             const illu = story.querySelector('.challenge-story__illu')
             const title = story.querySelector('.challenge-story__title')
-            const meta = story.querySelector('.goal-story__meta')
+            const status = story.querySelector('.goal-story__status')
+            const meta = story.querySelector('.goal-story__verdict, .goal-story__meta')
 
             if(illu)
             {
@@ -1922,12 +2046,20 @@ export class MotionDirector
                     t0 + 0.04)
             }
 
+            if(status)
+            {
+                tl.fromTo(status,
+                    { autoAlpha: 0, x: -6 },
+                    { autoAlpha: 1, x: 0, duration: 0.32, ease: 'power2.out', clearProps: 'transform,opacity,visibility' },
+                    t0 + 0.08)
+            }
+
             if(meta)
             {
                 tl.fromTo(meta,
                     { autoAlpha: 0, y: 6 },
                     { autoAlpha: 1, y: 0, duration: 0.34, ease: 'power2.out', clearProps: 'transform,opacity,visibility' },
-                    t0 + 0.1)
+                    t0 + 0.12)
             }
 
             const kind = story.dataset.kind
@@ -2029,6 +2161,211 @@ export class MotionDirector
                         { autoAlpha: 0, y: 4 },
                         { autoAlpha: 1, y: 0, duration: 0.28, stagger: 0.06, ease: 'power2.out', clearProps: 'transform,opacity,visibility' },
                         t0 + 0.28)
+                }
+            }
+        })
+    }
+
+    _learningsEnter(root)
+    {
+        const tl = gsap.timeline()
+        this.track(tl)
+
+        const items = root.querySelectorAll('.learning')
+
+        items.forEach((item, idx) =>
+        {
+            const t0 = 0.14 + idx * 0.24
+            const illu = item.querySelector('.learning__illu')
+            const title = item.querySelector('.learning__title')
+            const action = item.querySelector('.learning__action')
+
+            if(illu)
+            {
+                tl.fromTo(illu,
+                    { autoAlpha: 0, y: 12 },
+                    { autoAlpha: 1, y: 0, duration: this._dur(0.42), ease: 'power2.out', clearProps: 'transform,opacity,visibility' },
+                    t0)
+            }
+
+            if(title)
+            {
+                tl.fromTo(title,
+                    { autoAlpha: 0, y: 10 },
+                    { autoAlpha: 1, y: 0, duration: this._dur(0.4), ease: 'power2.out', clearProps: 'transform,opacity,visibility' },
+                    t0 + 0.08)
+            }
+
+            if(action)
+            {
+                tl.fromTo(action,
+                    { autoAlpha: 0, y: 8 },
+                    { autoAlpha: 1, y: 0, duration: this._dur(0.36), ease: 'power2.out', clearProps: 'transform,opacity,visibility' },
+                    t0 + 0.16)
+            }
+
+            const kind = item.dataset.kind
+
+            if(kind === 'ai-review')
+            {
+                const spark = item.querySelector('.learn-illu__spark')
+                const codeLines = item.querySelectorAll('.learn-illu__code')
+                const lens = item.querySelector('.learn-illu__lens')
+                const check = item.querySelector('.learn-illu__check')
+
+                if(spark)
+                {
+                    tl.fromTo(spark,
+                        { autoAlpha: 0, scale: 0.4, svgOrigin: '80 20' },
+                        { autoAlpha: 1, scale: 1, duration: this._dur(0.3), ease: 'power2.out', clearProps: 'transform,opacity,visibility' },
+                        t0 + 0.04)
+                }
+
+                if(codeLines.length)
+                {
+                    tl.fromTo(codeLines,
+                        { drawSVG: '0% 0%' },
+                        { drawSVG: '0% 100%', duration: this._dur(0.28), stagger: 0.04, ease: 'power2.out' },
+                        t0 + 0.08)
+                }
+
+                if(lens)
+                {
+                    tl.fromTo(lens,
+                        { autoAlpha: 0, scale: 0.9, svgOrigin: '124 52' },
+                        { autoAlpha: 1, scale: 1, duration: this._dur(0.4), ease: 'power2.out', clearProps: 'transform,opacity,visibility' },
+                        t0 + 0.22)
+                }
+
+                if(check)
+                {
+                    tl.fromTo(check,
+                        { drawSVG: '0% 0%' },
+                        { drawSVG: '0% 100%', duration: this._dur(0.32), ease: 'power2.out' },
+                        t0 + 0.42)
+                }
+            }
+            else if(kind === 'design-first')
+            {
+                const wfBlocks = item.querySelectorAll('.learn-illu__wf-block, .learn-illu__wf-line')
+                const shaft = item.querySelector('.learn-illu__arrow-shaft')
+                const head = item.querySelector('.learn-illu__arrow-head')
+                const build = item.querySelector('.learn-illu__build')
+                const symbols = item.querySelectorAll('.learn-illu__bracket, .learn-illu__slash')
+
+                if(wfBlocks.length)
+                {
+                    tl.fromTo(wfBlocks,
+                        { autoAlpha: 0, y: 4 },
+                        { autoAlpha: 1, y: 0, duration: this._dur(0.28), stagger: 0.045, ease: 'power2.out', clearProps: 'transform,opacity,visibility' },
+                        t0 + 0.06)
+                }
+
+                if(shaft)
+                {
+                    tl.fromTo(shaft,
+                        { drawSVG: '0% 0%' },
+                        { drawSVG: '0% 100%', duration: this._dur(0.28), ease: 'power2.out' },
+                        t0 + 0.26)
+                }
+
+                if(head)
+                {
+                    tl.fromTo(head,
+                        { autoAlpha: 0 },
+                        { autoAlpha: 1, duration: this._dur(0.18), ease: 'power1.out', clearProps: 'opacity,visibility' },
+                        t0 + 0.42)
+                }
+
+                if(build)
+                {
+                    tl.fromTo(build,
+                        { autoAlpha: 0, x: -6 },
+                        { autoAlpha: 1, x: 0, duration: this._dur(0.34), ease: 'power2.out', clearProps: 'transform,opacity,visibility' },
+                        t0 + 0.36)
+                }
+
+                if(symbols.length)
+                {
+                    tl.fromTo(symbols,
+                        { drawSVG: '0% 0%' },
+                        { drawSVG: '0% 100%', duration: this._dur(0.28), stagger: 0.06, ease: 'power2.out' },
+                        t0 + 0.44)
+                }
+            }
+            else if(kind === 'test-document')
+            {
+                const logs = item.querySelectorAll('.learn-illu__log')
+                const probe = item.querySelector('.learn-illu__probe')
+                const riskTrack = item.querySelector('.learn-illu__track.is-risk')
+                const riskNode = item.querySelector('.learn-illu__risk-node')
+                const safeTrack = item.querySelector('.learn-illu__track.is-safe')
+                const safeDot = item.querySelector('.learn-illu__safe-dot')
+                const safeBadge = item.querySelector('.learn-illu__safe-badge')
+                const safeCheck = item.querySelector('.learn-illu__safe-check')
+
+                if(logs.length)
+                {
+                    tl.fromTo(logs,
+                        { scaleY: 0, transformOrigin: 'bottom center' },
+                        { scaleY: 1, duration: this._dur(0.32), stagger: 0.045, ease: 'power2.out', clearProps: 'transform' },
+                        t0 + 0.06)
+                }
+
+                if(probe)
+                {
+                    tl.fromTo(probe,
+                        { autoAlpha: 0 },
+                        { autoAlpha: 1, duration: this._dur(0.28), ease: 'power1.out', clearProps: 'opacity,visibility' },
+                        t0 + 0.14)
+                }
+
+                if(riskTrack)
+                {
+                    tl.fromTo(riskTrack,
+                        { drawSVG: '0% 0%' },
+                        { drawSVG: '0% 100%', duration: this._dur(0.28), ease: 'power2.out' },
+                        t0 + 0.12)
+                }
+
+                if(riskNode)
+                {
+                    tl.fromTo(riskNode,
+                        { autoAlpha: 0, scale: 0.5, svgOrigin: '52 44' },
+                        { autoAlpha: 1, scale: 1, duration: this._dur(0.28), ease: 'power2.out', clearProps: 'transform,opacity,visibility' },
+                        t0 + 0.28)
+                }
+
+                if(safeTrack)
+                {
+                    tl.fromTo(safeTrack,
+                        { drawSVG: '0% 0%' },
+                        { drawSVG: '0% 100%', duration: this._dur(0.42), ease: 'power2.out' },
+                        t0 + 0.34)
+                }
+
+                if(safeDot)
+                {
+                    tl.fromTo(safeDot,
+                        { autoAlpha: 0, scale: 0.4, svgOrigin: '104 34' },
+                        { autoAlpha: 1, scale: 1, duration: this._dur(0.22), ease: 'power2.out', clearProps: 'transform,opacity,visibility' },
+                        t0 + 0.5)
+                }
+
+                if(safeBadge)
+                {
+                    tl.fromTo(safeBadge,
+                        { autoAlpha: 0, scale: 0.75, svgOrigin: '150 28' },
+                        { autoAlpha: 1, scale: 1, duration: this._dur(0.3), ease: 'power2.out', clearProps: 'transform,opacity,visibility' },
+                        t0 + 0.62)
+                }
+
+                if(safeCheck)
+                {
+                    tl.fromTo(safeCheck,
+                        { drawSVG: '0% 0%' },
+                        { drawSVG: '0% 100%', duration: this._dur(0.26), ease: 'power2.out' },
+                        t0 + 0.74)
                 }
             }
         })

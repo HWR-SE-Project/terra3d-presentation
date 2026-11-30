@@ -113,6 +113,7 @@ export class Map
             { name: 'Gameplay', respawnName: 'gameplay' },
             { name: 'Engineering', respawnName: 'engineering' },
             { name: 'Qualität', respawnName: 'qualitaet' },
+            { name: 'Abschluss', respawnName: 'abschluss' },
         ]
 
         for(const item of this.locations.items)

@@ -43,6 +43,20 @@ export class Respawns
 
             this.items.set(name, item)
         }
+
+        // Ensure every presentation station has a respawn/fast-travel anchor
+        // even when not baked into static/respawns/respawnsReferences.glb.
+        for(const [ name, station ] of Object.entries(STATIONS))
+        {
+            if(this.items.has(name))
+                continue
+
+            this.items.set(name, {
+                name,
+                position: new THREE.Vector3(station.standPoint.x, 4, station.standPoint.z),
+                rotation: station.facingYRotation,
+            })
+        }
     }
 
     getByName(name)

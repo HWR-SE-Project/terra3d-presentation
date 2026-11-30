@@ -1281,16 +1281,20 @@ font-mono = "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace
             line-height 1.15
             letter-spacing -0.02em
             color ink
-            margin 0 0 8px
+            margin 0 0 10px
 
         .team__role
             font-family font-display
             font-weight 600
-            font-size clamp(0.92rem, 1.12vw, 1.08rem)
-            line-height 1.25
-            letter-spacing 0.01em
+            font-size clamp(0.84rem, 1.02vw, 1.02rem)
+            line-height 1.36
+            letter-spacing 0.005em
             color forest
-            margin 0 0 7px
+            margin 0
+            text-wrap balance
+
+        .team__role-line
+            display block
 
         .team__focus
             font-family font-body
@@ -1298,7 +1302,7 @@ font-mono = "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace
             font-size clamp(0.8rem, 0.94vw, 0.92rem)
             line-height 1.4
             color ink-muted
-            margin 0
+            margin 7px 0 0
             text-wrap balance
 
     // =========================================================================
@@ -1669,7 +1673,190 @@ font-mono = "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace
                 gap 32px
 
     // =========================================================================
-    // 10 — Technical Pivot: Street View Risk → 3D-Diorama Solution
+    // 09 — Gameplay Overview (Linus: Gameplay – Wie funktioniert TerraGuessr?)
+    // =========================================================================
+
+    &[data-layout="gameplay-overview"]
+        .presentation__scrim
+            background-color rgba(9, 10, 22, 0.94)
+            backdrop-filter blur(20px)
+            -webkit-backdrop-filter blur(20px)
+
+        &[data-flow="print"] .presentation__scrim,
+        &[data-standalone="true"] .presentation__scrim
+            background-color #0b0c1b
+            backdrop-filter none
+            -webkit-backdrop-filter none
+
+        .slide-body
+            justify-content center
+            align-items center
+            padding clamp(42px, 5.2vh, 66px) clamp(56px, 5.5vw, 96px)
+
+        .gp__stage
+            width unquote('min(100%, 1260px, 118vh)')
+            margin 0 auto
+            display flex
+            flex-direction column
+            align-items stretch
+            container-type inline-size
+
+        .slide-head
+            margin-bottom clamp(1.5rem, 3.2vh, 2.3rem)
+
+        .slide-head__title
+            font-size clamp(2.05rem, 2.95vw, 2.8rem)
+            letter-spacing -0.026em
+            line-height 1.08
+
+        // Dominant horizontally centered screenshot with rounded corners
+        .gp__hero
+            width 100%
+
+        .gp__figure
+            margin 0
+            width 100%
+            display flex
+            flex-direction column
+
+        .gp__frame
+            position relative
+            width 100%
+            border-radius 18px
+            overflow hidden
+            background navy
+            border 1px solid rgba(247, 248, 252, 0.08)
+            box-shadow 0 28px 72px rgba(3, 4, 12, 0.56)
+
+            img
+                display block
+                width 100%
+                height auto
+                user-select none
+                pointer-events none
+
+        // Subtle SVG annotations tied to the 3 gameplay areas
+        .gp__annotations
+            position absolute
+            inset 0
+            width 100%
+            height 100%
+            pointer-events none
+            overflow visible
+
+        .gp__anno-box
+            fill rgba(186, 232, 98, 0.035)
+            stroke rgba(186, 232, 98, 0.68)
+            stroke-width 2
+
+        .gp__anno-ring
+            fill rgba(186, 232, 98, 0.08)
+            stroke rgba(186, 232, 98, 0.62)
+            stroke-width 1.8
+
+        .gp__anno-dot
+            fill lime
+
+        .gp__anno-line
+            fill none
+            stroke rgba(186, 232, 98, 0.78)
+            stroke-width 1.9
+            stroke-linecap round
+            stroke-linejoin round
+
+        .gp__anno-badge-bg
+            fill rgba(15, 16, 33, 0.9)
+            stroke lime
+            stroke-width 1.8
+
+        .gp__anno-badge-num
+            font-family font-display
+            font-weight 700
+            font-size 18.5px
+            letter-spacing 0.02em
+            fill lime
+            font-variant-numeric tabular-nums
+
+        // Three connected gameplay steps — zero cards, pure editorial typography
+        .gp__steps
+            width 100%
+            margin-top clamp(1.85rem, 3.8vh, 2.65rem)
+            display grid
+            grid-template-columns max-content minmax(24px, 1fr) max-content minmax(24px, 1fr) max-content
+            align-items start
+
+        .gp__step
+            min-width 0
+
+        .gp__step-head
+            display flex
+            align-items baseline
+            gap 0.36em
+            font-family font-display
+            font-weight 600
+            font-size clamp(0.98rem, 1.38vw, 1.4rem)
+            line-height 1.16
+            letter-spacing -0.016em
+            color light-ink
+            margin 0 0 clamp(7px, 1.05vh, 11px)
+            white-space nowrap
+
+        .gp__step-num
+            font-weight 700
+            color lime
+            font-variant-numeric tabular-nums
+
+        .gp__step-dash
+            font-weight 400
+            color rgba(247, 248, 252, 0.36)
+
+        .gp__step-title
+            color light-ink
+
+        .gp__step-desc
+            font-family font-body
+            font-weight 400
+            font-size clamp(0.75rem, 0.94vw, 0.95rem)
+            line-height 1.44
+            letter-spacing -0.004em
+            color rgba(224, 228, 242, 0.88)
+            margin 0
+
+        .gp__connector
+            display flex
+            align-items center
+            justify-content center
+            padding clamp(7px, 0.95vh, 11px) clamp(10px, 1.4vw, 22px) 0
+
+            svg
+                display block
+                width clamp(26px, 2.5vw, 44px)
+                height auto
+                overflow visible
+
+                line, polyline
+                    fill none
+                    stroke rgba(186, 232, 98, 0.72)
+                    stroke-width 1.45
+                    stroke-linecap round
+                    stroke-linejoin round
+
+        @container (max-width: 780px)
+            .gp__steps
+                grid-template-columns minmax(0, 1fr) 28px minmax(0, 1fr) 28px minmax(0, 1fr)
+                column-gap clamp(10px, 1.5vw, 18px)
+
+            .gp__step-head
+                white-space normal
+
+            .gp__connector
+                padding 7px 0 0
+
+                svg
+                    width 22px
+
+    // =========================================================================
+    // 11 — Technical Pivot: Street View Risk → 3D-Diorama Solution
     // =========================================================================
 
     &[data-layout="diorama-pivot"]
@@ -1728,6 +1915,173 @@ font-mono = "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace
                 display block
                 width 100%
                 height auto
+
+            &--diagram
+                padding clamp(12px, 1.6vh, 18px) clamp(14px, 1.5vw, 22px)
+                background rgba(13, 15, 34, 0.88)
+                border-color rgba(247, 248, 252, 0.11)
+
+        .pivot-arch__svg
+            display block
+            width 100%
+            height auto
+
+        .pivot-arch__card
+            &.is-before
+                fill rgba(255, 255, 255, 0.025)
+                stroke rgba(255, 170, 76, 0.24)
+                stroke-width 1.2
+
+            &.is-after
+                fill rgba(186, 232, 98, 0.03)
+                stroke rgba(186, 232, 98, 0.28)
+                stroke-width 1.2
+
+        .pivot-arch__top-rule
+            &.is-risk
+                fill amber-dark
+
+            &.is-lime
+                fill lime
+
+        .pivot-arch__kicker
+            font-family font-mono
+            font-size 12.5px
+            font-weight 600
+            letter-spacing 0.12em
+
+            &.is-risk
+                fill amber-dark
+
+            &.is-lime
+                fill lime
+
+        .pivot-arch__rule
+            stroke rgba(247, 248, 252, 0.1)
+            stroke-width 1
+
+        .pivot-arch__node
+            &.is-before
+                fill rgba(247, 248, 252, 0.04)
+                stroke rgba(247, 248, 252, 0.14)
+                stroke-width 1.1
+
+            &.is-server
+                fill rgba(186, 232, 98, 0.07)
+                stroke rgba(186, 232, 98, 0.34)
+                stroke-width 1.2
+
+            &.is-client
+                fill rgba(247, 248, 252, 0.045)
+                stroke rgba(247, 248, 252, 0.15)
+                stroke-width 1.1
+
+        .pivot-arch__node-title
+            font-family font-display
+            font-size 20px
+            font-weight 700
+            fill light-ink
+
+        .pivot-arch__node-sub
+            font-family font-body
+            font-size 14px
+            font-weight 400
+            fill light-muted
+
+        .pivot-arch__risk-box
+            fill rgba(255, 170, 76, 0.06)
+            stroke rgba(255, 170, 76, 0.24)
+            stroke-width 1
+
+        .pivot-arch__risk-bar
+            fill amber-dark
+
+        .pivot-arch__risk-text
+            font-family font-body
+            font-size 14.5px
+            font-weight 500
+            fill rgba(247, 248, 252, 0.92)
+
+        .pivot-arch__badge-bg
+            &.is-risk
+                fill rgba(255, 170, 76, 0.16)
+                stroke rgba(255, 170, 76, 0.44)
+                stroke-width 1
+
+            &.is-lime
+                fill rgba(186, 232, 98, 0.14)
+                stroke rgba(186, 232, 98, 0.46)
+                stroke-width 1
+
+        .pivot-arch__badge-text
+            font-family font-mono
+            font-size 12.5px
+            font-weight 600
+            letter-spacing 0.04em
+
+            &.is-risk
+                fill amber-dark
+
+            &.is-lime
+                fill lime
+
+        .pivot-arch__flow
+            fill none
+            stroke-width 1.75
+            stroke-linecap round
+
+            &.is-risk
+                stroke rgba(255, 170, 76, 0.72)
+
+            &.is-lime
+                stroke rgba(186, 232, 98, 0.78)
+
+        .pivot-arch__arrow-head
+            &.is-risk
+                fill amber-dark
+
+            &.is-lime
+                fill lime
+
+        .pivot-arch__bridge-label
+            font-family font-mono
+            font-size 11.5px
+            font-weight 500
+            letter-spacing 0.08em
+            text-transform uppercase
+            fill rgba(186, 232, 98, 0.9)
+
+        .pivot-arch__bridge-line
+            fill none
+            stroke lime
+            stroke-width 2.2
+            stroke-linecap round
+
+        .pivot-arch__pill
+            fill #101329
+            stroke rgba(186, 232, 98, 0.36)
+            stroke-width 1
+
+        .pivot-arch__pill-text
+            font-family font-mono
+            font-size 12.5px
+            font-weight 500
+            fill rgba(235, 245, 215, 0.94)
+
+        .pivot-arch__client-bar
+            fill lime
+
+        .pivot-arch__client-title
+            font-family font-display
+            font-size 17px
+            font-weight 600
+            fill light-ink
+
+        .pivot-arch__client-sub
+            font-family font-body
+            font-size 13.5px
+            font-weight 400
+            fill light-muted
 
         // 3-part narrative progression aligned flush with the hero screenshot
         .pivot__flow
@@ -2604,12 +2958,18 @@ font-mono = "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace
             margin 0
             text-wrap balance
 
-        // Left Panel — Quantitative Quality Visuals (3 synchronized bands)
+        // Left Panel — Quantitative Quality Visuals (adaptive 1–3 bands)
         .qstats
             display grid
             grid-template-rows repeat(3, minmax(0, 1fr))
             height 100%
             margin 0
+
+            &[data-count="2"]
+                grid-template-rows repeat(2, minmax(0, 1fr))
+
+            &[data-count="1"]
+                grid-template-rows minmax(0, 1fr)
 
         .qstat
             display flex
@@ -2679,7 +3039,7 @@ font-mono = "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace
             display block
             color lime
 
-        // 02: 19/20 Requirements — 20-segment precision bar
+        // 02: 20/20 Requirements — 20-segment precision bar
         .qstat__viz--segments
             display grid
             grid-template-columns repeat(20, minmax(0, 1fr))
@@ -3027,42 +3387,264 @@ font-mono = "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace
             color amber-light
 
     // =========================================================================
-    // 16 — Learnings & Reflection (Dark Open Canvas + Slanted Lime Dividers, Ref Page 28)
+    // 17 — Learnings & Reflection (Dark Open Canvas · 3 Centered Editorial Lessons)
     // =========================================================================
 
     &[data-layout="learnings"]
-        .learnings__cols
-            margin auto 0
-            display grid
-            grid-template-columns minmax(0, 1fr) 36px minmax(0, 1fr) 36px minmax(0, 1fr)
-            gap 24px
+        .slide-body
+            justify-content center
             align-items center
+            padding clamp(52px, 7vh, 84px) clamp(56px, 6vw, 112px)
 
-        .learnings__col
-            padding 16px 8px
+        .learnings__stage
+            width 100%
+            max-width 1440px
+            margin 0 auto
+            display flex
+            flex-direction column
+            align-items center
+            transform translateY(-1.2vh)
 
-            h2
-                font-family font-display
-                font-weight 700
-                font-size 1.45rem
-                line-height 1.2
-                color light-ink
-                margin 10px 0 0
-                letter-spacing -0.015em
+        .slide-head
+            margin-bottom clamp(3rem, 7.2vh, 5.2rem)
 
-            p
-                font-size 0.98rem
-                font-weight 400
-                color light-body
-                line-height 1.56
-                margin 0
+        .slide-head__title
+            font-size clamp(2.35rem, 3.4vw, 3.2rem)
+            letter-spacing -0.028em
 
-        .learnings__tag
-            font-family font-mono
-            font-size 0.78rem
-            font-weight 500
-            color lime
-            letter-spacing 0.03em
+        .learnings__grid
+            width 100%
+            display grid
+            grid-template-columns repeat(3, minmax(0, 1fr))
+            grid-template-rows auto auto auto
+            column-gap clamp(36px, 4.6vw, 80px)
+            row-gap 0
+            align-items start
+
+        .learning
+            display grid
+            grid-row span 3
+            grid-template-rows subgrid
+            justify-items center
+            text-align center
+            min-width 0
+
+        .learning__illu
+            width 100%
+            max-width clamp(210px, 18.5vw, 290px)
+            margin-bottom clamp(28px, 4.2vh, 46px)
+            display flex
+            align-items flex-end
+            justify-content center
+
+        .learn-illu__svg
+            display block
+            width 100%
+            height auto
+            overflow visible
+
+        // Shared calibrated dark-mode illustration grammar
+        .learn-illu__guide
+            stroke rgba(247, 248, 252, 0.09)
+            stroke-width 1
+
+        .learn-illu__axis,
+        .learn-illu__ticks
+            stroke rgba(247, 248, 252, 0.28)
+            stroke-width 1.4
+            fill none
+
+        .learn-illu__gate
+            stroke rgba(247, 248, 252, 0.22)
+            stroke-width 1.3
+            stroke-dasharray 3 3.5
+
+        // 01 — AI generation vs. deliberate code review
+        .learn-illu__gutter
+            stroke rgba(247, 248, 252, 0.24)
+            stroke-width 1.5
+            stroke-linecap round
+
+        .learn-illu__spark
+            fill lime
+
+        .learn-illu__code
+            stroke-width 3
+            stroke-linecap round
+
+            &.is-ink
+                stroke light-body
+
+            &.is-soft
+                stroke light-muted
+
+            &.is-flag
+                stroke amber-dark
+
+        .learn-illu__lens-ring
+            fill rgba(15, 16, 33, 0.78)
+            stroke light-ink
+            stroke-width 2.5
+
+        .learn-illu__lens-arc
+            fill none
+            stroke rgba(247, 248, 252, 0.2)
+            stroke-width 1.4
+            stroke-linecap round
+
+        .learn-illu__lens-handle
+            stroke light-ink
+            stroke-width 3.6
+            stroke-linecap round
+
+        .learn-illu__check
+            fill none
+            stroke lime
+            stroke-width 3.2
+            stroke-linecap round
+            stroke-linejoin round
+
+        // 02 — UI prototype first, then clean implementation
+        .learn-illu__wf-frame
+            fill rgba(186, 232, 98, 0.06)
+            stroke lime
+            stroke-width 2.1
+
+        .learn-illu__wf-bar
+            stroke rgba(186, 232, 98, 0.36)
+            stroke-width 1.3
+
+        .learn-illu__wf-dot
+            fill light-muted
+
+            &.is-lime
+                fill lime
+
+        .learn-illu__wf-block
+            &.is-nav
+                fill rgba(186, 232, 98, 0.18)
+                stroke rgba(186, 232, 98, 0.56)
+                stroke-width 1.2
+
+            &.is-hero
+                fill rgba(247, 248, 252, 0.06)
+                stroke light-ink
+                stroke-width 1.5
+
+            &.is-sub
+                fill rgba(247, 248, 252, 0.07)
+                stroke rgba(247, 248, 252, 0.34)
+                stroke-width 1.2
+
+        .learn-illu__wf-line
+            stroke-linecap round
+
+            &.is-soft
+                stroke rgba(247, 248, 252, 0.48)
+                stroke-width 1.7
+
+            &.is-lime
+                stroke lime
+                stroke-width 2
+
+        .learn-illu__arrow-shaft,
+        .learn-illu__arrow-head
+            fill none
+            stroke lime
+            stroke-width 2.2
+            stroke-linecap round
+            stroke-linejoin round
+
+        .learn-illu__build-frame
+            fill rgba(247, 248, 252, 0.04)
+            stroke light-ink
+            stroke-width 2.1
+
+        .learn-illu__bracket
+            fill none
+            stroke light-ink
+            stroke-width 2.4
+            stroke-linecap round
+            stroke-linejoin round
+
+        .learn-illu__slash
+            fill none
+            stroke lime
+            stroke-width 2.2
+            stroke-linecap round
+
+        // 03 — Early risk verification & continuous effort tracking
+        .learn-illu__log
+            fill rgba(247, 248, 252, 0.2)
+
+            &.is-early
+                fill rgba(229, 164, 70, 0.42)
+
+            &.is-done
+                fill rgba(186, 232, 98, 0.38)
+
+        .learn-illu__probe
+            stroke rgba(229, 164, 70, 0.5)
+            stroke-width 1.3
+            stroke-dasharray 3 3
+
+        .learn-illu__track
+            fill none
+            stroke-width 2.4
+            stroke-linecap round
+            stroke-linejoin round
+
+            &.is-risk
+                stroke amber-dark
+
+            &.is-safe
+                stroke lime
+
+        .learn-illu__risk-ring
+            fill rgba(15, 16, 33, 0.86)
+            stroke amber-dark
+            stroke-width 2.2
+
+        .learn-illu__risk-core
+            fill amber-dark
+
+        .learn-illu__safe-dot
+            fill lime
+
+        .learn-illu__safe-ring
+            fill rgba(15, 16, 33, 0.86)
+            stroke lime
+            stroke-width 2.2
+
+        .learn-illu__safe-check
+            fill none
+            stroke lime
+            stroke-width 2.3
+            stroke-linecap round
+            stroke-linejoin round
+
+        // Dominant headlines + concise action takeaways
+        .learning__title
+            font-family font-display
+            font-weight 700
+            font-size clamp(1.52rem, 1.95vw, 2.08rem)
+            line-height 1.16
+            letter-spacing -0.022em
+            color light-ink
+            margin 0 0 clamp(14px, 2vh, 22px)
+            max-width 22ch
+            text-wrap balance
+
+        .learning__action
+            font-family font-display
+            font-weight 400
+            font-size clamp(1.02rem, 1.2vw, 1.26rem)
+            line-height 1.44
+            letter-spacing 0.004em
+            color light-body
+            margin 0
+            max-width 28ch
+            text-wrap balance
 
     // =========================================================================
     // 17 — Requirements, Tests & CI/CD (Crisp White Minimalist Charts, Ref Page 24)
@@ -3312,16 +3894,11 @@ font-mono = "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace
             stroke-width 1.5
 
         .ewf__bar
-            &--base
+            &--base,
+            &--actual
                 fill navy
 
             &--dev
-                fill amber-light
-
-            &--actual-base
-                fill navy-soft
-
-            &--actual-over
                 fill amber-light
 
         .ewf__bridge
@@ -3339,21 +3916,28 @@ font-mono = "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace
             fill none
             stroke rgba(43, 110, 53, 0.56)
             stroke-width 1.5
-            stroke-dasharray 5 4
+            stroke-dasharray 4 4
 
         .ewf__datum-dot
             fill forest
 
         .ewf__datum-val
-            font-family font-mono
-            font-size 15px
-            font-weight 600
+            font-family font-display
+            font-size 16px
+            font-weight 700
+            letter-spacing -0.01em
             fill forest
             font-variant-numeric tabular-nums
 
+        .ewf__datum-unit
+            font-size 12.5px
+            font-weight 600
+            letter-spacing 0.02em
+            fill rgba(43, 110, 53, 0.78)
+
         .ewf__datum-label
             font-family font-display
-            font-size 13px
+            font-size 12.5px
             font-weight 500
             fill ink-muted
 
@@ -3389,10 +3973,10 @@ font-mono = "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace
             fill rgba(184, 93, 25, 0.78)
 
         .ewf__meta
-            font-family font-mono
-            font-size 15px
-            font-weight 600
-            letter-spacing 0.02em
+            font-family font-display
+            font-size 16px
+            font-weight 700
+            letter-spacing 0.01em
             fill forest
             font-variant-numeric tabular-nums
 
@@ -3403,7 +3987,7 @@ font-mono = "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace
             text
                 font-family font-display
                 font-weight 700
-                font-size 18px
+                font-size 17px
                 letter-spacing 0.01em
                 fill white
                 font-variant-numeric tabular-nums
@@ -3934,7 +4518,16 @@ font-mono = "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace
         .qstat__viz-stack
             display flex
             flex-direction column
-            gap 9px
+            gap 10px
+
+        .qstat__breakdown
+            margin 4px 0 0
+            font-family font-display
+            font-size clamp(0.88rem, 1.02vw, 1.04rem)
+            font-weight 600
+            letter-spacing 0.01em
+            color rgba(247, 248, 252, 0.9)
+            line-height 1.25
 
         .qstat__note
             display flex
@@ -4020,7 +4613,43 @@ font-mono = "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace
             text-transform uppercase
             color lime
 
-        // Right Panel — Project Objectives Copy & Custom Geometric SVGs
+        // Right Panel — Objective Achievement Evaluation & Custom Geometric SVGs
+        .goal-story__head
+            display flex
+            flex-wrap wrap
+            align-items center
+            gap 8px 14px
+
+        .goal-story__status
+            display inline-flex
+            align-items center
+            padding 4px 10px
+            font-family font-mono
+            font-size clamp(0.66rem, 0.76vw, 0.76rem)
+            font-weight 600
+            letter-spacing 0.05em
+            text-transform uppercase
+            line-height 1.15
+            border-radius 2px
+
+            &.is-done
+                color forest
+                background rgba(43, 110, 53, 0.11)
+                border 1px solid rgba(43, 110, 53, 0.28)
+
+            &.is-partial
+                color amber-light
+                background rgba(196, 114, 24, 0.1)
+                border 1px solid rgba(196, 114, 24, 0.28)
+
+        .goal-story__verdict
+            margin 0
+            font-family font-body
+            font-size clamp(0.88rem, 1.08vw, 1.1rem)
+            font-weight 400
+            line-height 1.4
+            color ink-body
+
         .goal-story__meta
             display flex
             flex-wrap wrap

@@ -371,6 +371,14 @@ function renderGoals(slide)
 
 function renderTeam(slide)
 {
+    const formatRole = (role) =>
+    {
+        const parts = role.split(' & ')
+        if(parts.length === 2)
+            return `<span class="team__role-line">${parts[0]}</span><span class="team__role-line">&amp; ${parts[1]}</span>`
+        return role
+    }
+
     const members = slide.members.map((m) => `
         <li class="team__member">
             <figure class="team__portrait">
@@ -378,8 +386,8 @@ function renderTeam(slide)
             </figure>
             <div class="team__meta">
                 <h2 class="team__name">${m.name}</h2>
-                <p class="team__role">${m.role}</p>
-                <p class="team__focus">${m.focus}</p>
+                <p class="team__role">${formatRole(m.role)}</p>
+                ${m.focus ? `<p class="team__focus">${m.focus}</p>` : ''}
             </div>
         </li>
     `).join('')
@@ -556,10 +564,190 @@ function renderCollaboration(slide)
     `
 }
 
-function renderDioramaPivot(slide)
+function renderGameplayOverview(slide)
 {
     const hero = slide.hero
 
+    const stepsMarkup = (slide.steps ?? []).map((step, idx) =>
+    {
+        const connector = idx > 0 ? `
+            <li class="gp__connector" aria-hidden="true">
+                <svg viewBox="0 0 44 12" focusable="false">
+                    <line x1="1" y1="6" x2="39" y2="6"/>
+                    <polyline points="34.5,1.75 39.5,6 34.5,10.25"/>
+                </svg>
+            </li>
+        ` : ''
+
+        return `
+            ${connector}
+            <li class="gp__step" data-step="${step.number}">
+                <h2 class="gp__step-head">
+                    <span class="gp__step-num">${step.number}</span>
+                    <span class="gp__step-dash" aria-hidden="true">—</span>
+                    <span class="gp__step-title">${step.title}</span>
+                </h2>
+                <p class="gp__step-desc">${step.description}</p>
+            </li>
+        `
+    }).join('')
+
+    return `
+        <div class="slide-frame">
+            <div class="slide-body">
+                <div class="gp__stage">
+                    ${slideHeader(slide, { centered: true })}
+
+                    <div class="gp__hero">
+                        <figure class="gp__figure">
+                            <div class="gp__frame">
+                                <img src="${hero.src}" alt="${hero.alt}" width="1508" height="740" loading="eager" decoding="async">
+                                <svg class="gp__annotations" viewBox="0 0 1508 740" aria-hidden="true" focusable="false">
+                                    <!-- 01: 3D-Biome, Landschaft und Tageszeit (Zentrum) -->
+                                    <g class="gp__anno" data-anno="01">
+                                        <circle class="gp__anno-ring" cx="892" cy="288" r="14"/>
+                                        <circle class="gp__anno-dot" cx="892" cy="288" r="4.5"/>
+                                        <path class="gp__anno-line" d="M 882 277 L 838 220 L 800 220"/>
+                                        <g class="gp__anno-badge" transform="translate(776, 220)">
+                                            <circle class="gp__anno-badge-bg" cx="0" cy="0" r="21"/>
+                                            <text class="gp__anno-badge-num" x="0" y="6.5" text-anchor="middle">01</text>
+                                        </g>
+                                    </g>
+
+                                    <!-- 02: Echtzeit-Wetterdaten (oben links) -->
+                                    <g class="gp__anno" data-anno="02">
+                                        <rect class="gp__anno-box" x="5" y="36" width="215" height="238" rx="14"/>
+                                        <circle class="gp__anno-dot" cx="220" cy="155" r="4.2"/>
+                                        <path class="gp__anno-line" d="M 220 155 L 274 155"/>
+                                        <g class="gp__anno-badge" transform="translate(298, 155)">
+                                            <circle class="gp__anno-badge-bg" cx="0" cy="0" r="21"/>
+                                            <text class="gp__anno-badge-num" x="0" y="6.5" text-anchor="middle">02</text>
+                                        </g>
+                                    </g>
+
+                                    <!-- 03: Weltkarte zur Tippabgabe (unten rechts) -->
+                                    <g class="gp__anno" data-anno="03">
+                                        <rect class="gp__anno-box" x="1278" y="481" width="225" height="254" rx="14"/>
+                                        <circle class="gp__anno-dot" cx="1390" cy="481" r="4.2"/>
+                                        <path class="gp__anno-line" d="M 1390 481 L 1390 427"/>
+                                        <g class="gp__anno-badge" transform="translate(1390, 403)">
+                                            <circle class="gp__anno-badge-bg" cx="0" cy="0" r="21"/>
+                                            <text class="gp__anno-badge-num" x="0" y="6.5" text-anchor="middle">03</text>
+                                        </g>
+                                    </g>
+                                </svg>
+                            </div>
+                        </figure>
+                    </div>
+
+                    <ol class="gp__steps">${stepsMarkup}</ol>
+                </div>
+            </div>
+        </div>
+    `
+}
+
+function renderPivotArchSVG(d)
+{
+    const before = d.before
+    const after = d.after
+
+    const riskRows = (before.risks ?? []).map((r, i) =>
+    {
+        const y = 218 + i * 74
+        return `
+            <g class="pivot-arch__risk" data-risk="${i}">
+                <rect class="pivot-arch__risk-box" x="48" y="${y}" width="376" height="58" rx="3"/>
+                <rect class="pivot-arch__risk-bar" x="48" y="${y}" width="4" height="58" rx="1.5"/>
+                <rect class="pivot-arch__badge-bg is-risk" x="66" y="${y + 17}" width="46" height="24" rx="2"/>
+                <text class="pivot-arch__badge-text is-risk" x="89" y="${y + 33}" text-anchor="middle">${r.code}</text>
+                <text class="pivot-arch__risk-text" x="126" y="${y + 34}">${r.text}</text>
+            </g>
+        `
+    }).join('')
+
+    return `
+        <svg class="pivot-arch__svg" viewBox="0 0 1160 404" role="img" aria-label="Architekturvergleich: Vorher Google Street View SDK im Client mit sichtbaren Zielkoordinaten und API-Key-Pflicht; Nachher TerraGuessr Backend mit verborgenem Zielort, anonymisierter 3D-Szene und offener Leaflet-/Esri-Karte ohne API-Key">
+            <!-- LEFT PANEL: Vorher (Street-View-Prototyp) -->
+            <g class="pivot-arch__panel pivot-arch__panel--before">
+                <rect class="pivot-arch__card is-before" x="18" y="16" width="436" height="372" rx="4"/>
+                <rect class="pivot-arch__top-rule is-risk" x="19" y="16" width="434" height="3.5" rx="1.5"/>
+                <text class="pivot-arch__kicker is-risk" x="48" y="54">${before.kicker}</text>
+                <line class="pivot-arch__rule" x1="48" y1="68" x2="424" y2="68"/>
+
+                <!-- Street View Client Box -->
+                <rect class="pivot-arch__node is-before" x="48" y="88" width="376" height="82" rx="3"/>
+                <g transform="translate(68, 109)" aria-hidden="true">
+                    <rect x="0" y="0" width="40" height="40" rx="3" fill="rgba(255, 170, 76, 0.1)" stroke="rgba(255, 170, 76, 0.4)" stroke-width="1.2"/>
+                    <path d="M 20 9 C 15.2 9 11.8 12.6 11.8 17.2 C 11.8 22.8 20 31.2 20 31.2 C 20 31.2 28.2 22.8 28.2 17.2 C 28.2 12.6 24.8 9 20 9 Z" fill="none" stroke="#ffaa4c" stroke-width="1.6" stroke-linejoin="round"/>
+                    <circle cx="20" cy="17" r="3" fill="none" stroke="#ffaa4c" stroke-width="1.5"/>
+                </g>
+                <text class="pivot-arch__node-title" x="124" y="124">${before.clientTitle}</text>
+                <text class="pivot-arch__node-sub" x="124" y="148">${before.clientSub}</text>
+
+                <!-- Connector to risk boxes -->
+                <line class="pivot-arch__flow is-risk" x1="236" y1="170" x2="236" y2="206"/>
+                <polygon class="pivot-arch__arrow-head is-risk" points="230,204 236,214 242,204"/>
+
+                ${riskRows}
+            </g>
+
+            <!-- CENTER BRIDGE: Architektur-Pivot -->
+            <g class="pivot-arch__bridge">
+                <text class="pivot-arch__bridge-label" x="526" y="176" text-anchor="middle">${d.bridgeLabel}</text>
+                <line class="pivot-arch__bridge-line" x1="468" y1="202" x2="574" y2="202"/>
+                <polygon class="pivot-arch__arrow-head is-lime" points="570,194 584,202 570,210"/>
+            </g>
+
+            <!-- RIGHT PANEL: Nachher (Serverseitiges 3D-Diorama) -->
+            <g class="pivot-arch__panel pivot-arch__panel--after">
+                <rect class="pivot-arch__card is-after" x="598" y="16" width="544" height="372" rx="4"/>
+                <rect class="pivot-arch__top-rule is-lime" x="599" y="16" width="542" height="3.5" rx="1.5"/>
+                <text class="pivot-arch__kicker is-lime" x="628" y="54">${after.kicker}</text>
+                <line class="pivot-arch__rule" x1="628" y1="68" x2="1112" y2="68"/>
+
+                <!-- Server Authoritative Node -->
+                <rect class="pivot-arch__node is-server" x="628" y="88" width="484" height="86" rx="3"/>
+                <g transform="translate(648, 111)" aria-hidden="true">
+                    <rect x="0" y="0" width="40" height="40" rx="3" fill="rgba(186, 232, 98, 0.12)" stroke="rgba(186, 232, 98, 0.45)" stroke-width="1.2"/>
+                    <rect x="11" y="18" width="18" height="13" rx="2" fill="none" stroke="#bae862" stroke-width="1.6"/>
+                    <path d="M 15 18 V 14 A 5 5 0 0 1 25 14 V 18" fill="none" stroke="#bae862" stroke-width="1.6"/>
+                    <circle cx="20" cy="24.5" r="1.7" fill="#bae862"/>
+                </g>
+                <text class="pivot-arch__node-title" x="704" y="124">${after.serverTitle}</text>
+                <text class="pivot-arch__node-sub" x="704" y="148">${after.serverSub}</text>
+
+                <rect class="pivot-arch__badge-bg is-lime" x="984" y="114" width="108" height="28" rx="2"/>
+                <text class="pivot-arch__badge-text is-lime" x="1038" y="132" text-anchor="middle">${after.serverBadge}</text>
+
+                <!-- Server -> Client anonymized payload flow -->
+                <line class="pivot-arch__flow is-lime" x1="870" y1="174" x2="870" y2="232"/>
+                <line class="pivot-arch__flow is-lime" x1="744" y1="232" x2="996" y2="232"/>
+                <line class="pivot-arch__flow is-lime" x1="744" y1="232" x2="744" y2="254"/>
+                <line class="pivot-arch__flow is-lime" x1="996" y1="232" x2="996" y2="254"/>
+                <polygon class="pivot-arch__arrow-head is-lime" points="738,252 744,262 750,252"/>
+                <polygon class="pivot-arch__arrow-head is-lime" points="990,252 996,262 1002,252"/>
+                <rect class="pivot-arch__pill" x="720" y="191" width="300" height="26" rx="2"/>
+                <text class="pivot-arch__pill-text" x="870" y="208" text-anchor="middle">${after.payloadLabel}</text>
+
+                <!-- Client Left: Procedural 3D Diorama -->
+                <rect class="pivot-arch__node is-client" x="628" y="264" width="232" height="96" rx="3"/>
+                <rect class="pivot-arch__client-bar" x="628" y="264" width="4" height="96" rx="1.5"/>
+                <text class="pivot-arch__client-title" x="648" y="302">${after.clientLeftTitle}</text>
+                <text class="pivot-arch__client-sub" x="648" y="328">${after.clientLeftSub}</text>
+
+                <!-- Client Right: Open Leaflet/Esri Map -->
+                <rect class="pivot-arch__node is-client" x="880" y="264" width="232" height="96" rx="3"/>
+                <rect class="pivot-arch__client-bar" x="880" y="264" width="4" height="96" rx="1.5"/>
+                <text class="pivot-arch__client-title" x="900" y="302">${after.clientRightTitle}</text>
+                <text class="pivot-arch__client-sub" x="900" y="328">${after.clientRightSub}</text>
+            </g>
+        </svg>
+    `
+}
+
+function renderDioramaPivot(slide)
+{
     const stagesMarkup = (slide.stages ?? []).map((stage, idx) =>
     {
         const connector = idx > 0 ? `
@@ -583,6 +771,16 @@ function renderDioramaPivot(slide)
         `
     }).join('')
 
+    const heroMarkup = slide.pivotDiagram
+        ? `<div class="pivot__frame pivot__frame--diagram">${renderPivotArchSVG(slide.pivotDiagram)}</div>`
+        : `
+            <figure class="pivot__figure">
+                <div class="pivot__frame">
+                    <img src="${slide.hero.src}" alt="${slide.hero.alt}" width="1600" height="794" loading="eager" decoding="async">
+                </div>
+            </figure>
+        `
+
     return `
         <div class="slide-frame">
             <div class="slide-body">
@@ -590,11 +788,7 @@ function renderDioramaPivot(slide)
                     ${slideHeader(slide, { centered: true })}
 
                     <div class="pivot__hero">
-                        <figure class="pivot__figure">
-                            <div class="pivot__frame">
-                                <img src="${hero.src}" alt="${hero.alt}" width="1600" height="794" loading="eager" decoding="async">
-                            </div>
-                        </figure>
+                        ${heroMarkup}
                     </div>
 
                     <div class="pivot__flow">${stagesMarkup}</div>
@@ -1009,7 +1203,7 @@ function renderQualityStat(stat)
     if(stat.kind === 'segments')
     {
         const total = stat.total ?? 20
-        const done = stat.done ?? 19
+        const done = stat.done ?? 20
         const segments = Array.from({ length: total }, (_, i) =>
             `<span class="qstat__seg ${i < done ? 'is-done' : 'is-open'}"></span>`
         ).join('')
@@ -1024,6 +1218,7 @@ function renderQualityStat(stat)
                     <div class="qstat__viz qstat__viz--segments" role="img" aria-label="${done} von ${total} Anforderungen umgesetzt">
                         ${segments}
                     </div>
+                    ${stat.breakdown ? `<p class="qstat__breakdown">${stat.breakdown}</p>` : ''}
                     ${stat.note ? `
                         <p class="qstat__note">
                             <span class="qstat__note-swatch" aria-hidden="true"></span>
@@ -1107,9 +1302,10 @@ function renderQualityStat(stat)
 
 function renderChallenges(slide)
 {
-    const railStats = (slide.railStats ?? []).length ? `
-        <ul class="qstats">
-            ${slide.railStats.map((s) => renderQualityStat(s)).join('')}
+    const stats = slide.railStats ?? []
+    const railStats = stats.length ? `
+        <ul class="qstats" data-count="${stats.length}">
+            ${stats.map((s) => renderQualityStat(s)).join('')}
         </ul>
     ` : ''
 
@@ -1172,21 +1368,18 @@ function renderEffortSummary(slide)
 
     const yActual = yOf(wf.actual)
     const hDev = +(yPlanTotal - yActual).toFixed(2)
+    const hActual = +(y0 - yActual).toFixed(2)
 
-    // Col 4 splits cleanly along the Plan-inkl.-Risiko datum line
-    const yTotalCoveredTop = +(yPlanTotal + 1.5).toFixed(2)
-    const hTotalCovered = +(y0 - yTotalCoveredTop).toFixed(2)
-    const hTotalOver = +(yPlanTotal - 0.5 - yActual).toFixed(2)
-
-    const barW = 152
-    const c1 = 194
-    const c2 = 454
-    const c3 = 714
-    const c4 = 974
+    const barW = 148
+    const c1 = 184
+    const c2 = 448
+    const c3 = 712
+    const c4 = 976
     const x1 = c1 - barW / 2
     const x2 = c2 - barW / 2
     const x3 = c3 - barW / 2
     const x4 = c4 - barW / 2
+    const bridgeInset = 4
     const xDatumMid = Math.round(((x2 + barW) + x3) / 2)
 
     const gridTicks = [ 6, 12 ]
@@ -1194,12 +1387,13 @@ function renderEffortSummary(slide)
     {
         const y = yOf(val)
         return `
-            <line class="ewf__grid-line" x1="64" y1="${y}" x2="1104" y2="${y}"/>
-            <text class="ewf__tick" x="48" y="${y + 4}" text-anchor="end">${val}</text>
+            <line class="ewf__grid-line" x1="62" y1="${y}" x2="1098" y2="${y}"/>
+            <text class="ewf__tick" x="48" y="${+(y + 4.5).toFixed(2)}" text-anchor="end">${val}</text>
         `
     }).join('')
 
-    const pctFormatted = `+${wf.deviationPct.toFixed(1).replace('.', ',')} %`
+    const pctFormatted = `+${wf.deviationPct.toFixed(1).replace('.', ',')}\u202F%`
+    const riskPctFormatted = `+${wf.riskPercent}\u202F%`
     const ariaSummary = `${wf.labels.planBase} ${formatPt(wf.planBase)} ${unit}, plus ${wf.riskPercent} Prozent ${wf.labels.riskReserve} (${formatPt(wf.riskReserve)} ${unit}) ergibt ${formatPt(wf.planTotal)} ${unit}; ${wf.labels.deviation} plus ${formatPt(wf.deviation)} ${unit} (${pctFormatted}) führt zu ${wf.labels.actual} ${formatPt(wf.actual)} ${unit}.`
 
     return `
@@ -1212,16 +1406,16 @@ function renderEffortSummary(slide)
                         <defs>
                             <pattern id="ewf-risk-hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
                                 <rect width="10" height="10" fill="#2b6e35"/>
-                                <line x1="0" y1="0" x2="0" y2="10" stroke="rgba(186, 232, 98, 0.28)" stroke-width="2.4"/>
+                                <line x1="5" y1="0" x2="5" y2="10" stroke="rgba(186, 232, 98, 0.28)" stroke-width="1.4"/>
                             </pattern>
                         </defs>
 
                         <!-- Subtle scale reference grid & true-zero baseline -->
                         <g class="ewf__grid" aria-hidden="true">
                             ${gridMarkup}
-                            <text class="ewf__tick" x="48" y="${y0 + 4}" text-anchor="end">0</text>
+                            <text class="ewf__tick" x="48" y="${y0 + 4.5}" text-anchor="end">0</text>
                         </g>
-                        <line class="ewf__baseline" x1="64" y1="${y0}" x2="1104" y2="${y0}" data-x1="64" data-x2="1104"/>
+                        <line class="ewf__baseline" x1="62" y1="${y0}" x2="1098" y2="${y0}" data-x1="62" data-x2="1098"/>
 
                         <!-- Step 1: Geplanter Aufwand (0 → 13,00 PT) -->
                         <g class="ewf__step ewf__step--base">
@@ -1239,8 +1433,8 @@ function renderEffortSummary(slide)
                         <!-- Bridge 1 → 2 at 13,00 PT -->
                         <line
                             class="ewf__bridge ewf__bridge--base"
-                            x1="${x1 + barW}" y1="${yBase}" x2="${x2}" y2="${yBase}"
-                            data-x1="${x1 + barW}" data-x2="${x2}"
+                            x1="${x1 + barW + bridgeInset}" y1="${yBase}" x2="${x2 - bridgeInset}" y2="${yBase}"
+                            data-x1="${x1 + barW + bridgeInset}" data-x2="${x2 - bridgeInset}"
                         />
 
                         <!-- Step 2: Risikoreserve (13,00 → 15,60 PT · +20 %) -->
@@ -1251,23 +1445,28 @@ function renderEffortSummary(slide)
                                 fill="url(#ewf-risk-hatch)"
                                 data-y-final="${yPlanTotal}" data-y-base="${yBase}" data-h-final="${hRisk}"
                             />
-                            <text class="ewf__meta is-risk" x="${c2}" y="${yPlanTotal - 63}" text-anchor="middle">+${wf.riskPercent} %</text>
+                            <text class="ewf__meta is-risk" x="${c2}" y="${yPlanTotal - 70}" text-anchor="middle">${riskPctFormatted}</text>
                             <text class="ewf__val is-risk" x="${c2}" y="${yPlanTotal - 24}" text-anchor="middle">
                                 <tspan class="ewf__num" data-to="${wf.riskReserve}" data-decimals="2" data-prefix="+">+${formatPt(wf.riskReserve)}</tspan><tspan class="ewf__unit" dx="7">${unit}</tspan>
                             </text>
                             <text class="ewf__label is-risk" x="${c2}" y="${y0 + 38}" text-anchor="middle">${wf.labels.riskReserve}</text>
                         </g>
 
-                        <!-- Plan inkl. Risiko datum threshold at 15,60 PT -->
+                        <!-- Plan inkl. Risiko datum threshold at 15,60 PT (split cleanly around bars 3 & 4) -->
                         <g class="ewf__datum">
                             <line
-                                class="ewf__datum-line"
-                                x1="${x2 + barW}" y1="${yPlanTotal}" x2="${x4 + barW}" y2="${yPlanTotal}"
-                                data-x1="${x2 + barW}" data-x2="${x4 + barW}"
+                                class="ewf__datum-line ewf__datum-line--left"
+                                x1="${x2 + barW + bridgeInset}" y1="${yPlanTotal}" x2="${x3 - bridgeInset}" y2="${yPlanTotal}"
+                                data-x1="${x2 + barW + bridgeInset}" data-x2="${x3 - bridgeInset}"
                             />
-                            <circle class="ewf__datum-dot" cx="${xDatumMid}" cy="${yPlanTotal}" r="3"/>
-                            <text class="ewf__datum-val" x="${xDatumMid}" y="${yPlanTotal + 24}" text-anchor="middle">${formatPt(wf.planTotal)} ${unit}</text>
-                            <text class="ewf__datum-label" x="${xDatumMid}" y="${yPlanTotal + 42}" text-anchor="middle">${wf.labels.planTotal}</text>
+                            <line
+                                class="ewf__datum-line ewf__datum-line--right"
+                                x1="${x3 + barW + bridgeInset}" y1="${yPlanTotal}" x2="${x4 - bridgeInset}" y2="${yPlanTotal}"
+                                data-x1="${x3 + barW + bridgeInset}" data-x2="${x4 - bridgeInset}"
+                            />
+                            <circle class="ewf__datum-dot" cx="${xDatumMid}" cy="${yPlanTotal}" r="3.2"/>
+                            <text class="ewf__datum-val" x="${xDatumMid}" y="${yPlanTotal + 22}" text-anchor="middle">${formatPt(wf.planTotal)}<tspan class="ewf__datum-unit" dx="3.5">${unit}</tspan></text>
+                            <text class="ewf__datum-label" x="${xDatumMid}" y="${yPlanTotal + 38}" text-anchor="middle">${wf.labels.planTotal}</text>
                         </g>
 
                         <!-- Step 3: Abweichung (15,60 → 16,875 PT · +8,2 %) -->
@@ -1278,8 +1477,8 @@ function renderEffortSummary(slide)
                                 data-y-final="${yActual}" data-y-base="${yPlanTotal}" data-h-final="${hDev}"
                             />
                             <g class="ewf__badge">
-                                <rect x="${c3 - 52}" y="${yActual - 94}" width="104" height="34"/>
-                                <text x="${c3}" y="${yActual - 71}" text-anchor="middle">${pctFormatted}</text>
+                                <rect x="${c3 - 45}" y="${yActual - 102}" width="90" height="30"/>
+                                <text x="${c3}" y="${+(yActual - 87.8).toFixed(2)}" dominant-baseline="central" text-anchor="middle">${pctFormatted}</text>
                             </g>
                             <text class="ewf__val is-dev" x="${c3}" y="${yActual - 24}" text-anchor="middle">
                                 <tspan class="ewf__num" data-to="${wf.deviation}" data-decimals="3" data-prefix="+">+${formatPt(wf.deviation)}</tspan><tspan class="ewf__unit" dx="7">${unit}</tspan>
@@ -1290,21 +1489,16 @@ function renderEffortSummary(slide)
                         <!-- Bridge 3 → 4 at 16,875 PT -->
                         <line
                             class="ewf__bridge ewf__bridge--dev"
-                            x1="${x3 + barW}" y1="${yActual}" x2="${x4}" y2="${yActual}"
-                            data-x1="${x3 + barW}" data-x2="${x4}"
+                            x1="${x3 + barW + bridgeInset}" y1="${yActual}" x2="${x4 - bridgeInset}" y2="${yActual}"
+                            data-x1="${x3 + barW + bridgeInset}" data-x2="${x4 - bridgeInset}"
                         />
 
-                        <!-- Step 4: Tatsächlicher Aufwand (0 → 16,875 PT, showing overrun cap above 15,60 PT) -->
+                        <!-- Step 4: Tatsächlicher Aufwand (0 → 16,875 PT) -->
                         <g class="ewf__step ewf__step--actual">
                             <rect
-                                class="ewf__bar ewf__bar--actual-base"
-                                x="${x4}" y="${yTotalCoveredTop}" width="${barW}" height="${hTotalCovered}"
-                                data-y-final="${yTotalCoveredTop}" data-y-base="${y0}" data-h-final="${hTotalCovered}"
-                            />
-                            <rect
-                                class="ewf__bar ewf__bar--actual-over"
-                                x="${x4}" y="${yActual}" width="${barW}" height="${hTotalOver}"
-                                data-y-final="${yActual}" data-y-base="${yPlanTotal - 0.5}" data-h-final="${hTotalOver}"
+                                class="ewf__bar ewf__bar--actual"
+                                x="${x4}" y="${yActual}" width="${barW}" height="${hActual}"
+                                data-y-final="${yActual}" data-y-base="${y0}" data-h-final="${hActual}"
                             />
                             <text class="ewf__val is-actual" x="${c4}" y="${yActual - 24}" text-anchor="middle">
                                 <tspan class="ewf__num" data-to="${wf.actual}" data-decimals="3" data-prefix="">${formatPt(wf.actual)}</tspan><tspan class="ewf__unit" dx="7">${unit}</tspan>
@@ -1581,23 +1775,137 @@ function renderEffortDeviations(slide)
     `
 }
 
+function renderLearningIllustration(kind)
+{
+    switch(kind)
+    {
+        case 'ai-review':
+            return `
+                <svg class="learn-illu__svg learn-illu__svg--ai" viewBox="0 0 180 116" aria-hidden="true">
+                    <!-- Calibrated baseline & vertical review boundary -->
+                    <line class="learn-illu__axis" x1="14" y1="102" x2="166" y2="102"/>
+                    <path class="learn-illu__ticks" d="M 14 99 V 105 M 98 99 V 105 M 166 99 V 105"/>
+                    <line class="learn-illu__gate" x1="98" y1="22" x2="98" y2="96"/>
+
+                    <!-- Fast AI-generated code stream -->
+                    <line class="learn-illu__gutter" x1="20" y1="22" x2="20" y2="88"/>
+                    <path class="learn-illu__spark" d="M 80 12 Q 80 20 88 20 Q 80 20 80 28 Q 80 20 72 20 Q 80 20 80 12 Z"/>
+                    <line class="learn-illu__code is-ink" x1="29" y1="30" x2="66" y2="30"/>
+                    <line class="learn-illu__code is-soft" x1="36" y1="42" x2="84" y2="42"/>
+                    <line class="learn-illu__code is-flag" x1="36" y1="54" x2="88" y2="54"/>
+                    <line class="learn-illu__code is-soft" x1="36" y1="66" x2="76" y2="66"/>
+                    <line class="learn-illu__code is-ink" x1="29" y1="78" x2="68" y2="78"/>
+
+                    <!-- Deliberate human code-review lens & verification -->
+                    <g class="learn-illu__lens">
+                        <line class="learn-illu__lens-handle" x1="143" y1="71" x2="160" y2="88"/>
+                        <circle class="learn-illu__lens-ring" cx="124" cy="52" r="26"/>
+                        <path class="learn-illu__lens-arc" d="M 106 42 A 21 21 0 0 1 124 31"/>
+                        <path class="learn-illu__check" d="M 112 52.5 L 120.5 61 L 137 43.5"/>
+                    </g>
+                </svg>
+            `
+
+        case 'design-first':
+            return `
+                <svg class="learn-illu__svg learn-illu__svg--design" viewBox="0 0 180 116" aria-hidden="true">
+                    <!-- Calibrated baseline -->
+                    <line class="learn-illu__axis" x1="14" y1="102" x2="166" y2="102"/>
+                    <path class="learn-illu__ticks" d="M 14 99 V 105 M 104 99 V 105 M 166 99 V 105"/>
+
+                    <!-- Stage 1: Agreed UI prototype / wireframe -->
+                    <g class="learn-illu__wireframe">
+                        <rect class="learn-illu__wf-frame" x="16" y="18" width="74" height="70" rx="2"/>
+                        <line class="learn-illu__wf-bar" x1="16" y1="31" x2="90" y2="31"/>
+                        <circle class="learn-illu__wf-dot is-lime" cx="23.5" cy="24.5" r="1.7"/>
+                        <circle class="learn-illu__wf-dot" cx="30" cy="24.5" r="1.5"/>
+                        <circle class="learn-illu__wf-dot" cx="36.5" cy="24.5" r="1.5"/>
+
+                        <rect class="learn-illu__wf-block is-nav" x="22" y="37" width="18" height="45" rx="1.5"/>
+                        <rect class="learn-illu__wf-block is-hero" x="45" y="37" width="39" height="26" rx="1.5"/>
+                        <line class="learn-illu__wf-line is-soft" x1="51" y1="47" x2="78" y2="47"/>
+                        <line class="learn-illu__wf-line is-lime" x1="51" y1="55" x2="72" y2="55"/>
+                        <rect class="learn-illu__wf-block is-sub" x="45" y="68" width="17" height="14" rx="1.5"/>
+                        <rect class="learn-illu__wf-block is-sub" x="67" y="68" width="17" height="14" rx="1.5"/>
+                    </g>
+
+                    <!-- Sequence transition: prototype → implementation -->
+                    <line class="learn-illu__arrow-shaft" x1="96" y1="53" x2="112" y2="53"/>
+                    <polyline class="learn-illu__arrow-head" points="107,47.5 113,53 107,58.5"/>
+
+                    <!-- Stage 2: Clean implementation module -->
+                    <g class="learn-illu__build">
+                        <rect class="learn-illu__build-frame" x="119" y="24" width="46" height="58" rx="2"/>
+                        <path class="learn-illu__bracket" d="M 134 44 L 126.5 53 L 134 62"/>
+                        <path class="learn-illu__slash" d="M 145 42 L 139 64"/>
+                        <path class="learn-illu__bracket" d="M 150 44 L 157.5 53 L 150 62"/>
+                    </g>
+                </svg>
+            `
+
+        case 'test-document':
+            return `
+                <svg class="learn-illu__svg learn-illu__svg--test" viewBox="0 0 180 116" aria-hidden="true">
+                    <!-- Subtle horizontal scale guides & calibrated baseline -->
+                    <line class="learn-illu__guide" x1="14" y1="34" x2="166" y2="34"/>
+                    <line class="learn-illu__guide" x1="14" y1="58" x2="166" y2="58"/>
+                    <line class="learn-illu__guide" x1="14" y1="82" x2="166" y2="82"/>
+                    <line class="learn-illu__axis" x1="14" y1="102" x2="166" y2="102"/>
+                    <path class="learn-illu__ticks" d="M 26 99 V 105 M 52 99 V 105 M 78 99 V 105 M 104 99 V 105 M 130 99 V 105 M 156 99 V 105"/>
+
+                    <!-- Continuous effort logging bars across timeline -->
+                    <rect class="learn-illu__log" x="20" y="83" width="12" height="15" rx="1.5"/>
+                    <rect class="learn-illu__log is-early" x="46" y="76" width="12" height="22" rx="1.5"/>
+                    <rect class="learn-illu__log" x="72" y="80" width="12" height="18" rx="1.5"/>
+                    <rect class="learn-illu__log" x="98" y="75" width="12" height="23" rx="1.5"/>
+                    <rect class="learn-illu__log" x="124" y="79" width="12" height="19" rx="1.5"/>
+                    <rect class="learn-illu__log is-done" x="150" y="74" width="12" height="24" rx="1.5"/>
+
+                    <!-- Early risk verification vertical probe -->
+                    <line class="learn-illu__probe" x1="52" y1="18" x2="52" y2="98"/>
+
+                    <!-- Early risk detection → stabilized verified trajectory -->
+                    <path class="learn-illu__track is-risk" d="M 22 58 L 38 58 L 52 44"/>
+                    <path class="learn-illu__track is-safe" d="M 52 44 L 104 34 L 138.5 28"/>
+
+                    <g class="learn-illu__risk-node">
+                        <circle class="learn-illu__risk-ring" cx="52" cy="44" r="9"/>
+                        <circle class="learn-illu__risk-core" cx="52" cy="44" r="3"/>
+                    </g>
+
+                    <circle class="learn-illu__safe-dot" cx="104" cy="34" r="3.5"/>
+
+                    <g class="learn-illu__safe-badge">
+                        <circle class="learn-illu__safe-ring" cx="150" cy="28" r="11.5"/>
+                        <path class="learn-illu__safe-check" d="M 144.8 28.4 L 148.4 32 L 155.5 24.4"/>
+                    </g>
+                </svg>
+            `
+
+        default:
+            return ''
+    }
+}
+
 function renderLearnings(slide)
 {
-    const cols = slide.items.map((item, idx) => `
-        ${idx > 0 ? '<div class="slant-divider" aria-hidden="true"></div>' : ''}
-        <div class="learnings__col">
-            <span class="learnings__tag">${item.tag}</span>
-            <h2>${item.title}</h2>
-            ${segmentedRule()}
-            <p>${item.text}</p>
-        </div>
+    const items = slide.items.map((item) => `
+        <li class="learning" data-kind="${item.kind ?? ''}">
+            <div class="learning__illu">
+                ${renderLearningIllustration(item.kind)}
+            </div>
+            <h2 class="learning__title">${item.title}</h2>
+            <p class="learning__action">${item.action}</p>
+        </li>
     `).join('')
 
     return `
         <div class="slide-frame">
             <div class="slide-body">
-                ${slideHeader(slide, { centered: true })}
-                <div class="learnings__cols">${cols}</div>
+                <div class="learnings__stage">
+                    ${slideHeader(slide, { centered: true })}
+                    <ul class="learnings__grid">${items}</ul>
+                </div>
             </div>
         </div>
     `
@@ -1702,17 +2010,22 @@ function renderObjectiveIllustration(kind)
 
 function renderStatement(slide)
 {
-    const railStats = (slide.railStats ?? []).length ? `
-        <ul class="qstats">
-            ${slide.railStats.map((s) => renderQualityStat(s)).join('')}
+    const stats = slide.railStats ?? []
+    const railStats = stats.length ? `
+        <ul class="qstats" data-count="${stats.length}">
+            ${stats.map((s) => renderQualityStat(s)).join('')}
         </ul>
     ` : ''
 
     const rows = (slide.objectives ?? []).map((item) =>
     {
-        const highlights = (item.highlights ?? [])
-            .map((h) => `<span class="goal-story__tag">${h}</span>`)
-            .join('<span class="goal-story__sep" aria-hidden="true">·</span>')
+        const statusMarkup = item.status
+            ? `<span class="goal-story__status is-${item.statusTone ?? 'done'}">${item.status}</span>`
+            : ''
+
+        const metaMarkup = item.verdict
+            ? `<p class="goal-story__verdict">${item.verdict}</p>`
+            : `<p class="goal-story__meta">${(item.highlights ?? []).map((h) => `<span class="goal-story__tag">${h}</span>`).join('<span class="goal-story__sep" aria-hidden="true">·</span>')}</p>`
 
         return `
             <li class="challenge-story goal-story" data-kind="${item.kind ?? ''}">
@@ -1720,8 +2033,11 @@ function renderStatement(slide)
                     ${renderObjectiveIllustration(item.kind)}
                 </div>
                 <div class="challenge-story__body">
-                    <h2 class="challenge-story__title">${item.title}</h2>
-                    <p class="goal-story__meta">${highlights}</p>
+                    <div class="goal-story__head">
+                        <h2 class="challenge-story__title">${item.title}</h2>
+                        ${statusMarkup}
+                    </div>
+                    ${metaMarkup}
                 </div>
             </li>
         `
@@ -1869,6 +2185,7 @@ export function renderSlideMarkup(slide, options = {})
         case 'team': return renderTeam(slide)
         case 'distribution': return renderDistribution(slide)
         case 'collaboration': return renderCollaboration(slide)
+        case 'gameplay-overview': return renderGameplayOverview(slide)
         case 'diorama-pivot': return renderDioramaPivot(slide)
         case 'challenge-visual': return renderChallengeVisual(slide)
         case 'challenges': return renderChallenges(slide)
