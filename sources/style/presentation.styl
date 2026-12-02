@@ -4807,6 +4807,28 @@ font-mono = "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace
             margin clamp(20px, 2.6vh, 34px) 0 0
             max-width 40ch
 
+        .demo__qr
+            margin-top clamp(36px, 4.8vh, 56px)
+            display flex
+            flex-direction column
+            align-items center
+
+        .demo__qr-frame
+            background-color white
+            padding clamp(14px, 1.6vh, 20px)
+            border-top 3px solid lime
+            display inline-flex
+            align-items center
+            justify-content center
+
+        .demo__qr-img
+            display block
+            width clamp(220px, 28vh, 310px)
+            height clamp(220px, 28vh, 310px)
+            object-fit contain
+            image-rendering pixelated
+            image-rendering crisp-edges
+
     // =========================================================================
     // 20 — Closing Q&A (Minimal Centered Composition + Continuous Confetti)
     // =========================================================================

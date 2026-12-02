@@ -493,7 +493,7 @@ export class MotionDirector
             case 'demo':
                 return {
                     enter: [
-                        { t: 'reveal', q: '.demo__title, .demo__subtitle', o: { y: 14, duration: 0.52, stagger: 0.12, delay: 0.08 } },
+                        { t: 'reveal', q: '.demo__title, .demo__subtitle, .demo__qr', o: { y: 14, duration: 0.52, stagger: 0.12, delay: 0.08 } },
                     ],
                     steps: [],
                 }

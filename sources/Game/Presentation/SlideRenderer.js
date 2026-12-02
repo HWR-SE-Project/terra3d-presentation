@@ -655,13 +655,19 @@ function renderPivotArchSVG(d)
     const riskRows = (before.risks ?? []).map((r, i) =>
     {
         const y = 218 + i * 74
+        const hasCode = Boolean(r.code)
+        const badgeMarkup = hasCode
+            ? `
+                <rect class="pivot-arch__badge-bg is-risk" x="66" y="${y + 17}" width="46" height="24" rx="2"/>
+                <text class="pivot-arch__badge-text is-risk" x="89" y="${y + 33}" text-anchor="middle">${r.code}</text>
+            `
+            : ''
         return `
             <g class="pivot-arch__risk" data-risk="${i}">
                 <rect class="pivot-arch__risk-box" x="48" y="${y}" width="376" height="58" rx="3"/>
                 <rect class="pivot-arch__risk-bar" x="48" y="${y}" width="4" height="58" rx="1.5"/>
-                <rect class="pivot-arch__badge-bg is-risk" x="66" y="${y + 17}" width="46" height="24" rx="2"/>
-                <text class="pivot-arch__badge-text is-risk" x="89" y="${y + 33}" text-anchor="middle">${r.code}</text>
-                <text class="pivot-arch__risk-text" x="126" y="${y + 34}">${r.text}</text>
+                ${badgeMarkup}
+                <text class="pivot-arch__risk-text" x="${hasCode ? 126 : 68}" y="${y + 34}">${r.text}</text>
             </g>
         `
     }).join('')
@@ -717,8 +723,10 @@ function renderPivotArchSVG(d)
                 <text class="pivot-arch__node-title" x="704" y="124">${after.serverTitle}</text>
                 <text class="pivot-arch__node-sub" x="704" y="148">${after.serverSub}</text>
 
+                ${after.serverBadge ? `
                 <rect class="pivot-arch__badge-bg is-lime" x="984" y="114" width="108" height="28" rx="2"/>
                 <text class="pivot-arch__badge-text is-lime" x="1038" y="132" text-anchor="middle">${after.serverBadge}</text>
+                ` : ''}
 
                 <!-- Server -> Client anonymized payload flow -->
                 <line class="pivot-arch__flow is-lime" x1="870" y1="174" x2="870" y2="232"/>
@@ -1686,7 +1694,7 @@ function renderEffortDeviations(slide)
                             data-cx="${xZero}" data-cy="${cy}"
                         />
                         <text class="edev__val is-exact" x="${xZero + 24}" y="${cy + 6}">
-                            <tspan class="edev__num">0,00</tspan><tspan class="edev__unit" dx="5">${unit}${item.retrospective ? '*' : ''}</tspan>
+                            <tspan class="edev__num">0,00</tspan><tspan class="edev__unit" dx="5">${unit}${item.retrospective && slide.methodNote ? '*' : ''}</tspan>
                         </text>
                         ${item.retrospective ? `
                             <text class="edev__cause is-retro" x="${xZero + 104}" y="${cy + 5}">
@@ -1736,7 +1744,7 @@ function renderEffortDeviations(slide)
         `
     }).join('')
 
-    const ariaSummary = 'Divergierendes Balkendiagramm der Aufwandsabweichungen in Personentagen: Über Plan liegen UI & 3D (+1,75 PT, Mehrere Designänderungen), QS, APIs & Sync (+1,00 PT, Höherer Testaufwand und technische Anpassungen) und Analyse & UML (+0,75 PT, Zusätzliche Präzisierungen). Im Plan (0,00 PT) liegen Spiellogik & Setup, CI/CD & Hosting sowie retrospektiv geschätzt Präsentation & Schätzung. Unter Plan liegt Projektdokumentation (−0,375 PT, Zeitersparnis durch KI).'
+    const ariaSummary = 'Divergierendes Balkendiagramm der Aufwandsabweichungen in Personentagen: Über Plan liegen UI & 3D (+1,75 PT, Mehrere Designänderungen), QS, APIs & Sync (+1,00 PT, Höherer Testaufwand und technische Anpassungen) und Analyse & UML (+0,75 PT, Zusätzliche Präzisierungen). Im Plan (0,00 PT) liegen Spiellogik & Setup, CI/CD & Hosting sowie Präsentation & Schätzung. Unter Plan liegt Projektdokumentation (−0,375 PT, Zeitersparnis durch KI).'
 
     return `
         <div class="slide-frame">
@@ -2067,11 +2075,20 @@ function renderStatement(slide)
 
 function renderDemo(slide)
 {
+    const qrMarkup = slide.qr ? `
+        <div class="demo__qr">
+            <div class="demo__qr-frame">
+                <img class="demo__qr-img" src="${slide.qr.src}" alt="${slide.qr.alt ?? 'QR-Code'}">
+            </div>
+        </div>
+    ` : ''
+
     return `
         <div class="demo">
             <div class="demo__inner">
                 <h1 class="demo__title">${slide.title}</h1>
                 <p class="demo__subtitle">${slide.subtitle}</p>
+                ${qrMarkup}
             </div>
         </div>
     `

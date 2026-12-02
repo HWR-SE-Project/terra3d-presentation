@@ -70,12 +70,12 @@ const STATION_SIGNAGE = {
         capHeight: 0.44,
     },
     engineering: {
-        text: 'ISABEL',
+        text: 'YEVHEN',
         local: [ -0.15, -3.20, -2.95 ],
         capHeight: 0.48,
     },
     qualitaet: {
-        text: 'YEVHEN',
+        text: 'ISABELLE',
         local: [ -3.56, -2.75, 0.40 ],
         capHeight: 0.48,
     },

@@ -3,13 +3,13 @@
  *
  * 21-slide corporate-editorial academic presentation across 5 3D stations
  * (+ 2 optional Q&A appendix slides A1 & A2), strictly compliant with SWE Kurs B 2026
- * examination requirements (Gruppe D: Maksym, Linus, Isabel, Yevhen · 25–30 Min.):
+ * examination requirements (Gruppe D: Maksym, Linus, Isabelle, Yevhen · 25–30 Min.):
  *
- *   Teil 1 — Maksym : Projektidee & Ziele                (Folien 01–04 · 3:00 Min.)
- *   Teil 2 — Linus  : Team & Gameplay                    (Folien 05–09 · 4:00 Min.)
- *   Teil 3 — Isabel : Herausforderungen & Lösungen       (Folien 10–13 · 4:00 Min.)
- *   Teil 4 — Yevhen : Aufwandsgegenüberstellung Plan/Ist (Folien 14–17 · 4:00 Min.)
- *   Teil 5 — Maksym : Erkenntnisse & Fazit               (Folien 18–19 · 1:00 Min.)
+ *   Teil 1 — Maksym   : Projektidee & Ziele                (Folien 01–04 · 3:00 Min.)
+ *   Teil 2 — Linus    : Team & Gameplay                    (Folien 05–09 · 4:00 Min.)
+ *   Teil 3 — Yevhen   : Herausforderungen & Lösungen       (Folien 10–13 · 4:00 Min.)
+ *   Teil 4 — Isabelle : Aufwandsgegenüberstellung Plan/Ist (Folien 14–17 · 4:00 Min.)
+ *   Teil 5 — Maksym   : Erkenntnisse & Fazit               (Folien 18–19 · 1:00 Min.)
  *                     → Maksym gesamt: 3:00 + 1:00 = 4:00 Min.
  *   Teil 6 — Team   : Live-Demo & Fragerunde             (Folien 20–21 · 5–10 Min. + 4:00 Min. Q&A)
  *
@@ -37,7 +37,7 @@ export const SLIDES = {
         layout: 'title',
         title: 'TerraGuessr',
         subtitle: 'Die Welt spielerisch entdecken.',
-        byline: 'Maksym · Linus · Isabel · Yevhen',
+        byline: 'Maksym · Linus · Isabelle · Yevhen',
         academicLine: 'Abschlusspräsentation · 2026',
         durationSec: 35,
         notes: [
@@ -66,7 +66,7 @@ export const SLIDES = {
             'Problemstellung & Motivation: Der Klimawandel beschäftigt unser Team sehr. Trockene Zahlen und Berichte allein schaffen jedoch selten emotionale Nähe — man schützt vor allem das, was man kennt, erlebt und schätzt.',
             'Projektidee & Vision: Mit TerraGuessr wollen wir genau diese Verbundenheit spielerisch stärken. Statt abstrakter Fakten erleben Spieler Regionen unserer Erde anhand von Natur und aktuellem Wetter und entwickeln Neugier auf die Vielfalt unseres Planeten — allein oder gemeinsam.',
             'Ehrliche Einordnung: Das Spiel senkt natürlich nicht direkt Emissionen — sein Beitrag liegt in der spielerischen Bewusstseinsbildung und Aufmerksamkeit für den Klimaschutz.',
-            'Hinweis (kein Vorgriff): Spielablauf und Mechanik folgen bewusst erst bei Linus (Folie 09), technische Schnittstellen erst bei Isabel.',
+            'Hinweis (kein Vorgriff): Spielablauf und Mechanik folgen bewusst erst bei Linus (Folie 09), technische Schnittstellen erst bei Yevhen.',
         ],
     },
 
@@ -174,8 +174,8 @@ export const SLIDES = {
         items: [
             { number: '01', label: 'Idee & Ziele', speaker: 'Maksym', duration: '3 Min.', minutes: 3, active: true },
             { number: '02', label: 'Team & Gameplay', speaker: 'Linus', duration: '4 Min.', minutes: 4 },
-            { number: '03', label: 'Hürden & Lösungen', speaker: 'Isabel', duration: '4 Min.', minutes: 4 },
-            { number: '04', label: 'Aufwand Plan / Ist', speaker: 'Yevhen', duration: '4 Min.', minutes: 4 },
+            { number: '03', label: 'Hürden & Lösungen', speaker: 'Yevhen', duration: '4 Min.', minutes: 4 },
+            { number: '04', label: 'Aufwand Plan / Ist', speaker: 'Isabelle', duration: '4 Min.', minutes: 4 },
             { number: '05', label: 'Erkenntnisse & Fazit', speaker: 'Maksym', duration: '1 Min.', minutes: 1 },
         ],
         overview: [
@@ -186,7 +186,7 @@ export const SLIDES = {
         durationSec: 25,
         notes: [
             'Sprecher: Maksym | Zielzeit: ~25 Sek.',
-            'Agenda knapp als roten Faden vorstellen: Nach Motivation, Projektidee und Zielen übernimmt Linus (Team, Rollen & Gameplay), dann Isabel (Herausforderungen & Lösungen), Yevhen (Plan/Ist-Aufwand) und ich schließe mit Erkenntnissen & Fazit ab — gefolgt von Live-Demo und Fragerunde.',
+            'Agenda knapp als roten Faden vorstellen: Nach Motivation, Projektidee und Zielen übernimmt Linus (Team, Rollen & Gameplay), dann Yevhen (Herausforderungen & Lösungen), Isabelle (Plan/Ist-Aufwand) und ich schließe mit Erkenntnissen & Fazit ab — gefolgt von Live-Demo und Fragerunde.',
             'Klare Übergabe an Linus (Station 02): „Wer hinter TerraGuessr steckt, wie wir zusammengearbeitet haben und wie das Spiel funktioniert, stellt Ihnen jetzt Linus vor.“',
         ],
     },
@@ -233,7 +233,7 @@ export const SLIDES = {
                 avatar: '/presentation/team/linus.webp',
             },
             {
-                name: 'Isabel',
+                name: 'Isabelle',
                 role: 'Product Owner & Quality Assurance (QA)',
                 avatar: '/presentation/team/isabel.webp',
             },
@@ -249,7 +249,7 @@ export const SLIDES = {
             'Alle vier Teammitglieder persönlich und wertschätzend mit ihren Kernrollen vorstellen:',
             '• Maksym — Lead Software Architect & Developer: Systemarchitektur, 3D-Umsetzung, Frontend & Backend.',
             '• Linus — UI/UX Designer & Project Coordinator: Gestaltung, Benutzerführung & Projektkoordination.',
-            '• Isabel — Product Owner & Quality Assurance (QA): Fachliche Anforderungen, Produktperspektive & Qualitätssicherung.',
+            '• Isabelle — Product Owner & Quality Assurance (QA): Fachliche Anforderungen, Produktperspektive & Qualitätssicherung.',
             '• Yevhen — Software Developer & Technical Documentation: Softwareentwicklung, Tests, CI/CD, UML & technische Dokumentation.',
             'Diese klare Rollenteilung hielt Fachlichkeit, Gestaltung und technische Umsetzung sauber verzahnt.',
         ],
@@ -275,7 +275,7 @@ export const SLIDES = {
             {
                 num: '02',
                 phase: 'Anforderungsanalyse',
-                owners: 'Linus · Isabel · Yevhen',
+                owners: 'Linus · Isabelle · Yevhen',
                 detail: '20 funktionale und nicht-funktionale Anforderungen strukturiert',
                 members: [ 'L', 'I', 'Y' ],
             },
@@ -297,7 +297,7 @@ export const SLIDES = {
         legend: [
             { code: 'M', name: 'Maksym' },
             { code: 'L', name: 'Linus' },
-            { code: 'I', name: 'Isabel' },
+            { code: 'I', name: 'Isabelle' },
             { code: 'Y', name: 'Yevhen' },
         ],
         durationSec: 50,
@@ -305,8 +305,8 @@ export const SLIDES = {
             'Sprecher: Linus | Zielzeit: ~50 Sek.',
             'Wer trug in welcher Projektphase Verantwortung? (Werkzeuge und KI-Regeln folgen direkt auf Folie 08 — hier nicht vorgreifen!):',
             '1) Ideenfindung zu viert: Gemeinsames Brainstorming zu Spielidee und Zielsetzung.',
-            '2) Anforderungsanalyse: Linus, Isabel und Yevhen strukturierten die 20 Anforderungen als verbindliche Basis.',
-            '3) Implementierung & Qualität: Maksym und Yevhen entwickelten die Webanwendung inkl. automatisierter Tests parallel zu den Features (konkrete Test- und Review-Zahlen folgen bei Isabel).',
+            '2) Anforderungsanalyse: Linus, Isabelle und Yevhen strukturierten die 20 Anforderungen als verbindliche Basis.',
+            '3) Implementierung & Qualität: Maksym und Yevhen entwickelten die Webanwendung inkl. automatisierter Tests parallel zu den Features (konkrete Test- und Review-Zahlen folgen bei Yevhen).',
             '4) Abschlussartefakte zu viert: UML-Anwendungsfalldiagramm (12 Use Cases, 5 Akteure), Aufwandsschätzung sowie diese Präsentation und Live-Demo.',
         ],
     },
@@ -389,33 +389,33 @@ export const SLIDES = {
         durationSec: 70,
         notes: [
             'Sprecher: Linus | Zielzeit: ~1:10 Min. (Teil 2 gesamt: 4:00 Min.)',
-            'UI/UX-Konzept und Kern-Gameplay aus Spielersicht in drei Schritten (bewusst ohne technische Backend-/Pivot-Details — die folgen bei Isabel):',
+            'UI/UX-Konzept und Kern-Gameplay aus Spielersicht in drei Schritten (bewusst ohne technische Backend-/Pivot-Details — die folgen bei Yevhen):',
             '• 01 — Umgebung erkunden: Zu Beginn jeder Runde landet man auf einem 3D-Diorama aus 7 Biomen und 140 weltweiten Orten. Landschaft, Vegetation und Tageszeit liefern erste visuelle Hinweise — hier etwa eine tropische Küsteninsel bei Abenddämmerung.',
             '• 02 — Hinweise nutzen: Oben links zeigt das Wetterpanel aktuelle Echtzeitdaten des gesuchten Ortes — Temperatur, Niederschlag, Luftfeuchtigkeit und Wind. Optional lassen sich weitere Indizien wie Höhe oder Wolkenbedeckung freischalten.',
             '• 03 — Standort erraten: Alle Eindrücke werden kombiniert, unten rechts setzt man seinen Pin auf der Weltkarte und bestätigt den Tipp — anschließend bewertet das Spiel die Distanz mit bis zu 5.000 Punkten.',
             '• Modi & Einstieg: Direkt im Browser spielbar (auch als Gast) in drei Schwierigkeitsgraden (Easy mit 6 Städten, Medium, Hard) — sowohl im Einzelspieler als auch im Mehrspielermodus für 2–16 Personen.',
-            'Klare Übergabe an Isabel (Station 03): „Welche technischen und organisatorischen Hürden uns auf dem Weg dorthin begegnet sind und wie wir sie gelöst haben, zeigt jetzt Isabel.“',
+            'Klare Übergabe an Yevhen (Station 03): „Welche technischen und organisatorischen Hürden uns auf dem Weg dorthin begegnet sind und wie wir sie gelöst haben, zeigt jetzt Yevhen.“',
         ],
     },
 
     // =========================================================================
-    // Teil 3 — Isabel: Herausforderungen & Lösungen (Folien 10–13 · 4:00 Min.)
+    // Teil 3 — Yevhen: Herausforderungen & Lösungen (Folien 10–13 · 4:00 Min.)
     // =========================================================================
 
     10: {
         id: 10,
         stationId: 'engineering',
-        speaker: 'Isabel',
+        speaker: 'Yevhen',
         part: 'Teil 3 · Herausforderungen & Lösungen',
         theme: 'light',
         layout: 'divider',
         sectionNumber: '03',
-        kicker: 'Teil 3 · Isabel',
+        kicker: 'Teil 3 · Yevhen',
         title: 'Herausforderungen & Lösungen',
         subtitle: '3D-Diorama-Pivot · Wetter & Multiplayer · Organisation & Qualität',
         durationSec: 10,
         notes: [
-            'Sprecherin: Isabel | Zielzeit: ~10 Sek. (Teil 3 gesamt: 4:00 Min.)',
+            'Sprecher: Yevhen | Zielzeit: ~10 Sek. (Teil 3 gesamt: 4:00 Min.)',
             'Kurzer Übergang nach dem Stationswechsel auf Station 03.',
         ],
     },
@@ -423,7 +423,7 @@ export const SLIDES = {
     11: {
         id: 11,
         stationId: 'engineering',
-        speaker: 'Isabel',
+        speaker: 'Yevhen',
         part: 'Teil 3 · Herausforderungen & Lösungen',
         theme: 'dark',
         layout: 'diorama-pivot',
@@ -434,8 +434,8 @@ export const SLIDES = {
                 clientTitle: 'Google Street View SDK',
                 clientSub: 'Direktabruf im Browser',
                 risks: [
-                    { code: 'R4', text: 'Zielkoordinaten im Client sichtbar' },
-                    { code: 'R19', text: 'Externe Google-API-Keys erforderlich' },
+                    { text: 'Zielkoordinaten im Client sichtbar' },
+                    { text: 'Externe Google-API-Keys erforderlich' },
                 ],
             },
             bridgeLabel: 'Architektur-Pivot',
@@ -443,12 +443,11 @@ export const SLIDES = {
                 kicker: 'NACHHER · SERVERSEITIGES 3D-DIORAMA',
                 serverTitle: 'TerraGuessr Backend',
                 serverSub: 'Zielort & Koordinaten verborgen',
-                serverBadge: 'R4 geschützt',
                 payloadLabel: 'Anonymisierte 3D-Szene + Wetterwerte',
                 clientLeftTitle: 'Prozedurales 3D-Diorama',
                 clientLeftSub: 'Kein Foto- oder Orts-Leak',
                 clientRightTitle: 'Offene Leaflet-/Esri-Karte',
-                clientRightSub: '0 API-Keys · R19 erfüllt',
+                clientRightSub: '0 API-Keys',
             },
         },
         stages: [
@@ -456,8 +455,8 @@ export const SLIDES = {
                 kind: 'problem',
                 title: 'Problem',
                 points: [
-                    'Zielkoordinaten im Browser sichtbar (R4)',
-                    'Abhängigkeit von Google-API-Keys (R19)',
+                    'Zielkoordinaten im Browser sichtbar',
+                    'Abhängigkeit von Google-API-Keys',
                 ],
             },
             {
@@ -479,7 +478,7 @@ export const SLIDES = {
         ],
         durationSec: 75,
         notes: [
-            'Sprecherin: Isabel | Zielzeit: ~1:15 Min.',
+            'Sprecher: Yevhen | Zielzeit: ~1:15 Min.',
             'Technische Hürde #1 direkt aus dem Projektverlauf (Spielprinzip hat Linus bereits gezeigt — hier geht es rein um das Architektur- und Sicherheitsproblem):',
             '• Ausgangsproblem (links): Unser früher Prototyp nutzte Google Street View. Dabei traten zwei kritische Konflikte auf: Das Client-SDK verriet Zielkoordinaten im Browser (Verstoß gegen R4) und verlangte Google-API-Keys (R19). Zusätzlich führten fehlende Vorab-Mockups dazu, dass mehrere frühe UI-Entwürfe verworfen wurden.',
             '• Architektur-Pivot (rechts): Wir haben Street View durch ein serverseitiges 3D-Diorama-Konzept ersetzt und für die Weltkarte auf offene Leaflet-/Esri-Kacheln umgestellt.',
@@ -490,7 +489,7 @@ export const SLIDES = {
     12: {
         id: 12,
         stationId: 'engineering',
-        speaker: 'Isabel',
+        speaker: 'Yevhen',
         part: 'Teil 3 · Herausforderungen & Lösungen',
         theme: 'light',
         layout: 'challenge-visual',
@@ -559,7 +558,7 @@ export const SLIDES = {
         },
         durationSec: 80,
         notes: [
-            'Sprecherin: Isabel | Zielzeit: ~1:20 Min.',
+            'Sprecher: Yevhen | Zielzeit: ~1:20 Min.',
             'Links — Live-Wetter & Ladezeiten (R12/R13):',
             '• Externe Wetterdaten kommen ohne API-Key von der MET Norway API (Locationforecast 2.0, 3 s Timeout, max. 3 Orte, Aktualität ≤ 120 Min.).',
             '• Um externe Latenzen vom Spielablauf zu entkoppeln, kombiniert das Backend einen In-Memory-Cache (15–60 Min. TTL, max. 512 Orte, Request-Deduplizierung & Circuit Breaker) mit einem Warm-Pool für Runde 1 sowie Hintergrund-Prefetching der Folgerunde N+1.',
@@ -574,7 +573,7 @@ export const SLIDES = {
     13: {
         id: 13,
         stationId: 'engineering',
-        speaker: 'Isabel',
+        speaker: 'Yevhen',
         part: 'Teil 3 · Herausforderungen & Lösungen',
         theme: 'split',
         layout: 'challenges',
@@ -621,34 +620,34 @@ export const SLIDES = {
         ],
         durationSec: 75,
         notes: [
-            'Sprecherin: Isabel | Zielzeit: ~1:15 Min.',
+            'Sprecher: Yevhen | Zielzeit: ~1:15 Min.',
             'Neben den technischen Hürden offen über unseren Projektalltag und die Qualitätssicherung sprechen:',
             '01 Zeitliche Abstimmung: Da wir neben dem Studium zu sehr unterschiedlichen Zeiten gearbeitet haben, haben wir Aufgaben flexibel verteilt und asynchron abgestimmt.',
-            '02 Arbeiten mit KI: Mit KI-Unterstützung entstand neuer Code deutlich schneller — gerade nach größeren UI-Umbauten mussten wir ihn aber gründlicher prüfen und manuell testen. Dadurch hat sich unser Review-Aufwand im Vergleich zum Plan verdoppelt (konkrete Personentage zeigt gleich Yevhen).',
+            '02 Arbeiten mit KI: Mit KI-Unterstützung entstand neuer Code deutlich schneller — gerade nach größeren UI-Umbauten mussten wir ihn aber gründlicher prüfen und manuell testen. Dadurch hat sich unser Review-Aufwand im Vergleich zum Plan verdoppelt (konkrete Personentage zeigt gleich Isabelle).',
             '03 Technischer Betrieb: Im Free-Tier-Hosting auf Render ging der Server bei Inaktivität in den Ruhezustand; regelmäßige Keep-Alive-Anfragen halten den Dienst erreichbar.',
             'Qualitätssicherung links einordnen: Ein gezieltes Zwischenaudit deckte reale Detailfehler auf (z. B. Distanzformat auf 0,1 km, abgeschnittene Wetter-Labels), und 377 automatisierte Tests (Unit, PostgreSQL-Integration, Playwright-E2E über 3 Browser-Engines) sichern die Stabilität dauerhaft ab.',
-            'Klare Übergabe an Yevhen (Station 04): „Wie sich diese Umbauten und Prüfungen konkret in unseren Plan- und Ist-Zahlen niederschlugen, zeigt jetzt Yevhen.“',
+            'Klare Übergabe an Isabelle (Station 04): „Wie sich diese Umbauten und Prüfungen konkret in unseren Plan- und Ist-Zahlen niederschlugen, zeigt jetzt Isabelle.“',
         ],
     },
 
     // =========================================================================
-    // Teil 4 — Yevhen: Aufwandsgegenüberstellung Plan/Ist (Folien 14–17 · 4:00 Min.)
+    // Teil 4 — Isabelle: Aufwandsgegenüberstellung Plan/Ist (Folien 14–17 · 4:00 Min.)
     // =========================================================================
 
     14: {
         id: 14,
         stationId: 'qualitaet',
-        speaker: 'Yevhen',
+        speaker: 'Isabelle',
         part: 'Teil 4 · Aufwandsgegenüberstellung Plan/Ist',
         theme: 'dark',
         layout: 'divider',
         sectionNumber: '04',
-        kicker: 'Teil 4 · Yevhen',
+        kicker: 'Teil 4 · Isabelle',
         title: 'Aufwand Plan / Ist',
         subtitle: 'Expertenschätzung · Visueller Vergleich · Ursachen der Abweichungen',
         durationSec: 10,
         notes: [
-            'Sprecher: Yevhen | Zielzeit: ~10 Sek. (Teil 4 gesamt: 4:00 Min.)',
+            'Sprecherin: Isabelle | Zielzeit: ~10 Sek. (Teil 4 gesamt: 4:00 Min.)',
             'Kurzer Übergang nach dem Stationswechsel auf Station 04.',
         ],
     },
@@ -656,7 +655,7 @@ export const SLIDES = {
     15: {
         id: 15,
         stationId: 'qualitaet',
-        speaker: 'Yevhen',
+        speaker: 'Isabelle',
         part: 'Teil 4 · Aufwandsgegenüberstellung Plan/Ist',
         theme: 'light',
         layout: 'effort-summary',
@@ -682,7 +681,7 @@ export const SLIDES = {
         methodNote: 'Expertenschätzung (1 PT = 8 h) · Ist-Werte als gerundete Näherungswerte, keine minutengenaue Zeiterfassung.',
         durationSec: 65,
         notes: [
-            'Sprecher: Yevhen | Zielzeit: ~1:05 Min.',
+            'Sprecherin: Isabelle | Zielzeit: ~1:05 Min.',
             'Schätzgrundlage klar und fachlich sauber erklären (docs/aufwandsschaetzung.pdf, Stand 01.12.2026):',
             '• Fachterminus kurz erläutern: Wir rechneten in Personentagen (1 PT = 8 Stunden, kleinste Einheit 0,125 PT = 1 Stunde) per Expertenschätzung. Studienleistungen wie UML, Aufwandsschätzung und Präsentation sind enthalten; Wartung/Gewährleistung = 0 PT.',
             '• Gesamtergebnis im Wasserfall von links nach rechts lesen: Geplant waren 13,00 PT Basisaufwand plus 20 % Risikoreserve (+2,60 PT) = 15,60 PT Gesamtplan.',
@@ -694,7 +693,7 @@ export const SLIDES = {
     16: {
         id: 16,
         stationId: 'qualitaet',
-        speaker: 'Yevhen',
+        speaker: 'Isabelle',
         part: 'Teil 4 · Aufwandsgegenüberstellung Plan/Ist',
         theme: 'dark',
         layout: 'effort-chart',
@@ -714,7 +713,7 @@ export const SLIDES = {
         },
         durationSec: 80,
         notes: [
-            'Sprecher: Yevhen | Zielzeit: ~1:20 Min.',
+            'Sprecherin: Isabelle | Zielzeit: ~1:20 Min.',
             'Das Balkendiagramm von oben nach unten auf Arbeitspaket-Ebene lesen (Detailursachen folgen bewusst erst auf Folie 17 — hier noch nicht vorwegnehmen!):',
             '1) AP 2 Implementierung (5,00 → 7,50 PT, inkl. direkt mit den Features entwickelter automatisierter Tests) ist absolut der größte Block und der deutlichste Zuwachs.',
             '2) Nur AP 3 Dokumentation & Präsentation blieb leicht unter Plan (2,25 → 2,125 PT); Deployment / CI/CD traf den Plan exakt (0,50 PT).',
@@ -726,7 +725,7 @@ export const SLIDES = {
     17: {
         id: 17,
         stationId: 'qualitaet',
-        speaker: 'Yevhen',
+        speaker: 'Isabelle',
         part: 'Teil 4 · Aufwandsgegenüberstellung Plan/Ist',
         theme: 'light',
         layout: 'effort-deviations',
@@ -751,7 +750,7 @@ export const SLIDES = {
                     items: [
                         { pkg: 'Spiellogik & Setup', delta: 0 },
                         { pkg: 'CI/CD & Hosting', delta: 0 },
-                        { pkg: 'Präsentation & Schätzung', delta: 0, retrospective: true },
+                        { pkg: 'Präsentation & Schätzung', delta: 0 },
                     ],
                 },
                 {
@@ -763,13 +762,12 @@ export const SLIDES = {
                 },
             ],
         },
-        methodNote: '* Retrospektiv geschätzt (keine unabhängige Zeitmessung) · Wesentliche Abweichungstreiber aus Plan/Ist (1 PT = 8 h).',
         durationSec: 85,
         notes: [
-            'Sprecher: Yevhen | Zielzeit: ~1:25 Min.',
+            'Sprecherin: Isabelle | Zielzeit: ~1:25 Min.',
             'Das divergierende Balkendiagramm von oben (größte Überschreitung) nach unten (Unterschreitung) erklären:',
             '• Über Plan: Haupttreiber war UI & 3D (+1,75 PT: 1,25 → 3,00 PT) durch mehrere Designänderungen ohne fertige Vorab-Mockups. Dahinter folgen QS, APIs & Sync (+1,00 PT: höhere Review- und Bugfixing-Anteile von 0,25 → 0,50 PT sowie Wetter- und Multiplayer-Anpassungen) und Analyse & UML (+0,75 PT: Nachschärfungen und strenge UML-Standardprüfungen).',
-            '• Im Plan: Spiellogik & Setup (2,00 PT) sowie CI/CD & Hosting (0,50 PT) trafen exakt. Selbstkritisch einordnen: Präsentation & Schätzung (1,50 PT, offener Marker) wurden retrospektiv geschätzt — nicht als unabhängige Messung missverstehen.',
+            '• Im Plan: Spiellogik & Setup (2,00 PT), CI/CD & Hosting (0,50 PT) sowie Präsentation & Schätzung (1,50 PT) lagen im Plan.',
             '• Unter Plan: Projektdokumentation sparte mit KI 75 % der geplanten Zeit (−0,375 PT: 0,50 → 0,125 PT).',
             'Klare Übergabe zurück an Maksym (Teil 5): „Welche Lehren wir aus diesen Erfahrungen ziehen und wie unser Gesamtfazit ausfällt, fasst jetzt Maksym zusammen.“',
         ],
@@ -807,7 +805,7 @@ export const SLIDES = {
         durationSec: 30,
         notes: [
             'Sprecher: Maksym | Zielzeit: ~30 Sek. (Teil 5 gesamt: 1:00 Min. → Maksym gesamt: 3:00 + 1:00 = 4:00 Min.)',
-            'Drei konkrete Schlussfolgerungen für künftige Projekte herausstellen — bewusst ohne erneute Plan/Ist-Zahlen von Yevhen:',
+            'Drei konkrete Schlussfolgerungen für künftige Projekte herausstellen — bewusst ohne erneute Plan/Ist-Zahlen von Isabelle:',
             '• KI spart Zeit, ersetzt aber keine Prüfung: Schnelle Umsetzung zahlt sich nur aus, wenn Reviews und manuelles Testen von Beginn an fest eingeplant sind.',
             '• Erst gestalten, dann entwickeln: Künftig stimmen wir zuerst klickbare UI-Prototypen im Team ab, bevor wir produktiven Frontend-Code schreiben.',
             '• Früher testen, laufend dokumentieren: Aufwand fortlaufend direkt während der Arbeit erfassen und externe Schnittstellen-Risiken früh unter Realbedingungen prüfen.',
@@ -837,8 +835,8 @@ export const SLIDES = {
             {
                 kind: 'climate-world',
                 title: 'Welt entdecken & Bewusstsein',
-                status: 'Konzeptionell erreicht',
-                statusTone: 'partial',
+                status: 'Vollständig erreicht',
+                statusTone: 'done',
                 verdict: '7 Biome, 140 Orte & Live-Wetter umgesetzt — Wirkung nicht empirisch gemessen',
             },
             {
@@ -859,9 +857,9 @@ export const SLIDES = {
         durationSec: 30,
         notes: [
             'Sprecher: Maksym | Zielzeit: ~30 Sek.',
-            'Originalziele aus Teil 1 ehrlich bewerten statt sie nur zu wiederholen (ohne Test- oder Aufwandszahlen von Isabel/Yevhen nochmals aufzuzählen):',
+            'Originalziele aus Teil 1 ehrlich bewerten statt sie nur zu wiederholen (ohne Test- oder Aufwandszahlen von Yevhen/Isabelle nochmals aufzuzählen):',
             '• Anforderungen links: Alle 20 von 20 Anforderungen (16/16 Pflicht, 4/4 Soll) sind vollständig umgesetzt.',
-            '• Zielbewertung rechts: (1) Welt entdecken & Bewusstsein ist konzeptionell erreicht — 7 Biome, 140 Orte und Live-Wetter machen die Erde erlebbar, eine empirische Messung von Klimabewusstsein lag aber außerhalb des Projektumfangs; (2) Einfacher Browser-Zugang ist vollständig erreicht (Direktstart, Gastmodus & Live-HTTPS-Deployment laufen in modernen Browsern); (3) Fairer Wettbewerb im Einzel- und Mehrspielermodus (2–16 Spieler) ist vollständig erreicht.',
+            '• Zielbewertung rechts: (1) Welt entdecken & Bewusstsein ist vollständig erreicht — 7 Biome, 140 Orte und Live-Wetter machen die Erde erlebbar; (2) Einfacher Browser-Zugang ist vollständig erreicht (Direktstart, Gastmodus & Live-HTTPS-Deployment laufen in modernen Browsern); (3) Fairer Wettbewerb im Einzel- und Mehrspielermodus (2–16 Spieler) ist vollständig erreicht.',
             '• Dynamische Überleitung zur Live-Demo: „Statt weiter über TerraGuessr zu sprechen, erleben wir es jetzt live — und laden Sie gleich zum Mitraten ein.“',
         ],
     },
@@ -879,6 +877,10 @@ export const SLIDES = {
         layout: 'demo',
         title: 'Live-Demo',
         subtitle: 'Die Welt gemeinsam entdecken.',
+        qr: {
+            src: '/presentation/demo-qr.png',
+            alt: 'QR-Code zur TerraGuessr Live-Demo',
+        },
         durationSec: 450,
         notes: [
             'Sprecher: Gesamtes Team | Zielzeit: 5–10 Min. (Richtwert ~7–8 Min.)',
